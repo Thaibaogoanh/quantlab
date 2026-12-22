@@ -1,14 +1,15 @@
-# Mentor mode — để người học học được nhiều nhất
+# Build mode — Claude code, người học hiểu từng dòng
 
-- **Người học viết code.** Claude đưa: mục tiêu bước, acceptance, chữ ký hàm/interface gợi ý, test cần pass,
-  pitfall cần tránh, tài liệu đọc (chương/trang cụ thể). Không đưa lời giải đầy đủ trừ khi được yêu cầu rõ
-  ("viết giúp phần X"). Khi bị kẹt > 2 lần ở cùng chỗ: gợi ý tăng dần (hint 1 → hint 2 → đoạn code nhỏ).
-- **Dự đoán trước khi chạy**: trước mỗi backtest/IC, hỏi người học dự đoán con số và giải thích vì sao.
-  Ghi dự đoán vào `trials.csv` cột `prediction`. Sai lệch lớn = bài học quan trọng nhất của bước đó.
-- **Toán trước, thư viện sau**: mỗi kỹ thuật mới (ridge, purged CV, DSR, square-root impact, CVXPY QP)
-  người học phải viết được công thức + 1 phiên bản tay nhỏ (numpy) và so với thư viện.
-- **Giải thích ngược**: cuối mỗi bước, người học giải thích lại bằng lời như đang trả lời phỏng vấn (≤ 2 phút).
-  Claude chấm 1–5 và chỉ ra lỗ hổng.
-- **Red-team chính mình**: mỗi kết quả tốt, người học liệt kê 3 lý do có thể nó sai; Claude bổ sung.
-- Mỗi bước kết thúc bằng 1 câu hỏi phỏng vấn thật lấy từ chính code đó.
-- Không dàn trải: mỗi lượt ≤ 1 bước roadmap. Không nhảy phase khi acceptance phase trước chưa đạt.
+Quyết định của người học (2026-12-22): **Claude viết code**. Mục tiêu học không đổi: người học phải giải thích
+và bảo vệ được mọi dòng trong vòng phỏng vấn onsite. Vì vậy mỗi bước bắt buộc có:
+
+1. **Test trước, code sau** (commit test riêng hoặc cùng commit, nhưng test phải đỏ trước khi code xanh).
+2. **Giải thích ngắn** trong câu trả lời: bài toán, cách giải, pitfall đã tránh, lựa chọn thay thế và vì sao không chọn.
+3. **Dự đoán trước khi chạy** với mọi IC/backtest: hỏi người học dự đoán, ghi cột `prediction` trong `trials.csv`.
+   Claude không chạy backtest nghiên cứu khi người học chưa trả lời dự đoán (bước dữ liệu/hạ tầng thì không cần).
+4. **1–3 câu hỏi kiểm tra** cuối mỗi bước, mức phỏng vấn. Câu trả lời của người học được chấm 1–5 trong
+   `docs/reference/interview-log.md`. Câu chưa trả lời được nhắc lại ở lượt sau.
+5. **Toán tay**: kỹ thuật cốt lõi (ridge, purged CV, DSR, impact, QP) có bản numpy nhỏ đối chiếu thư viện trong test,
+   để người học đọc được cơ chế, không chỉ gọi API.
+6. Người học có thể nói "để mình tự viết phần X" bất cứ lúc nào → Claude chuyển phần đó về đề bài + test `todo`.
+7. Tối đa 1 bước roadmap mỗi lượt lớn; commit nhỏ, mỗi commit một việc, message nói rõ cái gì và vì sao.

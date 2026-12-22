@@ -9,8 +9,6 @@ from hypothesis import strategies as st
 
 from quantlab.data.universe import members_at, monthly_universe, snapshots_to_intervals
 
-pytestmark = pytest.mark.todo  # TODO(learner): delete this line when you start the step
-
 D = dt.date
 
 
