@@ -548,7 +548,239 @@
         "pooled_ratio": 0.7137171243954424
       }
     },
-    "prediction": "CLAUDE prior (learner deferred): b_post in [-0.70,-0.30]; large/op 2011-23 median 0.3-0.6; large_equal SR ann 2011-23 in [0.0,0.8]; FF5+UMD alpha |t|<2; effective N 5-10",
+    "paper_vs_osap_op": [
+      {
+        "diff_pct": -0.179927186962496,
+        "osap": "Accruals",
+        "osap_mean_pct": 0.686739480037504,
+        "osap_t": 5.9077648189700405,
+        "paper_return_pct": 0.866666667,
+        "paper_t": 4.71,
+        "sample_end_year": 1991,
+        "sample_start_year": 1962
+      },
+      {
+        "diff_pct": -0.21966579087164395,
+        "osap": "AssetGrowth",
+        "osap_mean_pct": 1.510334209128356,
+        "osap_t": 6.73255433932865,
+        "paper_return_pct": 1.73,
+        "paper_t": 8.45,
+        "sample_end_year": 2003,
+        "sample_start_year": 1968
+      },
+      {
+        "diff_pct": null,
+        "osap": "BM",
+        "osap_mean_pct": 1.1558908283220586,
+        "osap_t": 3.9117666849559307,
+        "paper_return_pct": null,
+        "paper_t": null,
+        "sample_end_year": 1976,
+        "sample_start_year": 1962
+      },
+      {
+        "diff_pct": null,
+        "osap": "Beta",
+        "osap_mean_pct": 0.6800686639692832,
+        "osap_t": 1.834093776910895,
+        "paper_return_pct": null,
+        "paper_t": 2.57,
+        "sample_end_year": 1968,
+        "sample_start_year": 1929
+      },
+      {
+        "diff_pct": 0.16164946639567557,
+        "osap": "CF",
+        "osap_mean_pct": 0.8199827993956755,
+        "osap_t": 3.802113703988403,
+        "paper_return_pct": 0.658333333,
+        "paper_t": 3.379,
+        "sample_end_year": 1990,
+        "sample_start_year": 1968
+      },
+      {
+        "diff_pct": null,
+        "osap": "DolVol",
+        "osap_mean_pct": 0.7814971460085203,
+        "osap_t": 3.197836709818862,
+        "paper_return_pct": null,
+        "paper_t": 2.86,
+        "sample_end_year": 1995,
+        "sample_start_year": 1966
+      },
+      {
+        "diff_pct": -0.21320740554921602,
+        "osap": "EP",
+        "osap_mean_pct": 0.36679259445078394,
+        "osap_t": 2.226825385567457,
+        "paper_return_pct": 0.58,
+        "paper_t": null,
+        "sample_end_year": 1971,
+        "sample_start_year": 1957
+      },
+      {
+        "diff_pct": -0.006479479492158047,
+        "osap": "GP",
+        "osap_mean_pct": 0.30352052050784195,
+        "osap_t": 2.21950770550236,
+        "paper_return_pct": 0.31,
+        "paper_t": 2.49,
+        "sample_end_year": 2010,
+        "sample_start_year": 1963
+      },
+      {
+        "diff_pct": -0.0303742051938245,
+        "osap": "High52",
+        "osap_mean_pct": 0.4196257948061755,
+        "osap_t": 1.8085213892402088,
+        "paper_return_pct": 0.45,
+        "paper_t": 2.0,
+        "sample_end_year": 2001,
+        "sample_start_year": 1963
+      },
+      {
+        "diff_pct": -0.10548145078279081,
+        "osap": "IdioVol3F",
+        "osap_mean_pct": 0.9545185492172092,
+        "osap_t": 2.9302372749798438,
+        "paper_return_pct": 1.06,
+        "paper_t": 3.1,
+        "sample_end_year": 2000,
+        "sample_start_year": 1963
+      },
+      {
+        "diff_pct": null,
+        "osap": "Illiquidity",
+        "osap_mean_pct": 0.38809105009678185,
+        "osap_t": 2.6721963672326075,
+        "paper_return_pct": null,
+        "paper_t": 6.6,
+        "sample_end_year": 1997,
+        "sample_start_year": 1964
+      },
+      {
+        "diff_pct": null,
+        "osap": "Leverage",
+        "osap_mean_pct": 0.36227013282652987,
+        "osap_t": 2.6374190085652343,
+        "paper_return_pct": null,
+        "paper_t": 3.93,
+        "sample_end_year": 1981,
+        "sample_start_year": 1952
+      },
+      {
+        "diff_pct": -0.17714929757773157,
+        "osap": "MaxRet",
+        "osap_mean_pct": 0.8528507024222685,
+        "osap_t": 2.4863389630100485,
+        "paper_return_pct": 1.03,
+        "paper_t": 2.83,
+        "sample_end_year": 2005,
+        "sample_start_year": 1962
+      },
+      {
+        "diff_pct": -0.034195542235828436,
+        "osap": "Mom12m",
+        "osap_mean_pct": 1.2758044577641716,
+        "osap_t": 4.877374084436628,
+        "paper_return_pct": 1.31,
+        "paper_t": 3.74,
+        "sample_end_year": 1989,
+        "sample_start_year": 1964
+      },
+      {
+        "diff_pct": 0.13443183188262864,
+        "osap": "Mom6m",
+        "osap_mean_pct": 0.9744318318826286,
+        "osap_t": 3.696525803169302,
+        "paper_return_pct": 0.84,
+        "paper_t": 2.44,
+        "sample_end_year": 1989,
+        "sample_start_year": 1964
+      },
+      {
+        "diff_pct": 0.15098180061366384,
+        "osap": "MomSeason",
+        "osap_mean_pct": 0.8209818006136639,
+        "osap_t": 5.421793730264394,
+        "paper_return_pct": 0.67,
+        "paper_t": 5.35,
+        "sample_end_year": 2002,
+        "sample_start_year": 1965
+      },
+      {
+        "diff_pct": null,
+        "osap": "OperProf",
+        "osap_mean_pct": 0.7210450675151074,
+        "osap_t": 2.516310071764633,
+        "paper_return_pct": null,
+        "paper_t": 2.55,
+        "sample_end_year": 2003,
+        "sample_start_year": 1977
+      },
+      {
+        "diff_pct": -0.13026766872986328,
+        "osap": "RealizedVol",
+        "osap_mean_pct": 0.8397323312701367,
+        "osap_t": 2.364177413097551,
+        "paper_return_pct": 0.97,
+        "paper_t": 2.86,
+        "sample_end_year": 2000,
+        "sample_start_year": 1963
+      },
+      {
+        "diff_pct": null,
+        "osap": "RoE",
+        "osap_mean_pct": 0.3271710167742649,
+        "osap_t": 2.3008779061193247,
+        "paper_return_pct": null,
+        "paper_t": 4.5,
+        "sample_end_year": 1993,
+        "sample_start_year": 1979
+      },
+      {
+        "diff_pct": null,
+        "osap": "SP",
+        "osap_mean_pct": 0.7154857441396051,
+        "osap_t": 1.9647411135331176,
+        "paper_return_pct": null,
+        "paper_t": 2.52,
+        "sample_end_year": 1991,
+        "sample_start_year": 1979
+      },
+      {
+        "diff_pct": 0.9729260148655816,
+        "osap": "STreversal",
+        "osap_mean_pct": 2.9629260148655816,
+        "osap_t": 11.16378679157137,
+        "paper_return_pct": 1.99,
+        "paper_t": 12.44,
+        "sample_end_year": 1987,
+        "sample_start_year": 1934
+      },
+      {
+        "diff_pct": null,
+        "osap": "ShareIss1Y",
+        "osap_mean_pct": 0.6856730859900106,
+        "osap_t": 3.894021444641306,
+        "paper_return_pct": null,
+        "paper_t": 7.08,
+        "sample_end_year": 2003,
+        "sample_start_year": 1970
+      },
+      {
+        "diff_pct": -0.4891774926006247,
+        "osap": "Size",
+        "osap_mean_pct": 0.5208225073993753,
+        "osap_t": 2.518554585549453,
+        "paper_return_pct": 1.01,
+        "paper_t": 3.07,
+        "sample_end_year": 1975,
+        "sample_start_year": 1926
+      }
+    ],
+    "prediction": "RERUN of trials 1-4 for the strict-sample sensitivity; combo code unchanged (same numbers expected); original prediction: CLAUDE prior b_post in [-0.70,-0.30], large/op 0.3-0.6, large_equal SR 0.0-0.8, alpha |t|<2, effN 5-10",
     "primary": {
       "dsr": 0.9969863938832911,
       "dsr_sr0_monthly": -0.007398024918214632,
@@ -1800,6 +2032,736 @@
             "t_nw": -0.6085990189953543
           }
         ],
+        "decay_table_strict_sample": [
+          {
+            "mean_monthly": 0.005518201405324012,
+            "months": 360,
+            "osap": "Accruals",
+            "period": "in_sample",
+            "sr_ann": 0.9149720709860037,
+            "t_nw": 4.872421183052638
+          },
+          {
+            "mean_monthly": 0.006201812637738641,
+            "months": 60,
+            "osap": "Accruals",
+            "period": "oos_pre_pub",
+            "sr_ann": 1.4369807988970689,
+            "t_nw": 3.749357577242833
+          },
+          {
+            "mean_monthly": 0.0014166404563189011,
+            "months": 324,
+            "osap": "Accruals",
+            "period": "post_pub",
+            "sr_ann": 0.20955259702953935,
+            "t_nw": 0.9370759795412342
+          },
+          {
+            "mean_monthly": 0.001293877163018545,
+            "months": 114,
+            "osap": "Accruals",
+            "period": "pre_sample",
+            "sr_ann": 0.23602873572705632,
+            "t_nw": 0.7212353686217136
+          },
+          {
+            "mean_monthly": 0.009099022633548684,
+            "months": 432,
+            "osap": "AssetGrowth",
+            "period": "in_sample",
+            "sr_ann": 1.0210840250652409,
+            "t_nw": 5.5800170281030015
+          },
+          {
+            "mean_monthly": 0.00020042987077557894,
+            "months": 60,
+            "osap": "AssetGrowth",
+            "period": "oos_pre_pub",
+            "sr_ann": 0.03045823688393238,
+            "t_nw": 0.07043000463350259
+          },
+          {
+            "mean_monthly": 0.005756361793150061,
+            "months": 180,
+            "osap": "AssetGrowth",
+            "period": "post_pub",
+            "sr_ann": 0.6801163174395447,
+            "t_nw": 2.142620947825081
+          },
+          {
+            "mean_monthly": -7.211586428450316e-05,
+            "months": 186,
+            "osap": "AssetGrowth",
+            "period": "pre_sample",
+            "sr_ann": -0.013059580178209634,
+            "t_nw": -0.04973851333641429
+          },
+          {
+            "mean_monthly": 0.009865075690211304,
+            "months": 180,
+            "osap": "BM",
+            "period": "in_sample",
+            "sr_ann": 0.9008482690174904,
+            "t_nw": 3.197714075114472
+          },
+          {
+            "mean_monthly": -0.00445023924654983,
+            "months": 48,
+            "osap": "BM",
+            "period": "oos_pre_pub",
+            "sr_ann": -0.4630302362596181,
+            "t_nw": -0.7085380420128617
+          },
+          {
+            "mean_monthly": 0.006188594850937071,
+            "months": 516,
+            "osap": "BM",
+            "period": "post_pub",
+            "sr_ann": 0.5210230033409421,
+            "t_nw": 2.7391858065825234
+          },
+          {
+            "mean_monthly": 0.001253564830761549,
+            "months": 126,
+            "osap": "BM",
+            "period": "pre_sample",
+            "sr_ann": 0.1633480172909355,
+            "t_nw": 0.45151255757276354
+          },
+          {
+            "mean_monthly": 0.0034510148102948014,
+            "months": 480,
+            "osap": "Beta",
+            "period": "in_sample",
+            "sr_ann": 0.1547171258901759,
+            "t_nw": 1.0387830469496382
+          },
+          {
+            "mean_monthly": -0.014540201011239618,
+            "months": 60,
+            "osap": "Beta",
+            "period": "oos_pre_pub",
+            "sr_ann": -0.8180252809090601,
+            "t_nw": -1.7698664722429314
+          },
+          {
+            "mean_monthly": 0.001978724310390494,
+            "months": 600,
+            "osap": "Beta",
+            "period": "post_pub",
+            "sr_ann": 0.09943221505878504,
+            "t_nw": 0.6932140842516555
+          },
+          {
+            "mean_monthly": 0.018262704778726806,
+            "months": 10,
+            "osap": "Beta",
+            "period": "pre_sample",
+            "sr_ann": 1.7828007799104475,
+            "t_nw": 2.653589546130335
+          },
+          {
+            "mean_monthly": 0.008327458919226026,
+            "months": 276,
+            "osap": "CF",
+            "period": "in_sample",
+            "sr_ann": 0.7062822836135497,
+            "t_nw": 2.9584174983762326
+          },
+          {
+            "mean_monthly": 0.005706292718179645,
+            "months": 48,
+            "osap": "CF",
+            "period": "oos_pre_pub",
+            "sr_ann": 0.5772846157458497,
+            "t_nw": 0.9857753060115727
+          },
+          {
+            "mean_monthly": 0.004679812135317232,
+            "months": 348,
+            "osap": "CF",
+            "period": "post_pub",
+            "sr_ann": 0.2573867750902154,
+            "t_nw": 1.2285469793159816
+          },
+          {
+            "mean_monthly": 0.003327906731526779,
+            "months": 198,
+            "osap": "CF",
+            "period": "pre_sample",
+            "sr_ann": 0.3875589090248008,
+            "t_nw": 1.4519963638912519
+          },
+          {
+            "mean_monthly": 0.0026216047703914707,
+            "months": 360,
+            "osap": "DolVol",
+            "period": "in_sample",
+            "sr_ann": 0.31578144109527656,
+            "t_nw": 2.228384689804709
+          },
+          {
+            "mean_monthly": -0.002880467522323315,
+            "months": 36,
+            "osap": "DolVol",
+            "period": "oos_pre_pub",
+            "sr_ann": -0.2737222189765864,
+            "t_nw": -0.5817453936193747
+          },
+          {
+            "mean_monthly": 0.0005897731833251875,
+            "months": 300,
+            "osap": "DolVol",
+            "period": "post_pub",
+            "sr_ann": 0.06816152082128978,
+            "t_nw": 0.35266712234201053
+          },
+          {
+            "mean_monthly": 0.002179333264135675,
+            "months": 478,
+            "osap": "DolVol",
+            "period": "pre_sample",
+            "sr_ann": 0.17855702202596999,
+            "t_nw": 1.4363055809468481
+          },
+          {
+            "mean_monthly": 0.002849390165442093,
+            "months": 180,
+            "osap": "EP",
+            "period": "in_sample",
+            "sr_ann": 0.36701843306762166,
+            "t_nw": 1.489650527089024
+          },
+          {
+            "mean_monthly": 0.008716430262109763,
+            "months": 72,
+            "osap": "EP",
+            "period": "oos_pre_pub",
+            "sr_ann": 0.7649681416855143,
+            "t_nw": 2.09541556598091
+          },
+          {
+            "mean_monthly": 0.0028293100486746713,
+            "months": 552,
+            "osap": "EP",
+            "period": "post_pub",
+            "sr_ann": 0.27423379435292583,
+            "t_nw": 1.598863736669474
+          },
+          {
+            "mean_monthly": 0.005450190737654321,
+            "months": 72,
+            "osap": "EP",
+            "period": "pre_sample",
+            "sr_ann": 0.889327227836425,
+            "t_nw": 2.123474575445549
+          },
+          {
+            "mean_monthly": 0.0030534664158882304,
+            "months": 576,
+            "osap": "GP",
+            "period": "in_sample",
+            "sr_ann": 0.340831453035536,
+            "t_nw": 2.17469568404119
+          },
+          {
+            "mean_monthly": 0.003598462677001977,
+            "months": 36,
+            "osap": "GP",
+            "period": "oos_pre_pub",
+            "sr_ann": 0.6809246715273893,
+            "t_nw": 1.0769576126640863
+          },
+          {
+            "mean_monthly": 0.009686766542895705,
+            "months": 120,
+            "osap": "GP",
+            "period": "post_pub",
+            "sr_ann": 1.0413440089215702,
+            "t_nw": 2.765268701196294
+          },
+          {
+            "mean_monthly": 0.004523935843676584,
+            "months": 138,
+            "osap": "GP",
+            "period": "pre_sample",
+            "sr_ann": 0.626096316223661,
+            "t_nw": 1.680640164654014
+          },
+          {
+            "mean_monthly": 0.005623268267906939,
+            "months": 468,
+            "osap": "High52",
+            "period": "in_sample",
+            "sr_ann": 0.4868284224756915,
+            "t_nw": 3.4674074980853633
+          },
+          {
+            "mean_monthly": 0.0033721342164653536,
+            "months": 36,
+            "osap": "High52",
+            "period": "oos_pre_pub",
+            "sr_ann": 0.17844106907400156,
+            "t_nw": 0.2699048088528412
+          },
+          {
+            "mean_monthly": -0.00038836705220443135,
+            "months": 228,
+            "osap": "High52",
+            "period": "post_pub",
+            "sr_ann": -0.031089533355291108,
+            "t_nw": -0.12092569458066785
+          },
+          {
+            "mean_monthly": 0.0005287581953991244,
+            "months": 438,
+            "osap": "High52",
+            "period": "pre_sample",
+            "sr_ann": 0.02676285423463202,
+            "t_nw": 0.17365521734137776
+          },
+          {
+            "mean_monthly": 0.0033666128748246135,
+            "months": 456,
+            "osap": "IdioVol3F",
+            "period": "in_sample",
+            "sr_ann": 0.20903220345393542,
+            "t_nw": 1.2597154543326365
+          },
+          {
+            "mean_monthly": 0.0047101196453580236,
+            "months": 72,
+            "osap": "IdioVol3F",
+            "period": "oos_pre_pub",
+            "sr_ann": 0.199305719505783,
+            "t_nw": 0.492406555706437
+          },
+          {
+            "mean_monthly": 0.003237438503854576,
+            "months": 204,
+            "osap": "IdioVol3F",
+            "period": "post_pub",
+            "sr_ann": 0.23023475164046284,
+            "t_nw": 0.7723564436784828
+          },
+          {
+            "mean_monthly": 0.0031433075724640997,
+            "months": 437,
+            "osap": "IdioVol3F",
+            "period": "pre_sample",
+            "sr_ann": 0.2231951267991546,
+            "t_nw": 1.3188673134654396
+          },
+          {
+            "mean_monthly": 0.004030097207426583,
+            "months": 408,
+            "osap": "Illiquidity",
+            "period": "in_sample",
+            "sr_ann": 0.5634459767712738,
+            "t_nw": 3.4513709142934346
+          },
+          {
+            "mean_monthly": 0.0042007577533042,
+            "months": 60,
+            "osap": "Illiquidity",
+            "period": "oos_pre_pub",
+            "sr_ann": 0.30837651827661217,
+            "t_nw": 0.6998070400817019
+          },
+          {
+            "mean_monthly": -0.0003949173525874723,
+            "months": 252,
+            "osap": "Illiquidity",
+            "period": "post_pub",
+            "sr_ann": -0.06425453844289525,
+            "t_nw": -0.29934683300997905
+          },
+          {
+            "mean_monthly": 0.005081291263773126,
+            "months": 438,
+            "osap": "Illiquidity",
+            "period": "pre_sample",
+            "sr_ann": 0.3361358284477501,
+            "t_nw": 2.0290591813426557
+          },
+          {
+            "mean_monthly": 0.0020416860928247835,
+            "months": 360,
+            "osap": "Leverage",
+            "period": "in_sample",
+            "sr_ann": 0.27363611969136425,
+            "t_nw": 1.436604552691419
+          },
+          {
+            "mean_monthly": 0.0075467615963584365,
+            "months": 84,
+            "osap": "Leverage",
+            "period": "oos_pre_pub",
+            "sr_ann": 0.7503334300867213,
+            "t_nw": 1.9481938459911823
+          },
+          {
+            "mean_monthly": 0.003694946300744583,
+            "months": 420,
+            "osap": "Leverage",
+            "period": "post_pub",
+            "sr_ann": 0.22373343140392804,
+            "t_nw": 1.0531988784681474
+          },
+          {
+            "mean_monthly": NaN,
+            "months": 6,
+            "osap": "Leverage",
+            "period": "pre_sample",
+            "sr_ann": 1.3398632579239664,
+            "t_nw": NaN
+          },
+          {
+            "mean_monthly": 0.004236214684027181,
+            "months": 528,
+            "osap": "MaxRet",
+            "period": "in_sample",
+            "sr_ann": 0.21976528117395625,
+            "t_nw": 1.393818642215311
+          },
+          {
+            "mean_monthly": 0.002911441519618299,
+            "months": 72,
+            "osap": "MaxRet",
+            "period": "oos_pre_pub",
+            "sr_ann": 0.14193363651119603,
+            "t_nw": 0.30122606143779024
+          },
+          {
+            "mean_monthly": 0.0008130154563508146,
+            "months": 144,
+            "osap": "MaxRet",
+            "period": "post_pub",
+            "sr_ann": 0.049712591293840994,
+            "t_nw": 0.17959593068869034
+          },
+          {
+            "mean_monthly": 0.005992740496986062,
+            "months": 431,
+            "osap": "MaxRet",
+            "period": "pre_sample",
+            "sr_ann": 0.34244801117469137,
+            "t_nw": 1.9670772870049522
+          },
+          {
+            "mean_monthly": 0.014887708371456707,
+            "months": 312,
+            "osap": "Mom12m",
+            "period": "in_sample",
+            "sr_ann": 1.0633155195021522,
+            "t_nw": 5.77662077280287
+          },
+          {
+            "mean_monthly": 0.018573751994605314,
+            "months": 48,
+            "osap": "Mom12m",
+            "period": "oos_pre_pub",
+            "sr_ann": 1.5408919297660295,
+            "t_nw": 2.783300900084338
+          },
+          {
+            "mean_monthly": 0.0068205709666064734,
+            "months": 360,
+            "osap": "Mom12m",
+            "period": "post_pub",
+            "sr_ann": 0.3134276191173047,
+            "t_nw": 1.6551116552938439
+          },
+          {
+            "mean_monthly": 0.008127768358958405,
+            "months": 444,
+            "osap": "Mom12m",
+            "period": "pre_sample",
+            "sr_ann": 0.34904433513246297,
+            "t_nw": 2.080961587861876
+          },
+          {
+            "mean_monthly": 0.011422868114920562,
+            "months": 312,
+            "osap": "Mom6m",
+            "period": "in_sample",
+            "sr_ann": 0.9088439396598565,
+            "t_nw": 4.599205134370766
+          },
+          {
+            "mean_monthly": 0.0049875669242079035,
+            "months": 48,
+            "osap": "Mom6m",
+            "period": "oos_pre_pub",
+            "sr_ann": 0.4228645485446713,
+            "t_nw": 0.8743432404687953
+          },
+          {
+            "mean_monthly": 0.010958938862355294,
+            "months": 360,
+            "osap": "Mom6m",
+            "period": "post_pub",
+            "sr_ann": 0.5123272985007962,
+            "t_nw": 2.9739326716618892
+          },
+          {
+            "mean_monthly": 0.00407335252815685,
+            "months": 450,
+            "osap": "Mom6m",
+            "period": "pre_sample",
+            "sr_ann": 0.18699869545129275,
+            "t_nw": 1.0061460024335167
+          },
+          {
+            "mean_monthly": 0.004158755525751007,
+            "months": 456,
+            "osap": "MomSeason",
+            "period": "in_sample",
+            "sr_ann": 0.5115327174687472,
+            "t_nw": 3.1954665464271526
+          },
+          {
+            "mean_monthly": 0.0020709732701930834,
+            "months": 72,
+            "osap": "MomSeason",
+            "period": "oos_pre_pub",
+            "sr_ann": 0.3509212324240567,
+            "t_nw": 1.1214190042907393
+          },
+          {
+            "mean_monthly": -6.715328049506375e-05,
+            "months": 180,
+            "osap": "MomSeason",
+            "period": "post_pub",
+            "sr_ann": -0.0082792535158824,
+            "t_nw": -0.029384895852335547
+          },
+          {
+            "mean_monthly": 0.00938613837097189,
+            "months": 444,
+            "osap": "MomSeason",
+            "period": "pre_sample",
+            "sr_ann": 0.8785390770732752,
+            "t_nw": 5.483821746726723
+          },
+          {
+            "mean_monthly": 0.005800599762060752,
+            "months": 324,
+            "osap": "OperProf",
+            "period": "in_sample",
+            "sr_ann": 0.48812537690569685,
+            "t_nw": 2.011870064262371
+          },
+          {
+            "mean_monthly": 0.006368557174750512,
+            "months": 36,
+            "osap": "OperProf",
+            "period": "oos_pre_pub",
+            "sr_ann": 0.7747336868556052,
+            "t_nw": 1.6727555410037527
+          },
+          {
+            "mean_monthly": 0.004256637157288949,
+            "months": 204,
+            "osap": "OperProf",
+            "period": "post_pub",
+            "sr_ann": 0.527516861453277,
+            "t_nw": 2.126227774402355
+          },
+          {
+            "mean_monthly": -0.001587315324431107,
+            "months": 162,
+            "osap": "OperProf",
+            "period": "pre_sample",
+            "sr_ann": -0.25389925940454583,
+            "t_nw": -0.764860869132922
+          },
+          {
+            "mean_monthly": 0.0018043541777854333,
+            "months": 456,
+            "osap": "RealizedVol",
+            "period": "in_sample",
+            "sr_ann": 0.10238276956344826,
+            "t_nw": 0.5983154288362008
+          },
+          {
+            "mean_monthly": 0.005862410712735298,
+            "months": 72,
+            "osap": "RealizedVol",
+            "period": "oos_pre_pub",
+            "sr_ann": 0.21830714682826105,
+            "t_nw": 0.5941938100603622
+          },
+          {
+            "mean_monthly": 0.0026956045808494747,
+            "months": 204,
+            "osap": "RealizedVol",
+            "period": "post_pub",
+            "sr_ann": 0.14785155551576157,
+            "t_nw": 0.5884451583834951
+          },
+          {
+            "mean_monthly": 0.0025219354588205006,
+            "months": 437,
+            "osap": "RealizedVol",
+            "period": "pre_sample",
+            "sr_ann": 0.1485527953370919,
+            "t_nw": 0.8683949286127168
+          },
+          {
+            "mean_monthly": 0.0016726724507193688,
+            "months": 180,
+            "osap": "RoE",
+            "period": "in_sample",
+            "sr_ann": 0.33681880814933274,
+            "t_nw": 1.0985462172804552
+          },
+          {
+            "mean_monthly": 0.004862291407566037,
+            "months": 36,
+            "osap": "RoE",
+            "period": "oos_pre_pub",
+            "sr_ann": 0.9629517076286003,
+            "t_nw": 1.6762185373217413
+          },
+          {
+            "mean_monthly": 0.0038867822759609157,
+            "months": 324,
+            "osap": "RoE",
+            "period": "post_pub",
+            "sr_ann": 0.3507579638259061,
+            "t_nw": 1.6546058178834684
+          },
+          {
+            "mean_monthly": 0.00013429757192697883,
+            "months": 210,
+            "osap": "RoE",
+            "period": "pre_sample",
+            "sr_ann": 0.018469518962434532,
+            "t_nw": 0.07198056017957224
+          },
+          {
+            "mean_monthly": 0.004265564897270927,
+            "months": 156,
+            "osap": "SP",
+            "period": "in_sample",
+            "sr_ann": 0.5084432339071213,
+            "t_nw": 1.2540732082734118
+          },
+          {
+            "mean_monthly": 0.008363739047369275,
+            "months": 60,
+            "osap": "SP",
+            "period": "oos_pre_pub",
+            "sr_ann": 0.9911194070065596,
+            "t_nw": 1.6803402143068094
+          },
+          {
+            "mean_monthly": 0.006891821793721388,
+            "months": 324,
+            "osap": "SP",
+            "period": "post_pub",
+            "sr_ann": 0.40061471257684883,
+            "t_nw": 1.691680390703897
+          },
+          {
+            "mean_monthly": 0.004531379786162385,
+            "months": 330,
+            "osap": "SP",
+            "period": "pre_sample",
+            "sr_ann": 0.5844599562593741,
+            "t_nw": 2.9132462813223996
+          },
+          {
+            "mean_monthly": 0.014874982614630466,
+            "months": 648,
+            "osap": "STreversal",
+            "period": "in_sample",
+            "sr_ann": 1.2471218144514655,
+            "t_nw": 7.6095491730385545
+          },
+          {
+            "mean_monthly": 0.0012777565742706422,
+            "months": 36,
+            "osap": "STreversal",
+            "period": "oos_pre_pub",
+            "sr_ann": 0.13312661147717578,
+            "t_nw": 0.1929506506506794
+          },
+          {
+            "mean_monthly": 0.0010990222909162282,
+            "months": 396,
+            "osap": "STreversal",
+            "period": "post_pub",
+            "sr_ann": 0.06014874714262761,
+            "t_nw": 0.4157425115835388
+          },
+          {
+            "mean_monthly": 0.0257856724159316,
+            "months": 95,
+            "osap": "STreversal",
+            "period": "pre_sample",
+            "sr_ann": 1.1049760866998635,
+            "t_nw": 2.4289795307744666
+          },
+          {
+            "mean_monthly": 0.0060148077148652205,
+            "months": 408,
+            "osap": "ShareIss1Y",
+            "period": "in_sample",
+            "sr_ann": 0.7288854237083041,
+            "t_nw": 3.99345584774241
+          },
+          {
+            "mean_monthly": 0.003031357478814928,
+            "months": 60,
+            "osap": "ShareIss1Y",
+            "period": "oos_pre_pub",
+            "sr_ann": 0.5320535301450542,
+            "t_nw": 1.0064882909250639
+          },
+          {
+            "mean_monthly": 0.005068324225242937,
+            "months": 180,
+            "osap": "ShareIss1Y",
+            "period": "post_pub",
+            "sr_ann": 0.5997813343712851,
+            "t_nw": 2.0210127991652413
+          },
+          {
+            "mean_monthly": 0.0012395602589701008,
+            "months": 510,
+            "osap": "ShareIss1Y",
+            "period": "pre_sample",
+            "sr_ann": 0.28347971593617144,
+            "t_nw": 1.7812330865663746
+          },
+          {
+            "mean_monthly": 0.0020511457773630232,
+            "months": 594,
+            "osap": "Size",
+            "period": "in_sample",
+            "sr_ann": 0.2548810733180067,
+            "t_nw": 1.7232750829702361
+          },
+          {
+            "mean_monthly": 0.007009367960544028,
+            "months": 72,
+            "osap": "Size",
+            "period": "oos_pre_pub",
+            "sr_ann": 1.4171678513547474,
+            "t_nw": 3.8114627728044868
+          },
+          {
+            "mean_monthly": -0.0005364606520750423,
+            "months": 504,
+            "osap": "Size",
+            "period": "post_pub",
+            "sr_ann": -0.0875545811355423,
+            "t_nw": -0.6085990189953543
+          }
+        ],
         "n_signals": 23,
         "pooled_decay": {
           "a": 0.9999999999999989,
@@ -1825,6 +2787,31 @@
           "obs": 23572,
           "t_post": -0.31039300945426695,
           "t_pre": 0.41050337975346984
+        },
+        "pooled_decay_strict_sample": {
+          "a": 1.0000000000000049,
+          "b_post": -0.26807365166429326,
+          "b_pre": 0.15808209834433407,
+          "by_period": {
+            "in_sample": {
+              "obs": 8910,
+              "signals": 23
+            },
+            "oos_pre_pub": {
+              "obs": 1284,
+              "signals": 23
+            },
+            "post_pub": {
+              "obs": 7224,
+              "signals": 23
+            }
+          },
+          "dropped": [],
+          "n_signals_dropped": 0,
+          "n_signals_used": 23,
+          "obs": 17418,
+          "t_post": -0.999400658080363,
+          "t_pre": 0.2516849034068971
         },
         "window_full": [
           {
@@ -3373,6 +4360,736 @@
             "t_nw": 0.5104558545106195
           }
         ],
+        "decay_table_strict_sample": [
+          {
+            "mean_monthly": 0.0068673948003750394,
+            "months": 360,
+            "osap": "Accruals",
+            "period": "in_sample",
+            "sr_ann": 1.2222617141296832,
+            "t_nw": 5.9077648189700405
+          },
+          {
+            "mean_monthly": 0.00600321290639464,
+            "months": 60,
+            "osap": "Accruals",
+            "period": "oos_pre_pub",
+            "sr_ann": 1.9860705986211025,
+            "t_nw": 4.311830995722113
+          },
+          {
+            "mean_monthly": 0.0012747060091526192,
+            "months": 324,
+            "osap": "Accruals",
+            "period": "post_pub",
+            "sr_ann": 0.23474288301942617,
+            "t_nw": 1.0597849490796076
+          },
+          {
+            "mean_monthly": 0.0015682690294632963,
+            "months": 114,
+            "osap": "Accruals",
+            "period": "pre_sample",
+            "sr_ann": 0.29894216109981087,
+            "t_nw": 0.8948430993459189
+          },
+          {
+            "mean_monthly": 0.01510334209128356,
+            "months": 432,
+            "osap": "AssetGrowth",
+            "period": "in_sample",
+            "sr_ann": 1.2930962722105916,
+            "t_nw": 6.73255433932865
+          },
+          {
+            "mean_monthly": -0.0041492055909725725,
+            "months": 60,
+            "osap": "AssetGrowth",
+            "period": "oos_pre_pub",
+            "sr_ann": -0.46444683430079386,
+            "t_nw": -1.075511135950947
+          },
+          {
+            "mean_monthly": 0.007178198993271808,
+            "months": 180,
+            "osap": "AssetGrowth",
+            "period": "post_pub",
+            "sr_ann": 0.6978174682787023,
+            "t_nw": 2.4246982674580027
+          },
+          {
+            "mean_monthly": 0.002039836162563982,
+            "months": 186,
+            "osap": "AssetGrowth",
+            "period": "pre_sample",
+            "sr_ann": 0.34757834426733547,
+            "t_nw": 1.3672892645530899
+          },
+          {
+            "mean_monthly": 0.011558908283220586,
+            "months": 180,
+            "osap": "BM",
+            "period": "in_sample",
+            "sr_ann": 0.9882905085216324,
+            "t_nw": 3.9117666849559307
+          },
+          {
+            "mean_monthly": 0.003309746703541218,
+            "months": 48,
+            "osap": "BM",
+            "period": "oos_pre_pub",
+            "sr_ann": 0.31583344382407613,
+            "t_nw": 0.49607819029534367
+          },
+          {
+            "mean_monthly": 0.006554815268303391,
+            "months": 516,
+            "osap": "BM",
+            "period": "post_pub",
+            "sr_ann": 0.5100927482674671,
+            "t_nw": 2.892535242109135
+          },
+          {
+            "mean_monthly": 0.0025793260502921444,
+            "months": 126,
+            "osap": "BM",
+            "period": "pre_sample",
+            "sr_ann": 0.3382963952992919,
+            "t_nw": 1.1124574079419813
+          },
+          {
+            "mean_monthly": 0.006800686639692832,
+            "months": 480,
+            "osap": "Beta",
+            "period": "in_sample",
+            "sr_ann": 0.2782795541599696,
+            "t_nw": 1.834093776910895
+          },
+          {
+            "mean_monthly": -0.018505179463721766,
+            "months": 60,
+            "osap": "Beta",
+            "period": "oos_pre_pub",
+            "sr_ann": -0.960373030459137,
+            "t_nw": -2.3343276355412046
+          },
+          {
+            "mean_monthly": 0.002709919695274206,
+            "months": 600,
+            "osap": "Beta",
+            "period": "post_pub",
+            "sr_ann": 0.1294682734315046,
+            "t_nw": 0.8796269126971187
+          },
+          {
+            "mean_monthly": 0.014548612906844739,
+            "months": 10,
+            "osap": "Beta",
+            "period": "pre_sample",
+            "sr_ann": 1.4909170666047815,
+            "t_nw": 2.0066177077762246
+          },
+          {
+            "mean_monthly": 0.008199827993956755,
+            "months": 276,
+            "osap": "CF",
+            "period": "in_sample",
+            "sr_ann": 0.831274250185563,
+            "t_nw": 3.802113703988403
+          },
+          {
+            "mean_monthly": -0.0051937259350086015,
+            "months": 48,
+            "osap": "CF",
+            "period": "oos_pre_pub",
+            "sr_ann": -0.2993601011154795,
+            "t_nw": -0.712515328560277
+          },
+          {
+            "mean_monthly": 0.0032733706564188536,
+            "months": 348,
+            "osap": "CF",
+            "period": "post_pub",
+            "sr_ann": 0.20689718701323467,
+            "t_nw": 1.0653055067824682
+          },
+          {
+            "mean_monthly": 0.0014878692474607465,
+            "months": 198,
+            "osap": "CF",
+            "period": "pre_sample",
+            "sr_ann": 0.1845040412655224,
+            "t_nw": 0.6400406461824105
+          },
+          {
+            "mean_monthly": 0.007814971460085203,
+            "months": 360,
+            "osap": "DolVol",
+            "period": "in_sample",
+            "sr_ann": 0.5270582787414774,
+            "t_nw": 3.197836709818862
+          },
+          {
+            "mean_monthly": 0.002392827607550166,
+            "months": 36,
+            "osap": "DolVol",
+            "period": "oos_pre_pub",
+            "sr_ann": 0.16758045100005972,
+            "t_nw": 0.3129194732573181
+          },
+          {
+            "mean_monthly": 0.004241175604862152,
+            "months": 300,
+            "osap": "DolVol",
+            "period": "post_pub",
+            "sr_ann": 0.4004483462759849,
+            "t_nw": 2.2155084600177286
+          },
+          {
+            "mean_monthly": 0.009305226877379794,
+            "months": 478,
+            "osap": "DolVol",
+            "period": "pre_sample",
+            "sr_ann": 0.44356248536814213,
+            "t_nw": 2.96438434272129
+          },
+          {
+            "mean_monthly": 0.0036679259445078394,
+            "months": 180,
+            "osap": "EP",
+            "period": "in_sample",
+            "sr_ann": 0.5343988229760284,
+            "t_nw": 2.226825385567457
+          },
+          {
+            "mean_monthly": 0.007321722205094396,
+            "months": 72,
+            "osap": "EP",
+            "period": "oos_pre_pub",
+            "sr_ann": 0.6163853277606959,
+            "t_nw": 1.85903154976108
+          },
+          {
+            "mean_monthly": 0.002338454132403776,
+            "months": 552,
+            "osap": "EP",
+            "period": "post_pub",
+            "sr_ann": 0.2793546520868847,
+            "t_nw": 1.6684934316477664
+          },
+          {
+            "mean_monthly": 0.005124188835126242,
+            "months": 72,
+            "osap": "EP",
+            "period": "pre_sample",
+            "sr_ann": 0.9067788218339224,
+            "t_nw": 2.128689751043109
+          },
+          {
+            "mean_monthly": 0.0030352052050784195,
+            "months": 576,
+            "osap": "GP",
+            "period": "in_sample",
+            "sr_ann": 0.34885493552869584,
+            "t_nw": 2.21950770550236
+          },
+          {
+            "mean_monthly": 0.004386256244656015,
+            "months": 36,
+            "osap": "GP",
+            "period": "oos_pre_pub",
+            "sr_ann": 0.8306669642234661,
+            "t_nw": 1.2982699649694722
+          },
+          {
+            "mean_monthly": 0.009264181678492566,
+            "months": 120,
+            "osap": "GP",
+            "period": "post_pub",
+            "sr_ann": 0.7331427130899935,
+            "t_nw": 2.4401237962608997
+          },
+          {
+            "mean_monthly": 0.005081329498499433,
+            "months": 138,
+            "osap": "GP",
+            "period": "pre_sample",
+            "sr_ann": 0.6988712393717655,
+            "t_nw": 1.8460593264765937
+          },
+          {
+            "mean_monthly": 0.004196257948061755,
+            "months": 468,
+            "osap": "High52",
+            "period": "in_sample",
+            "sr_ann": 0.2556832984469957,
+            "t_nw": 1.8085213892402088
+          },
+          {
+            "mean_monthly": -0.0051739165557919044,
+            "months": 36,
+            "osap": "High52",
+            "period": "oos_pre_pub",
+            "sr_ann": -0.23103337020903378,
+            "t_nw": -0.3253855087723735
+          },
+          {
+            "mean_monthly": 0.00205453358873571,
+            "months": 228,
+            "osap": "High52",
+            "period": "post_pub",
+            "sr_ann": 0.13747581228572608,
+            "t_nw": 0.47939493736722527
+          },
+          {
+            "mean_monthly": -0.004493026482445761,
+            "months": 438,
+            "osap": "High52",
+            "period": "pre_sample",
+            "sr_ann": -0.18124811690740703,
+            "t_nw": -1.1394356193853794
+          },
+          {
+            "mean_monthly": 0.009545185492172092,
+            "months": 456,
+            "osap": "IdioVol3F",
+            "period": "in_sample",
+            "sr_ann": 0.5153830511379339,
+            "t_nw": 2.9302372749798438
+          },
+          {
+            "mean_monthly": 0.002201691648155969,
+            "months": 72,
+            "osap": "IdioVol3F",
+            "period": "oos_pre_pub",
+            "sr_ann": 0.07955862807229026,
+            "t_nw": 0.20619454867634898
+          },
+          {
+            "mean_monthly": 0.002914560098872012,
+            "months": 204,
+            "osap": "IdioVol3F",
+            "period": "post_pub",
+            "sr_ann": 0.17527136875527236,
+            "t_nw": 0.591242908907804
+          },
+          {
+            "mean_monthly": 0.0027945445822590894,
+            "months": 437,
+            "osap": "IdioVol3F",
+            "period": "pre_sample",
+            "sr_ann": 0.16580673155911255,
+            "t_nw": 0.9739888564103832
+          },
+          {
+            "mean_monthly": 0.0038809105009678184,
+            "months": 408,
+            "osap": "Illiquidity",
+            "period": "in_sample",
+            "sr_ann": 0.47568092410849216,
+            "t_nw": 2.6721963672326075
+          },
+          {
+            "mean_monthly": -0.0003963874737766749,
+            "months": 60,
+            "osap": "Illiquidity",
+            "period": "oos_pre_pub",
+            "sr_ann": -0.03772744181782063,
+            "t_nw": -0.09084273510159241
+          },
+          {
+            "mean_monthly": 0.00044124461443091503,
+            "months": 252,
+            "osap": "Illiquidity",
+            "period": "post_pub",
+            "sr_ann": 0.07779917854908011,
+            "t_nw": 0.43350647303545436
+          },
+          {
+            "mean_monthly": 0.0032315595623090146,
+            "months": 438,
+            "osap": "Illiquidity",
+            "period": "pre_sample",
+            "sr_ann": 0.28544854792260826,
+            "t_nw": 1.6923022075263288
+          },
+          {
+            "mean_monthly": 0.003622701328265299,
+            "months": 360,
+            "osap": "Leverage",
+            "period": "in_sample",
+            "sr_ann": 0.48692242927707635,
+            "t_nw": 2.6374190085652343
+          },
+          {
+            "mean_monthly": 0.011081682763838358,
+            "months": 84,
+            "osap": "Leverage",
+            "period": "oos_pre_pub",
+            "sr_ann": 1.5064182616645625,
+            "t_nw": 3.676483036796759
+          },
+          {
+            "mean_monthly": 0.0033667486090675136,
+            "months": 420,
+            "osap": "Leverage",
+            "period": "post_pub",
+            "sr_ann": 0.21752763734310926,
+            "t_nw": 1.0055714640484215
+          },
+          {
+            "mean_monthly": NaN,
+            "months": 6,
+            "osap": "Leverage",
+            "period": "pre_sample",
+            "sr_ann": -0.28908289813065885,
+            "t_nw": NaN
+          },
+          {
+            "mean_monthly": 0.008528507024222684,
+            "months": 528,
+            "osap": "MaxRet",
+            "period": "in_sample",
+            "sr_ann": 0.39807192115615486,
+            "t_nw": 2.4863389630100485
+          },
+          {
+            "mean_monthly": 0.0037218255122989123,
+            "months": 72,
+            "osap": "MaxRet",
+            "period": "oos_pre_pub",
+            "sr_ann": 0.16339764841048687,
+            "t_nw": 0.36538379687499883
+          },
+          {
+            "mean_monthly": 0.0033611592054363856,
+            "months": 144,
+            "osap": "MaxRet",
+            "period": "post_pub",
+            "sr_ann": 0.1839842982615632,
+            "t_nw": 0.7029335217882868
+          },
+          {
+            "mean_monthly": 0.006304583471270621,
+            "months": 431,
+            "osap": "MaxRet",
+            "period": "pre_sample",
+            "sr_ann": 0.29972476987508195,
+            "t_nw": 1.6740691759263175
+          },
+          {
+            "mean_monthly": 0.012758044577641715,
+            "months": 312,
+            "osap": "Mom12m",
+            "period": "in_sample",
+            "sr_ann": 0.8363491275842306,
+            "t_nw": 4.877374084436628
+          },
+          {
+            "mean_monthly": -0.0007322343404877031,
+            "months": 48,
+            "osap": "Mom12m",
+            "period": "oos_pre_pub",
+            "sr_ann": -0.03781666177472895,
+            "t_nw": -0.09403406783995996
+          },
+          {
+            "mean_monthly": 0.007504927300553052,
+            "months": 360,
+            "osap": "Mom12m",
+            "period": "post_pub",
+            "sr_ann": 0.2898556749758677,
+            "t_nw": 1.5865448242889455
+          },
+          {
+            "mean_monthly": 0.007152228309618445,
+            "months": 444,
+            "osap": "Mom12m",
+            "period": "pre_sample",
+            "sr_ann": 0.2688025298135312,
+            "t_nw": 1.734131679613517
+          },
+          {
+            "mean_monthly": 0.009744318318826287,
+            "months": 312,
+            "osap": "Mom6m",
+            "period": "in_sample",
+            "sr_ann": 0.6761067147732472,
+            "t_nw": 3.696525803169302
+          },
+          {
+            "mean_monthly": -0.01093527766812541,
+            "months": 48,
+            "osap": "Mom6m",
+            "period": "oos_pre_pub",
+            "sr_ann": -0.6116126639632778,
+            "t_nw": -1.467115387394859
+          },
+          {
+            "mean_monthly": 0.00992898160235164,
+            "months": 360,
+            "osap": "Mom6m",
+            "period": "post_pub",
+            "sr_ann": 0.40342640416173275,
+            "t_nw": 2.657107487906941
+          },
+          {
+            "mean_monthly": 0.0016750147188173124,
+            "months": 450,
+            "osap": "Mom6m",
+            "period": "pre_sample",
+            "sr_ann": 0.06942230353107434,
+            "t_nw": 0.39995358546697907
+          },
+          {
+            "mean_monthly": 0.008209818006136639,
+            "months": 456,
+            "osap": "MomSeason",
+            "period": "in_sample",
+            "sr_ann": 0.9592039516265388,
+            "t_nw": 5.421793730264394
+          },
+          {
+            "mean_monthly": 0.006654143746835608,
+            "months": 72,
+            "osap": "MomSeason",
+            "period": "oos_pre_pub",
+            "sr_ann": 0.9375612422685803,
+            "t_nw": 2.901364345967047
+          },
+          {
+            "mean_monthly": 0.0011240153969158603,
+            "months": 180,
+            "osap": "MomSeason",
+            "period": "post_pub",
+            "sr_ann": 0.09085054842369693,
+            "t_nw": 0.3163157988217509
+          },
+          {
+            "mean_monthly": 0.00809666303656052,
+            "months": 444,
+            "osap": "MomSeason",
+            "period": "pre_sample",
+            "sr_ann": 0.6608654075473829,
+            "t_nw": 4.137231479365278
+          },
+          {
+            "mean_monthly": 0.007210450675151074,
+            "months": 324,
+            "osap": "OperProf",
+            "period": "in_sample",
+            "sr_ann": 0.5833882570310098,
+            "t_nw": 2.516310071764633
+          },
+          {
+            "mean_monthly": 0.008170071354160272,
+            "months": 36,
+            "osap": "OperProf",
+            "period": "oos_pre_pub",
+            "sr_ann": 0.9490636819174297,
+            "t_nw": 2.06302499671005
+          },
+          {
+            "mean_monthly": 0.004762853238297939,
+            "months": 204,
+            "osap": "OperProf",
+            "period": "post_pub",
+            "sr_ann": 0.5798739249684519,
+            "t_nw": 2.3551056141536995
+          },
+          {
+            "mean_monthly": -0.0013603134900058466,
+            "months": 162,
+            "osap": "OperProf",
+            "period": "pre_sample",
+            "sr_ann": -0.2154819554537843,
+            "t_nw": -0.640945202354046
+          },
+          {
+            "mean_monthly": 0.008397323312701366,
+            "months": 456,
+            "osap": "RealizedVol",
+            "period": "in_sample",
+            "sr_ann": 0.41951558301066905,
+            "t_nw": 2.364177413097551
+          },
+          {
+            "mean_monthly": 0.005165571338744671,
+            "months": 72,
+            "osap": "RealizedVol",
+            "period": "oos_pre_pub",
+            "sr_ann": 0.16612911357276672,
+            "t_nw": 0.4132928368320151
+          },
+          {
+            "mean_monthly": 0.0017429730314374252,
+            "months": 204,
+            "osap": "RealizedVol",
+            "period": "post_pub",
+            "sr_ann": 0.08743299830786408,
+            "t_nw": 0.3303573884724737
+          },
+          {
+            "mean_monthly": 0.002196698883691723,
+            "months": 437,
+            "osap": "RealizedVol",
+            "period": "pre_sample",
+            "sr_ann": 0.11811641690811285,
+            "t_nw": 0.6814538894982728
+          },
+          {
+            "mean_monthly": 0.003271710167742649,
+            "months": 180,
+            "osap": "RoE",
+            "period": "in_sample",
+            "sr_ann": 0.7415067445395591,
+            "t_nw": 2.3008779061193247
+          },
+          {
+            "mean_monthly": 0.005507905348282633,
+            "months": 36,
+            "osap": "RoE",
+            "period": "oos_pre_pub",
+            "sr_ann": 1.3067741132550545,
+            "t_nw": 1.8210325461083685
+          },
+          {
+            "mean_monthly": 0.003995935763985385,
+            "months": 324,
+            "osap": "RoE",
+            "period": "post_pub",
+            "sr_ann": 0.40637207984658696,
+            "t_nw": 1.8211358592934113
+          },
+          {
+            "mean_monthly": -3.331823784890345e-05,
+            "months": 210,
+            "osap": "RoE",
+            "period": "pre_sample",
+            "sr_ann": -0.004714227112619614,
+            "t_nw": -0.01713436530461154
+          },
+          {
+            "mean_monthly": 0.007154857441396051,
+            "months": 156,
+            "osap": "SP",
+            "period": "in_sample",
+            "sr_ann": 0.7965235399107874,
+            "t_nw": 1.9647411135331176
+          },
+          {
+            "mean_monthly": 0.01557425174412372,
+            "months": 60,
+            "osap": "SP",
+            "period": "oos_pre_pub",
+            "sr_ann": 1.8748819626923605,
+            "t_nw": 2.833149332132372
+          },
+          {
+            "mean_monthly": 0.008963385454924306,
+            "months": 324,
+            "osap": "SP",
+            "period": "post_pub",
+            "sr_ann": 0.6088311459965942,
+            "t_nw": 2.487744951152907
+          },
+          {
+            "mean_monthly": 0.006067214300015076,
+            "months": 330,
+            "osap": "SP",
+            "period": "pre_sample",
+            "sr_ann": 0.6310078386529443,
+            "t_nw": 3.2493871486524526
+          },
+          {
+            "mean_monthly": 0.029629260148655818,
+            "months": 648,
+            "osap": "STreversal",
+            "period": "in_sample",
+            "sr_ann": 1.9090684263103699,
+            "t_nw": 11.16378679157137
+          },
+          {
+            "mean_monthly": 0.030363807885544953,
+            "months": 36,
+            "osap": "STreversal",
+            "period": "oos_pre_pub",
+            "sr_ann": 2.538528969456307,
+            "t_nw": 4.040681261211813
+          },
+          {
+            "mean_monthly": 0.01674819308991244,
+            "months": 396,
+            "osap": "STreversal",
+            "period": "post_pub",
+            "sr_ann": 0.734639074081346,
+            "t_nw": 4.640588213057995
+          },
+          {
+            "mean_monthly": 0.06903705794445496,
+            "months": 95,
+            "osap": "STreversal",
+            "period": "pre_sample",
+            "sr_ann": 2.2176471318051476,
+            "t_nw": 4.05275331426086
+          },
+          {
+            "mean_monthly": 0.006856730859900107,
+            "months": 408,
+            "osap": "ShareIss1Y",
+            "period": "in_sample",
+            "sr_ann": 0.7226883929722382,
+            "t_nw": 3.894021444641306
+          },
+          {
+            "mean_monthly": 0.008992160112887053,
+            "months": 60,
+            "osap": "ShareIss1Y",
+            "period": "oos_pre_pub",
+            "sr_ann": 1.1994947628991501,
+            "t_nw": 2.34171546221846
+          },
+          {
+            "mean_monthly": 0.009264648491906035,
+            "months": 180,
+            "osap": "ShareIss1Y",
+            "period": "post_pub",
+            "sr_ann": 0.6968088968518125,
+            "t_nw": 2.2451019931159233
+          },
+          {
+            "mean_monthly": 0.0025570143989069438,
+            "months": 510,
+            "osap": "ShareIss1Y",
+            "period": "pre_sample",
+            "sr_ann": 0.47406524497140934,
+            "t_nw": 2.9646996679535613
+          },
+          {
+            "mean_monthly": 0.0052082250739937525,
+            "months": 594,
+            "osap": "Size",
+            "period": "in_sample",
+            "sr_ann": 0.3860787333104766,
+            "t_nw": 2.518554585549453
+          },
+          {
+            "mean_monthly": 0.008491588028833598,
+            "months": 72,
+            "osap": "Size",
+            "period": "oos_pre_pub",
+            "sr_ann": 1.1617633279224304,
+            "t_nw": 2.6762097208453195
+          },
+          {
+            "mean_monthly": 0.0007975422620257832,
+            "months": 504,
+            "osap": "Size",
+            "period": "post_pub",
+            "sr_ann": 0.08486933940590943,
+            "t_nw": 0.5104558545106195
+          }
+        ],
         "n_signals": 23,
         "pooled_decay": {
           "a": 0.9999999999999943,
@@ -3400,6 +5117,31 @@
           "obs": 22402,
           "t_post": -0.9960827678942623,
           "t_pre": -0.588095326679914
+        },
+        "pooled_decay_strict_sample": {
+          "a": 1.0000000000000095,
+          "b_post": -0.3807941579249824,
+          "b_pre": -0.3549271573383499,
+          "by_period": {
+            "in_sample": {
+              "obs": 8910,
+              "signals": 23
+            },
+            "oos_pre_pub": {
+              "obs": 1284,
+              "signals": 23
+            },
+            "post_pub": {
+              "obs": 7224,
+              "signals": 23
+            }
+          },
+          "dropped": [],
+          "n_signals_dropped": 0,
+          "n_signals_used": 23,
+          "obs": 17418,
+          "t_post": -2.4236758919659174,
+          "t_pre": -1.216927383730798
         },
         "window_full": [
           {
@@ -3743,8 +5485,8 @@
   "provenance": {
     "config_hash": "44136fa355b3678a",
     "data_snapshot": "2026-12-22",
-    "git_commit": "417347b1f7c318768a2c3d764a624f46cc2e0ee5",
+    "git_commit": "1d6325d8b00ab5d5d9710024dd1d94bf6a2477ab",
     "git_dirty": false,
-    "run_utc": "2026-12-22T15:03:32+00:00"
+    "run_utc": "2026-12-22T15:05:23+00:00"
   }
 }

@@ -75,6 +75,19 @@ như đang nói với interviewer (≤ 5 câu). Mỗi câu ghi file cần đọc
 27. **Pitch 2 phút.** Trình bày project như ở vòng onsite: giả thuyết, dữ liệu và hạn chế lớn nhất, cách validate, kết quả (khi có), điều bạn sẽ làm tiếp.
     > Trả lời:
 
+## G. Nghiên cứu A0 — 23 anomaly OSAP (`evaluation/anomalies.py`, `study_a0.py`)
+
+28. **Q-A0 (dự đoán hậu nghiệm).** Không xem `results/osap/a0_study.json`, hãy ghi dự đoán của bạn: b_post (mức suy giảm sau công bố), tỷ lệ large/op, Sharpe tổ hợp large-cap 2011–2023. Vì đã có số rồi nên câu này chỉ chấm mức hiểu, không tính là dự đoán trước.
+    > Trả lời:
+29. **Định nghĩa in-sample.** Vì sao gộp 1926–1962 vào "in-sample" làm mức suy giảm trông nhỏ đi (−18% so với −38% theo mẫu paper)? Vì sao vẫn giữ phiên bản đã đăng ký làm kết quả chính?
+    > Trả lời:
+30. **DSR ≈ 1 có đáng tin không?** DSR ở đây chỉ trừ cho 4 biến thể tổ hợp (N hiệu dụng 1,13). Còn bước lựa chọn nào khác chưa bị trừ (gợi ý: ai đã chọn 23 anomaly này, và chọn bằng cách nào)?
+    > Trả lời:
+31. **Alpha lật dấu theo giai đoạn.** Tổ hợp large-cap có alpha FF5+UMD ≈ 0 (t = 0,03) trên 1964–2023 nhưng t = 3,6 trên 2011–2023. Hãy đưa ra ít nhất 2 cách giải thích và một cách kiểm tra cho mỗi cách.
+    > Trả lời:
+32. **Tổ hợp thời gian thực.** Chỉ ra đúng dòng code bảo đảm trọng số tại tháng t chỉ dùng return ≤ t−1, và test nào sẽ fail nếu dòng đó sai.
+    > Trả lời:
+
 ## Quyết định cần bạn xác nhận (không phải câu hỏi kiểm tra)
 
 - **Q-D1. Mẫu chính bắt đầu 2011** theo quy tắc độ phủ ≥ 85% (đã chốt trước khi thấy return). Đồng ý giữ, hay muốn ngưỡng khác? Đổi bây giờ vẫn hợp lệ vì chưa có return nào được tính.
