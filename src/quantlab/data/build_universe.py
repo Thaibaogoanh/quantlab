@@ -122,7 +122,7 @@ def main() -> None:
             "n_unique_tickers": iv["ticker"].n_unique(),
             "n_intervals": iv.height,
             "n_tickers_with_multiple_spells": int((iv.group_by("ticker").len()["len"] > 1).sum()),
-            # >1 company name per ticker = true reuse (AAL) OR a rename of the same firm; upper bound
+            # >1 name per ticker = true reuse (AAL) OR rename of the same firm -> upper bound
             "n_tickers_with_multiple_company_names": reused.height,
             "snapshot_size_min": int(sizes["n"].min()),
             "snapshot_size_median": float(sizes["n"].median()),

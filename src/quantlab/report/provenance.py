@@ -38,5 +38,7 @@ def write_result(relpath: str, metrics: dict, **prov_kwargs: Any) -> Path:
     out = RESULTS / relpath
     out.parent.mkdir(parents=True, exist_ok=True)
     payload = {"provenance": provenance(**prov_kwargs), "metrics": metrics}
-    out.write_text(json.dumps(payload, indent=2, sort_keys=True, default=str) + "\n", "utf-8")
+    out.write_text(
+        json.dumps(payload, indent=2, sort_keys=True, default=str) + "\n", "utf-8", newline="\n"
+    )
     return out

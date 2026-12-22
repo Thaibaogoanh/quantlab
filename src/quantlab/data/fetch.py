@@ -78,7 +78,7 @@ def write_manifest(snapshot: str, files: list[RawFile], extra: dict | None = Non
         }
     if extra:
         manifest.setdefault("meta", {}).update(extra)
-    out.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n", "utf-8")
+    out.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n", "utf-8", newline="\n")
     return out
 
 
