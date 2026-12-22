@@ -8,6 +8,7 @@ Data stages (no research numbers):
   prices     Tiingo daily prices, resumable                  (TIINGO_API_KEY)
   edgar      SEC companyfacts + SIC                          (SEC_USER_AGENT)
   osap       OSAP long-short returns                         (huggingface.co reachable)
+  anomalies  study A0 on real OSAP LS: decay, large-cap, combo, DSR  (--prediction)
   panel      monthly research panel (development period only; holdout sealed)
 Research stages (need --prediction, logged to docs/research/trials.csv before running):
   ic         per-signal IC table, replication check vs OSAP
@@ -187,6 +188,50 @@ def stage_osap(_: argparse.Namespace) -> None:
             "osap_category": m and m["category"],
         }
     print(write_result("data_quality/osap_names.json", check, data_snapshot=SNAPSHOT).read_text())
+
+
+def stage_anomalies(a: argparse.Namespace) -> None:
+    """Study A0 on real OSAP LS returns (pre-registered: docs/research/preregistration-osap.md)."""
+    _require_prediction(a)
+    from quantlab import study_a0
+
+    _need(osap.FILES["large"].path, "osap")
+    ff = pl.read_parquet(_p("ff_monthly.parquet"))
+    ls, meta = study_a0.load([s.osap for s in SIGNALS])
+    res = study_a0.run(ls, meta, ff)
+    series = res.pop("_series")
+    out = RESULTS / "osap"
+    out.mkdir(parents=True, exist_ok=True)
+    pl.concat([v.with_columns(pl.lit(k).alias("trial")) for k, v in series.items()]).write_csv(
+        out / "a0_combo_series.csv", line_terminator="\n"
+    )
+    for k, c in res["combos"].items():
+        append_trial(
+            "A0-osap",
+            f"real-time {k} combination of published OSAP LS (gross, no costs)",
+            period="2011-01..2023-12",
+            model=f"osap-combo:{k}",
+            n_assets=c["main"]["mean_n_signals"],
+            sr_gross_monthly=c["main"]["sr_monthly"],
+            sr_net_monthly=None,
+            ic_mean=None,
+            turnover=None,
+            prediction=a.prediction,
+            kept="_".join(study_a0.PRIMARY) == k,
+            notes="pre-registered in preregistration-osap.md; OSAP LS are gross of costs",
+        )
+    res["prediction"] = a.prediction
+    path = write_result("osap/a0_study.json", res, data_snapshot=SNAPSHOT)
+    p = res["primary"]
+    print(path)
+    print(
+        {u: round(v["pooled_decay"]["b_post"], 3) for u, v in res["universes"].items()},
+        "primary SR ann",
+        round(p["sr_ann"], 3),
+        p["sr_ann_ci95"],
+        "DSR",
+        round(p["dsr"], 3),
+    )
 
 
 def build_panel(unseal: bool = False) -> pl.DataFrame:
@@ -569,6 +614,7 @@ def main(argv: list[str] | None = None) -> None:
     pr.add_argument("--per-day", type=int, default=1000)
     for s in ("edgar", "osap", "panel", "report"):
         sub.add_parser(s)
+    sub.add_parser("anomalies").add_argument("--prediction", default="")
     for s in ("ic", "cv", "backtest", "holdout"):
         p = sub.add_parser(s)
         p.add_argument("--prediction", default="")
@@ -586,6 +632,7 @@ def main(argv: list[str] | None = None) -> None:
         "prices": stage_prices,
         "edgar": stage_edgar,
         "osap": stage_osap,
+        "anomalies": stage_anomalies,
         "panel": stage_panel,
         "ic": stage_ic,
         "cv": stage_cv,
