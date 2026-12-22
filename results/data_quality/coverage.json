@@ -1,0 +1,63 @@
+{
+  "metrics": {
+    "cik_by_source": "skipped: SEC_USER_AGENT not set",
+    "coverage_by_year": {
+      "1996": 0.4365,
+      "1997": 0.4604,
+      "1998": 0.4917,
+      "1999": 0.5178,
+      "2000": 0.5513,
+      "2001": 0.5812,
+      "2002": 0.5975,
+      "2003": 0.6162,
+      "2004": 0.632,
+      "2005": 0.6493,
+      "2006": 0.6867,
+      "2007": 0.7363,
+      "2008": 0.779,
+      "2009": 0.8202,
+      "2010": 0.8422,
+      "2011": 0.8543,
+      "2012": 0.8778,
+      "2013": 0.899,
+      "2014": 0.9052,
+      "2015": 0.9067,
+      "2016": 0.9277,
+      "2017": 0.9419,
+      "2018": 0.9426,
+      "2019": 0.9441,
+      "2020": 0.9553,
+      "2021": 0.9602,
+      "2022": 0.9712,
+      "2023": 0.9813,
+      "2024": 0.9876,
+      "2025": 0.9872,
+      "2026": 0.9872
+    },
+    "member_month_coverage": 0.788,
+    "member_month_coverage_before_rename_chaining": 0.7706,
+    "member_months_by_status": {
+      "covered": 146634,
+      "ends_early": 26,
+      "missing": 19512,
+      "starts_late": 19916
+    },
+    "member_months_total": 186088,
+    "min_coverage_rule": 0.85,
+    "research_start_year": 2011,
+    "spells_by_status": {
+      "covered": 891,
+      "ends_early": 1,
+      "missing": 262,
+      "starts_late": 265
+    },
+    "spells_recovered_by_rename_chaining": 35
+  },
+  "provenance": {
+    "config_hash": "44136fa355b3678a",
+    "data_snapshot": "2026-12-22",
+    "git_commit": "7e57ef202ca3546322511f457b638a21440d352a",
+    "git_dirty": false,
+    "run_utc": "2026-12-22T14:41:05+00:00"
+  }
+}

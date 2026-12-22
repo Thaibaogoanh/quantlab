@@ -1,0 +1,529 @@
+sid,ticker,company,start,end,symbol,exchange,t_start,t_end,price_status,renamed
+AA@1996-01-02,AA,Alcoa Inc.,1996-01-02,2016-11-01,AA,NYSE,2016-10-18,2026-12-21,starts_late,false
+AAL@1996-01-02,AAL,Alexander & Alexander Services,1996-01-02,1997-01-15,AAL,NASDAQ,2005-09-27,2026-12-21,starts_late,false
+ABC@2001-08-30,ABC,AmerisourceBergen,2001-08-30,2023-08-30,ABC,,,,missing,false
+ABI@2000-11-30,ABI,Applied Biosystems Group (Applera),2000-11-30,2008-11-24,ABI,NASDAQ,2009-05-11,2014-05-15,starts_late,false
+ABK@2000-12-11,ABK,Ambac Financial Group,2000-12-11,2008-06-11,ABK,,,,missing,false
+ABS@1996-01-02,ABS,Albertsons,1996-01-02,2006-06-02,ABS,,,,missing,false
+ABX@1996-01-02,ABX,Barrick Gold,1996-01-02,2002-07-22,ABX,NYSE,2020-09-14,2026-12-21,starts_late,false
+ACCOB@1996-01-02,ACCOB,Adolph Coors Company,1996-01-02,1999-03-11,ACCOB,,,,missing,false
+ACE@2002-01-30,ACE,ACE Limited,2002-01-30,2008-07-18,ACE,,,,missing,false
+ACE@2010-07-15,ACE,ACE Limited,2010-07-15,2016-01-15,ACE,,,,missing,false
+ACK@1996-01-02,ACK,Armstrong Holdings,1996-01-02,2000-11-17,ACK,,,,missing,false
+ACS@2004-04-02,ACS,Affiliated Computer Services,2004-04-02,2010-02-08,ACS,NYSE,2010-02-05,2011-02-14,starts_late,false
+ACT@2013-01-24,ACT,Actavis,2013-01-24,2015-06-15,ACT,NASDAQ,2021-09-16,2026-12-21,starts_late,false
+ACV@1996-01-02,ACV,Alberto-Culver,1996-01-02,2006-11-17,ACV,NYSE,2015-05-22,2026-12-21,starts_late,false
+ADCT@1999-08-02,ADCT,ADC Telecommunications,1999-08-02,2007-07-02,ADCT,NYSE,2001-01-02,2010-12-20,starts_late,false
+ADPT@1999-10-01,ADPT,Adaptec,1999-10-01,2001-05-14,ADPT,NYSE,2014-06-25,2017-04-20,starts_late,false
+ADS@2013-12-23,ADS,Alliance Data Systems,2013-12-23,2020-06-22,ADS,,,,missing,false
+AFS@1998-04-08,AFS,Associates First Capital,1998-04-08,2000-12-01,AFS,,,,missing,false
+AGC@1996-01-02,AGC,American General,1996-01-02,2001-08-29,AGC,NYSE,2007-05-25,2018-08-24,starts_late,false
+AGREA@1996-01-02,AGREA,American Greetings,1996-01-02,1998-02-11,AGREA,,,,missing,false
+AHC@1996-01-02,AHC,Amerada Hess,1996-01-02,2006-05-09,AHC,,,,missing,false
+AHM@1996-01-02,AHM,H. F. Ahmanson,1996-01-02,1998-10-01,AHM,,,,missing,false
+AHP@1996-01-02,AHP,American Home Products,1996-01-02,2002-03-11,AHP,NYSE,2013-11-06,2018-04-23,starts_late,false
+AL@1996-01-02,AL,Alcan,1996-01-02,2002-07-22,AL,NYSE,2011-04-19,2026-04-08,starts_late,false
+ALD@1996-01-02,ALD,AlliedSignal,1996-01-02,1999-12-02,ALD,NYSE ARCA,2011-03-17,2019-03-14,starts_late,false
+ALT@1996-08-16,ALT,Allegheny Teledyne,1996-08-16,1999-11-29,ALT,NASDAQ,2005-10-06,2026-12-21,starts_late,false
+AM@1998-02-11,AM,American Greetings,1998-02-11,2004-05-03,AM,NYSE,2014-11-05,2026-12-21,starts_late,false
+AMB@1996-01-02,AMB,American Brands,1996-01-02,1997-06-02,AMB,,,,missing,false
+AMH@1996-01-02,AMH,Amdahl,1996-01-02,1997-09-15,AMH,NYSE,2013-08-01,2026-12-21,starts_late,false
+AMP@1996-01-02,AMP,AMP Incorporated,1996-01-02,1999-04-05,AMP,NYSE,2005-09-15,2026-12-21,starts_late,false
+AMR@1996-01-02,AMR,AMR Corporation,1996-01-02,2003-03-14,AMR,NYSE,2016-08-18,2026-12-21,starts_late,false
+ANDW@1996-01-02,ANDW,Andrew Corporation,1996-01-02,2006-10-02,ANDW,,,,missing,false
+ANTM@2014-12-03,ANTM,Anthem,2014-12-03,2022-06-28,ANTM,,,,missing,false
+ANV@1997-04-18,ANV,Aeroquip-Vickers,1997-04-18,1999-04-12,ANV,NASDAQ,2007-05-10,2015-03-09,starts_late,false
+AOL@1999-01-04,AOL,America Online,1999-01-04,2003-10-16,AOL,NYSE,2009-11-24,2015-06-22,starts_late,false
+APCC@2000-06-01,APCC,American Power Conversion,2000-06-01,2007-02-15,APCC,,,,missing,false
+APOL@2002-05-15,APOL,Apollo Group,2002-05-15,2013-07-01,APOL,NASDAQ,2016-01-04,2017-02-09,starts_late,false
+AR@1996-01-02,AR,Asarco,1996-01-02,1999-10-27,AR,NYSE,2013-10-10,2026-12-21,starts_late,false
+ARC@1996-01-02,ARC,Atlantic Richfield,1996-01-02,2000-04-18,ARC,NYSE,2005-02-04,2024-11-22,starts_late,false
+ARNC@2016-11-01,ARNC,Arconic,2016-11-01,2020-04-01,ARNC,NYSE,2020-04-01,2023-08-17,starts_late,false
+AS@1996-01-02,AS,Armco,1996-01-02,1998-11-24,AS,NYSE,2024-02-01,2026-12-21,starts_late,false
+ASC@1996-01-02,ASC,American Stores,1996-01-02,1999-06-24,ASC,NYSE,2013-08-01,2026-12-21,starts_late,false
+ASD@2002-05-13,ASD,American Standard Companies,2002-05-13,2007-11-28,ASD,,2026-06-02,2026-12-21,starts_late,false
+ASN@1996-01-02,ASN,Alco Standard,1996-01-02,1997-01-27,ASN,,,,missing,false
+ASN@2004-12-20,ASN,Archstone-Smith Trust,2004-12-20,2007-10-08,ASN,,,,missing,false
+ASND@1998-06-12,ASND,Ascend Communications,1998-06-12,1999-06-25,ASND,NASDAQ,2015-01-28,2026-12-21,starts_late,false
+ASO@1999-03-10,ASO,AmSouth Bancorporation,1999-03-10,2006-11-06,ASO,NASDAQ,2020-10-02,2026-12-21,starts_late,false
+AT@1996-01-02,AT,Alltel,1996-01-02,2007-11-19,AT,NYSE,2009-12-03,2021-05-14,starts_late,false
+ATH@2002-07-25,ATH,Anthem,2002-07-25,2004-12-01,ATH,NYSE,2016-12-09,2021-12-31,starts_late,false
+ATI@1996-01-02,ATI,AirTouch Communications,1996-01-02,1999-06-30,ATI,NYSE,1999-11-29,2026-12-21,starts_late,false
+AV@2000-10-02,AV,Avaya,2000-10-02,2007-10-26,AV,BATS,2026-05-06,2026-12-21,starts_late,false
+AW@1999-08-02,AW,Allied Waste Industries,1999-08-02,2008-12-05,AW,,,,missing,false
+AWE@2001-07-09,AWE,AT&T Wireless Services,2001-07-09,2004-10-27,AWE,,,,missing,false
+AYE@2000-12-11,AYE,Allegheny Energy,2000-12-11,2011-02-28,AYE,NYSE,2006-12-28,2011-11-30,starts_late,false
+AZA@1996-01-02,AZA,Alza,1996-01-02,2001-06-25,AZA,,,,missing,false
+BAY@1996-02-12,BAY,Bay Networks,1996-02-12,1998-08-31,BAY,BATS,2026-05-06,2026-12-21,starts_late,false
+BBBY@1999-10-01,BBBY,Bed Bath & Beyond,1999-10-01,2017-07-26,BBBY,NYSE,2025-11-05,2025-11-05,starts_late,false
+BBI@1996-01-02,BBI,Barnett Banks,1996-01-02,1998-01-12,BBI,,,,missing,false
+BBK@1997-12-04,BBK,BB&T Corporation,1997-12-04,1999-01-13,BBK,NYSE,2002-04-26,2021-03-05,starts_late,false
+BBT@1999-01-13,BBT,BB&T Corporation,1999-01-13,2019-12-09,BBT,NYSE,2000-06-28,2026-12-21,starts_late,false
+BCC@1996-01-02,BCC,Boise Cascade,1996-01-02,2004-11-01,BCC,NYSE,2013-02-06,2026-12-21,starts_late,false
+BDK@1996-01-02,BDK,The Black & Decker Corporation,1996-01-02,2010-03-15,BDK,,,,missing,false
+BEL@1996-01-02,BEL,Bell Atlantic,1996-01-02,2000-07-03,BEL,NYSE,2000-08-03,2019-04-17,starts_late,false
+BEV@1996-01-02,BEV,Beverly Enterprises,1996-01-02,1997-12-04,BEV,,,,missing,false
+BFI@1996-01-02,BFI,Browning-Ferris Industries,1996-01-02,1999-08-02,BFI,,,,missing,false
+BFO@1998-01-05,BFO,Bestfoods,1998-01-05,2000-10-03,BFO,NYSE,2003-09-29,2020-12-15,starts_late,false
+BG@1996-01-02,BG,Brown Group,1996-01-02,1996-07-22,BG,NYSE,2001-08-02,2026-12-21,starts_late,false
+BGE@1996-01-02,BGE,Baltimore Gas & Electric,1996-01-02,1999-04-30,BGE,,,,missing,false
+BIG@2006-08-18,BIG,Big Lots,2006-08-18,2013-02-14,BIG,,,,missing,false
+BJS@2002-05-15,BJS,BJ Services,2002-05-15,2010-04-29,BJS,NYSE,2006-12-28,2011-05-09,starts_late,false
+BKB@1996-01-02,BKB,BankBoston,1996-01-02,1999-10-01,BKB,,,,missing,false
+BLI@2001-05-16,BLI,Big Lots,2001-05-16,2006-08-18,BLI,,,,missing,false
+BLS@1996-01-02,BLS,BellSouth,1996-01-02,2007-01-04,BLS,,,,missing,false
+BLY@1996-01-02,BLY,Bally Entertainment,1996-01-02,1996-12-19,BLY,,,,missing,false
+BMC@2001-03-13,BMC,BMC Software,2001-03-13,2013-09-11,BMC,,,,missing,false
+BMCS@1998-10-01,BMCS,BMC Software,1998-10-01,2001-03-13,BMCS,PINK,2007-06-01,2026-12-21,starts_late,false
+BMET@1996-01-02,BMET,Biomet,1996-01-02,2007-07-12,BMET,,,,missing,false
+BMG@1996-07-22,BMG,Battle Mountain Gold,1996-07-22,1999-08-09,BMG,,,,missing,false
+BNI@1996-01-02,BNI,Burlington Northern Santa Fe,1996-01-02,2010-02-16,BNI,,,,missing,false
+BNL@1996-01-02,BNL,Beneficial Corporation,1996-01-02,1998-07-01,BNL,NYSE,2020-09-17,2021-03-19,starts_late,false
+BOAT@1996-01-02,BOAT,Boatmen's Bancshares,1996-01-02,1997-01-07,BOAT,NYSE,2021-08-04,2026-12-21,starts_late,false
+BOL@1996-01-02,BOL,Bausch & Lomb,1996-01-02,2007-10-29,BOL,,,,missing,false
+BR@1996-01-02,BR,Burlington Resources,1996-01-02,2006-04-03,BR,NYSE,2007-04-02,2026-12-21,starts_late,false
+BRCM@2000-07-03,BRCM,Broadcom,2000-07-03,2016-02-01,BRCM,NASDAQ,2016-01-04,2016-01-29,starts_late,false
+BRL@2006-02-27,BRL,Barr Pharmaceuticals,2006-02-27,2008-12-23,BRL,NYSE,2006-12-28,2008-12-22,starts_late,false
+BS@1996-01-02,BS,Bethlehem Steel,1996-01-02,2000-12-11,BS,,,,missing,false
+BSC@1998-07-01,BSC,Bear Stearns,1998-07-01,2008-06-02,BSC,,,,missing,false
+BT@1996-01-02,BT,Bankers Trust,1996-01-02,1999-06-04,BT,,,,missing,false
+BUD@1996-01-02,BUD,Anheuser-Busch,1996-01-02,2008-11-19,BUD,NYSE,2009-07-01,2026-12-21,starts_late,false
+CAM@2008-01-29,CAM,Cameron International,2008-01-29,2016-04-04,CAM,NYSE ARCA,2025-10-06,2026-12-21,starts_late,false
+CBB@1996-01-02,CBB,Caliber System,1996-01-02,1998-01-28,CBB,,,,missing,false
+CBE@1996-01-02,CBE,Cooper Industries,1996-01-02,2009-09-09,CBE,,,,missing,false
+CBE@2011-11-23,CBE,Cooper Industries,2011-11-23,2012-12-03,CBE,,,,missing,false
+CBH@2006-06-06,CBH,Commerce Bancorp,2006-06-06,2008-03-31,CBH,NYSE,2017-06-28,2024-08-26,starts_late,false
+CBS@1997-12-01,CBS,CBS Corporation,1997-12-01,2000-05-04,CBS,,,,missing,false
+CBS@2006-01-03,CBS,CBS Corporation,2006-01-03,2019-12-05,CBS,,,,missing,false
+CBSS@2004-12-20,CBSS,Compass Bancshares,2004-12-20,2007-09-07,CBSS,,,,missing,false
+CC@1996-01-02,CC,Circuit City,1996-01-02,2008-03-31,CC,NYSE,2015-07-01,2026-12-21,starts_late,false
+CCB@1996-01-02,CCB,Capital Cities/ABC,1996-01-02,1996-02-12,CCB,NASDAQ,2018-07-18,2026-12-21,starts_late,false
+CCE@1998-10-08,CCE,Coca-Cola Enterprises,1998-10-08,2016-05-31,CCE,,,,missing,false
+CCR@1997-06-18,CCR,Countrywide Credit Industries,1997-06-18,2002-11-13,CCR,NYSE,2017-11-29,2020-12-31,starts_late,false
+CCU@1997-09-02,CCU,Clear Channel Communications,1997-09-02,2008-07-31,CCU,NYSE,2001-01-02,2026-12-21,starts_late,false
+CD@1997-12-18,CD,Cendant,1997-12-18,2006-08-01,CD,NASDAQ,2015-04-08,2026-12-21,starts_late,false
+CDAY@2021-09-20,CDAY,Ceridian,2021-09-20,2024-02-01,CDAY,,,,missing,false
+CE@2002-11-07,CE,Concord EFS,2002-11-07,2004-02-27,CE,NYSE,2005-01-21,2026-12-21,starts_late,false
+CEFT@2001-04-02,CEFT,Concord EFS,2001-04-02,2002-11-07,CEFT,,,,missing,false
+CEG@1999-04-30,CEG,Constellation Energy Group,1999-04-30,2012-03-14,CEG,NYSE,2006-12-28,2013-03-20,starts_late,false
+CEN@1996-01-02,CEN,Ceridian,1996-01-02,2001-04-02,CEN,NYSE,2013-09-26,2023-10-06,starts_late,false
+CEPH@2008-11-17,CEPH,Cephalon,2008-11-17,2011-10-14,CEPH,,,,missing,false
+CF@2000-06-19,CF,Charter One Financial,2000-06-19,2004-09-01,CF,NYSE,2005-08-11,2026-12-21,starts_late,false
+CFC@2002-11-13,CFC,Countrywide Financial,2002-11-13,2008-07-01,CFC,,,,missing,false
+CFL@1996-01-02,CFL,CoreStates Financial,1996-01-02,1998-04-28,CFL,NYSE,2008-11-03,2010-05-12,starts_late,false
+CG@1996-01-02,CG,Columbia Energy Group,1996-01-02,2000-11-02,CG,NASDAQ,2012-05-03,2026-12-21,starts_late,false
+CGP@1996-01-02,CGP,Coastal Corporation,1996-01-02,2001-01-30,CGP,,,,missing,false
+CHA@1996-01-02,CHA,Champion International,1996-01-02,2000-06-19,CHA,NYSE,2002-11-14,2021-01-15,starts_late,false
+CHIR@2000-11-24,CHIR,Chiron,2000-11-24,2006-04-20,CHIR,NYSE ARCA,2018-12-11,2024-02-23,starts_late,false
+CHL@1996-01-02,CHL,Chemical Banking,1996-01-02,1996-04-01,CHL,NYSE,1997-10-22,2021-01-08,starts_late,false
+CHRS@1996-01-02,CHRS,Charming Shoppes,1996-01-02,1998-04-08,CHRS,NASDAQ,2014-11-06,2026-12-21,starts_late,false
+CHV@1996-01-02,CHV,Chevron,1996-01-02,2001-10-10,CHV,,,,missing,false
+CIN@1996-01-02,CIN,Cinergy,1996-01-02,2006-04-03,CIN,,,,missing,false
+CIT@2000-07-17,CIT,CIT Group,2000-07-17,2001-06-04,CIT,NYSE,2009-12-10,2022-01-03,starts_late,false
+CIT@2004-10-27,CIT,CIT Group,2004-10-27,2009-07-27,CIT,NYSE,2009-12-10,2022-01-03,starts_late,false
+CMB@1996-01-02,CMB,Chase Manhattan,1996-01-02,2001-01-02,CMB,,,,missing,false
+CMVT@1999-10-27,CMVT,Comverse Technology,1999-10-27,2007-02-01,CMVT,NASDAQ,2013-02-04,2013-02-21,starts_late,false
+CMX@2004-03-25,CMX,Caremark Rx,2004-03-25,2007-03-23,CMX,,,,missing,false
+CMY@1996-01-02,CMY,Community Psychiatric Centers,1996-01-02,1996-10-16,CMY,,,,missing,false
+CNC@1997-01-15,CNC,Conseco,1997-01-15,2002-07-25,CNC,NYSE,2001-12-13,2026-12-21,starts_late,false
+CNF@1996-01-02,CNF,Consolidated Freightways,1996-01-02,1996-12-03,CNF,NYSE,2018-11-13,2026-12-21,starts_late,false
+CNG@1996-01-02,CNG,Consolidated Natural Gas,1996-01-02,2000-01-31,CNG,,,,missing,false
+CNS@1998-01-20,CNS,Consolidated Stores,1998-01-20,2001-05-16,CNS,NYSE,2004-08-16,2026-12-21,starts_late,false
+CNXT@2000-01-31,CNXT,Conexant Systems,2000-01-31,2002-06-26,CNXT,NYSE,2014-07-24,2026-12-21,starts_late,false
+COC@2001-10-08,COC,Conoco,2001-10-08,2002-09-03,COC,,,,missing,false
+COC.B@1999-08-09,COC.B,Conoco,1999-08-09,2001-10-08,COC-B,,,,missing,false
+COG@2008-06-23,COG,Cabot Oil & Gas,2008-06-23,2021-10-04,COG,,,,missing,false
+COL@1996-01-02,COL,Columbia/HCA Healthcare,1996-01-02,2000-05-30,COL,NYSE,2001-06-15,2018-11-26,starts_late,false
+COMS@1996-01-02,COMS,3Com,1996-01-02,2000-07-28,COMS,PINK,2020-01-13,2026-12-21,starts_late,false
+CPC@1996-01-02,CPC,CPC International,1996-01-02,1998-01-05,CPC,,,,missing,false
+CPL@1996-01-02,CPL,CP&L Energy,1996-01-02,2000-12-11,CPL,NYSE,2004-09-29,2020-02-05,starts_late,false
+CPN@2000-12-01,CPN,Calpine,2000-12-01,2005-12-02,CPN,NYSE,2008-01-10,2026-12-21,starts_late,false
+CPQ@1996-01-02,CPQ,Compaq Computer,1996-01-02,2002-05-06,CPQ,,,,missing,false
+CR@1996-01-02,CR,Crane,1996-01-02,2004-12-20,CR,NYSE,2023-03-29,2026-12-21,starts_late,false
+CRR@1996-01-02,CRR,Conrail,1996-01-02,1997-05-27,CRR,NYSE,1996-04-23,2019-12-20,starts_late,false
+CSC@1996-01-02,CSC,Computer Sciences,1996-01-02,2015-12-01,CSC,NYSE,2001-01-02,2017-04-10,starts_late,false
+CSE@1996-01-22,CSE,Case Corporation,1996-01-22,1999-11-15,CSE,NYSE,2003-08-07,2014-04-07,starts_late,false
+CSR@1996-01-02,CSR,Central and South West,1996-01-02,2000-06-16,CSR,NYSE,1997-10-17,2026-12-21,starts_late,false
+CTL@1999-03-25,CTL,CenturyTel,1999-03-25,2020-09-18,CTL,,,,missing,false
+CTX@1996-01-02,CTX,Centex,1996-01-02,2009-08-19,CTX,NYSE,2012-04-03,2018-08-20,starts_late,false
+CU@1996-01-02,CU,CUC International,1996-01-02,1997-12-18,CU,NASDAQ,2010-03-31,2015-12-18,starts_late,false
+CVC@2010-12-20,CVC,Cablevision Systems,2010-12-20,2016-06-24,CVC,NYSE,2016-01-04,2016-06-21,starts_late,false
+CVH@2005-08-30,CVH,Coventry Health Care,2005-08-30,2013-05-09,CVH,NYSE,2006-12-28,2013-10-17,starts_late,false
+CYM@1996-01-02,CYM,Cyprus Amax Minerals,1996-01-02,1999-10-18,CYM,,,,missing,false
+CYR@1996-01-02,CYR,Cray Research,1996-01-02,1996-03-28,CYR,,,,missing,false
+CZN@2001-02-27,CZN,Citizens Communications,2001-02-27,2008-07-31,CZN,,,,missing,false
+CZT@1996-11-04,CZT,Cognizant Corporation,1996-11-04,1998-07-01,CZT,,,,missing,false
+DAL@1996-01-02,DAL,Delta Air Lines,1996-01-02,2005-08-19,DAL,NYSE,2007-05-03,2026-12-21,starts_late,false
+DCN@1996-01-02,DCN,Dana Corporation,1996-01-02,2006-03-03,DCN,,,,missing,false
+DEC@1996-01-02,DEC,Digital Equipment,1996-01-02,1998-06-12,DEC,OTCQX,2018-10-22,2023-12-18,starts_late,false
+DF@2006-04-03,DF,Dean Foods,2006-04-03,2013-05-24,DF,,,,missing,false
+DG@1998-07-16,DG,Dollar General,1998-07-16,2007-07-09,DG,NYSE,2009-11-13,2026-12-21,starts_late,false
+DGN@1996-01-02,DGN,Data General,1996-01-02,1999-10-13,DGN,,,,missing,false
+DH@1996-01-02,DH,Dayton Hudson,1996-01-02,2000-01-31,DH,NASDAQ,2021-09-15,2026-12-21,starts_late,false
+DI@1996-01-02,DI,Dresser Industries,1996-01-02,1998-09-30,DI,NYSE ARCA,2014-01-23,2017-04-17,starts_late,false
+DIGI@1996-01-02,DIGI,DSC Communications,1996-01-02,1998-08-28,DIGI,PINK,2017-09-26,2026-12-21,starts_late,false
+DISCA@2010-03-01,DISCA,Discovery Communications,2010-03-01,2022-04-11,DISCA,NASDAQ,2022-04-06,2022-09-16,starts_late,false
+DJ@1996-01-02,DJ,Dow Jones & Company,1996-01-02,2007-12-14,DJ,,,,missing,false
+DL@1996-01-02,DL,Dial Corp,1996-01-02,1996-08-16,DL,NYSE ARCA,2008-07-30,2021-03-18,starts_late,false
+DLPH@2012-12-24,DLPH,Delphi Automotive,2012-12-24,2017-12-05,DLPH,NYSE,2017-12-05,2020-10-02,starts_late,false
+DPH@1999-05-28,DPH,Delphi Automotive Systems,1999-05-28,2005-10-11,DPH,,,,missing,false
+DTV@2006-12-04,DTV,The DIRECTV Group,2006-12-04,2015-07-29,DTV,NYSE,2016-09-30,2019-09-30,starts_late,false
+DV@2009-06-09,DV,DeVry,2009-06-09,2012-10-01,DV,NYSE,2021-04-21,2026-11-27,starts_late,false
+DWD@1996-01-02,DWD,"Dean Witter, Discover & Co.",1996-01-02,1997-06-02,DWD,,,,missing,false
+DWDP@2017-09-01,DWDP,DowDuPont,2017-09-01,2019-06-03,DWDP,,,,missing,false
+DYN@2000-10-03,DYN,Dynegy,2000-10-03,2009-12-21,DYN,NYSE,2012-10-03,2018-04-09,starts_late,false
+EC@1996-01-02,EC,Engelhard,1996-01-02,2006-06-06,EC,NYSE,2008-09-18,2026-12-21,starts_late,false
+ECH@1996-01-02,ECH,Echlin,1996-01-02,1998-07-10,ECH,BATS,2007-11-20,2026-12-21,starts_late,false
+ECO@1996-01-02,ECO,Echo Bay Mines,1996-01-02,1998-01-20,ECO,PINK,2020-03-30,2023-12-11,starts_late,false
+EDS@1998-08-11,EDS,Electronic Data Systems,1998-08-11,2008-08-27,EDS,NASDAQ,2007-12-03,2015-04-29,starts_late,false
+EFU@1996-01-02,EFU,Eastern Enterprises,1996-01-02,2000-11-02,EFU,NYSE,2007-10-25,2026-12-21,starts_late,false
+EGG@1996-01-02,EGG,EG&G,1996-01-02,1999-10-26,EGG,AMEX,2025-06-18,2026-12-21,starts_late,false
+EK@1996-01-02,EK,Eastman Kodak,1996-01-02,2010-12-20,EK,,,,missing,false
+ENDP@2015-01-27,ENDP,Endo International,2015-01-27,2017-03-02,ENDP,,,,missing,false
+ENE@1996-01-02,ENE,Enron,1996-01-02,2001-11-30,ENE,,,,missing,false
+ENS@1996-01-02,ENS,Enserch,1996-01-02,1997-08-06,ENS,NYSE,2004-08-02,2026-12-21,starts_late,false
+EOP@2001-10-10,EOP,Equity Office Properties,2001-10-10,2007-02-12,EOP,,,,missing,false
+EP@2001-12-31,EP,El Paso Corporation,2001-12-31,2012-05-25,EP,AMEX,2011-02-23,2026-12-21,starts_late,false
+EPG@1999-10-26,EPG,El Paso Energy,1999-10-26,2001-12-31,EPG,,,,missing,false
+EQ@2006-05-18,EQ,Embarq,2006-05-18,2009-07-01,EQ,NASDAQ,2018-10-12,2026-12-21,starts_late,false
+EQR@2001-12-03,EQR,Equity Residential,2001-12-03,2026-08-18,EQR,NYSE,2025-11-05,2025-11-05,starts_late,false
+ESV@2007-01-04,ESV,ENSCO International,2007-01-04,2009-12-23,ESV,,,,missing,false
+ESV@2012-07-31,ESV,Ensco,2012-07-31,2016-03-30,ESV,,,,missing,false
+FB@2013-12-23,FB,Facebook,2013-12-23,2022-06-09,FB,BATS,2025-06-26,2026-12-21,starts_late,false
+FBF@1999-11-22,FBF,FleetBoston Financial,1999-11-22,2004-04-01,FBF,,,,missing,false
+FBO@1996-01-02,FBO,Federal Paper Board,1996-01-02,1996-03-13,FBO,,,,missing,false
+FBS@1996-01-02,FBS,First Bank System,1996-01-02,1997-08-04,FBS,,,,missing,false
+FCN@1996-01-02,FCN,First Chicago NBD,1996-01-02,1998-10-02,FCN,NYSE,1996-05-09,2026-12-21,starts_late,false
+FD@1996-01-02,FD,Federated Department Stores,1996-01-02,2007-06-01,FD,,,,missing,false
+FDC@1996-01-02,FDC,First Data,1996-01-02,2007-09-25,FDC,NYSE,2015-10-15,2019-08-05,starts_late,false
+FG@1996-01-02,FG,USF&G,1996-01-02,1998-04-27,FG,NYSE,2017-11-30,2020-06-01,starts_late,false
+FII@2003-04-16,FII,Federated Investors,2003-04-16,2013-01-02,FII,NASDAQ,2026-12-02,2026-12-21,starts_late,false
+FJ@1997-08-14,FJ,Fort James,1997-08-14,2000-11-24,FJ,,,,missing,false
+FLE@1996-01-02,FLE,Fleetwood Enterprises,1996-01-02,2000-01-31,FLE,,,,missing,false
+FLM@1996-01-02,FLM,Fleming Companies,1996-01-02,1997-12-24,FLM,,,,missing,false
+FLR@1996-01-02,FLR,Fluor (old),1996-01-02,2000-12-01,FLR,NYSE,2000-12-01,2026-12-21,starts_late,false
+FLT@1996-01-02,FLT,Fleet Financial Group,1996-01-02,1999-11-22,FLT,,,,missing,false
+FLT@2018-06-20,FLT,FleetCor Technologies,2018-06-20,2024-03-25,FLT,,,,missing,false
+FMY@1998-07-10,FMY,Fred Meyer,1998-07-10,1999-05-28,FMY,NYSE,2005-05-26,2026-12-21,starts_late,false
+FNM@1996-01-02,FNM,Fannie Mae,1996-01-02,2008-09-11,FNM,,,,missing,false
+FO@1997-06-02,FO,Fortune Brands,1997-06-02,2011-10-04,FO,,,,missing,false
+FOX@2015-09-21,FOX,Twenty-First Century Fox (Class B),2015-09-21,,FOX,NASDAQ,2019-03-13,2026-12-21,starts_late,false
+FOXA@2013-07-01,FOXA,Twenty-First Century Fox,2013-07-01,,FOXA,NASDAQ,2019-03-12,2026-12-21,starts_late,false
+FPC@1999-06-22,FPC,Florida Progress,1999-06-22,2000-12-01,FPC,NYSE,2025-11-05,2026-12-21,starts_late,false
+FPL@1996-01-02,FPL,FPL Group,1996-01-02,2010-06-23,FPL,NYSE,2014-03-27,2024-05-03,starts_late,false
+FRC@2019-01-02,FRC,First Republic Bank,2019-01-02,2023-05-04,FRC,,,,missing,false
+FRE@1996-01-02,FRE,Freddie Mac,1996-01-02,2008-09-11,FRE,,,,missing,false
+FRO@1997-01-02,FRO,Frontier Corporation,1997-01-02,1999-09-29,FRO,NYSE,2001-08-06,2026-12-21,starts_late,false
+FSH@2004-08-03,FSH,Fisher Scientific International,2004-08-03,2006-11-10,FSH,,,,missing,false
+FSL@2004-12-03,FSL,Freescale Semiconductor,2004-12-03,2006-12-04,FSL,NYSE,2011-05-26,2015-12-15,starts_late,false
+FSR@1999-01-04,FSR,Firstar,1999-01-04,2001-02-27,FSR,NYSE,2012-08-29,2018-04-11,starts_late,false
+FTL@1996-01-02,FTL,Fruit of the Loom,1996-01-02,1999-10-01,FTL,,,,missing,false
+FTU@1996-01-02,FTU,First Union,1996-01-02,2001-09-04,FTU,,,,missing,false
+FWC@1996-01-02,FWC,Foster Wheeler,1996-01-02,2000-01-31,FWC,,,,missing,false
+G@1996-01-02,G,The Gillette Company,1996-01-02,2005-10-03,G,NYSE,2007-08-02,2026-12-21,starts_late,false
+GBLX@1999-09-29,GBLX,Global Crossing,1999-09-29,2000-11-06,GBLX,PINK,2012-07-23,2026-12-21,starts_late,false
+GDT@1996-12-19,GDT,Guidant,1996-12-19,2006-04-24,GDT,BATS,2026-01-22,2026-12-21,starts_late,false
+GDW@1996-01-02,GDW,Golden West Financial,1996-01-02,2006-10-02,GDW,,,,missing,false
+GENZ@2001-12-14,GENZ,Genzyme,2001-12-14,2011-04-04,GENZ,NASDAQ,2008-01-24,2026-12-21,starts_late,false
+GFS.A@1996-01-02,GFS.A,Giant Food,1996-01-02,1998-07-16,GFS-A,,,,missing,false
+GIDL@1996-01-02,GIDL,Giddings & Lewis,1996-01-02,1997-07-17,GIDL,,,,missing,false
+GLD@1996-01-02,GLD,Santa Fe Pacific Gold,1996-01-02,1997-05-06,GLD,NYSE,2004-11-18,2026-12-21,starts_late,false
+GLK@1996-01-02,GLK,Great Lakes Chemical,1996-01-02,2005-07-05,GLK,,,,missing,false
+GM@1996-01-02,GM,General Motors,1996-01-02,2009-06-03,GM,NYSE,2010-11-18,2026-12-21,starts_late,false
+GNT@1996-03-13,GNT,Green Tree Financial,1996-03-13,1998-07-01,GNT,NYSE,2011-01-27,2026-12-21,starts_late,false
+GOOG@2006-04-03,GOOG,Google,2006-04-03,,GOOG,NASDAQ,2014-03-27,2026-12-21,starts_late,false
+GP@1996-01-02,GP,Georgia-Pacific,1996-01-02,2005-12-20,GP,NASDAQ,2015-02-10,2026-12-21,starts_late,false
+GPS@1996-01-02,GPS,Gap,1996-01-02,2022-02-03,GPS,,,,missing,false
+GPU@1996-01-02,GPU,GPU Inc.,1996-01-02,2001-11-07,GPU,,,,missing,false
+GR@1996-01-02,GR,Goodrich,1996-01-02,2012-07-31,GR,,,,missing,false
+GRN@1996-01-02,GRN,General Re,1996-01-02,1998-12-22,GRN,NYSE,2019-09-10,2026-12-21,starts_late,false
+GSX@1996-01-02,GSX,General Signal,1996-01-02,1998-10-07,GSX,BATS,2025-11-05,2025-11-05,starts_late,false
+GTE@1996-01-02,GTE,GTE,1996-01-02,2000-07-03,GTE,AMEX,2005-12-21,2026-12-21,starts_late,false
+GTW@1998-04-27,GTW,Gateway 2000,1998-04-27,2006-08-01,GTW,,,,missing,false
+GWF@1996-01-02,GWF,Great Western Financial,1996-01-02,1997-07-02,GWF,,,,missing,false
+GX@2000-11-06,GX,Global Crossing,2000-11-06,2001-10-10,GX,,,,missing,false
+H@1996-01-02,H,Harcourt General,1996-01-02,2001-06-29,H,NYSE,2009-11-05,2026-12-21,starts_late,false
+H@2006-08-01,H,Realogy,2006-08-01,2007-04-10,H,NYSE,2009-11-05,2026-12-21,starts_late,false
+HAR@2006-02-01,HAR,Harman International Industries,2006-02-01,2017-03-16,HAR,NYSE,2016-01-04,2017-03-10,starts_late,false
+HBOC@1997-10-23,HBOC,HBO & Company,1997-10-23,1999-01-13,HBOC,,,,missing,false
+HCA@2000-05-30,HCA,HCA - The Healthcare Company,2000-05-30,2006-11-20,HCA,NYSE,2011-03-10,2026-12-21,starts_late,false
+HCP@2008-03-31,HCP,HCP Inc.,2008-03-31,2019-11-05,HCP,NASDAQ,2021-12-09,2025-02-27,starts_late,false
+HCR@1998-09-28,HCR,HCR Manor Care,1998-09-28,2007-11-09,HCR,NYSE,2019-06-03,2020-07-13,starts_late,false
+HDL@1996-01-02,HDL,Handleman,1996-01-02,1996-03-08,HDL,NASDAQ,2024-05-17,2026-12-21,starts_late,false
+HET@1996-01-02,HET,Harrah's Entertainment,1996-01-02,2008-01-29,HET,,,,missing,false
+HFC@2018-06-18,HFC,HollyFrontier,2018-06-18,2021-06-04,HFC,,,,missing,false
+HFS@1996-08-16,HFS,HFS Incorporated,1996-08-16,1997-12-18,HFS,,,,missing,false
+HI@1996-01-02,HI,Household International,1996-01-02,2003-03-31,HI,NYSE,2008-03-28,2026-02-09,starts_late,false
+HLT@1996-01-02,HLT,Hilton Hotels,1996-01-02,2007-10-25,HLT,NYSE,2013-12-12,2026-12-21,starts_late,false
+HM@1996-01-02,HM,Homestake Mining,1996-01-02,2001-12-17,HM,,,,missing,false
+HMA@2001-11-07,HMA,Health Management Associates,2001-11-07,2007-03-02,HMA,NYSE,2006-12-28,2014-01-24,starts_late,false
+HNZ@1996-01-02,HNZ,H. J. Heinz,1996-01-02,2013-06-07,HNZ,NYSE,2001-01-02,2013-06-07,starts_late,false
+HOT@2000-11-17,HOT,Starwood Hotels & Resorts,2000-11-17,2016-09-23,HOT,NYSE,2016-01-04,2016-10-03,starts_late,false
+HOU@1996-01-02,HOU,Houston Industries,1996-01-02,1999-02-08,HOU,,,,missing,false
+HPC@1996-01-02,HPC,Hercules,1996-01-02,2008-11-14,HPC,NYSE,2006-12-28,2008-11-24,starts_late,false
+HPH@1996-01-02,HPH,Harnischfeger Industries,1996-01-02,1999-06-09,HPH,,,,missing,false
+HRS@1996-01-02,HRS,Harris Corporation,1996-01-02,1999-11-08,HRS,,,,missing,false
+HRS@2008-09-22,HRS,Harris Corporation,2008-09-22,2019-07-01,HRS,,,,missing,false
+I@1996-01-02,I,First Interstate Bancorp,1996-01-02,1996-04-01,I,NYSE,2013-04-18,2020-05-18,starts_late,false
+IAD@1996-01-02,IAD,Inland Steel Industries,1996-01-02,1998-07-01,IAD,,,,missing,false
+IGT@2001-09-04,IGT,International Game Technology,2001-09-04,2014-06-23,IGT,,,,missing,false
+IKN@1997-01-27,IKN,IKON Office Solutions,1997-01-27,2000-06-29,IKN,NYSE,2006-12-28,2008-11-21,starts_late,false
+IMNX@2001-09-21,IMNX,Immunex,2001-09-21,2002-07-17,IMNX,,,,missing,false
+INGR@1996-01-02,INGR,Intergraph,1996-01-02,1997-07-28,INGR,NYSE,1997-12-11,2026-12-21,starts_late,false
+IR@1996-01-02,IR,Ingersoll-Rand,1996-01-02,2009-07-01,IR,NYSE,2017-05-12,2026-12-21,starts_late,false
+IR@2010-11-17,IR,Ingersoll-Rand,2010-11-17,,IR,NYSE,2017-05-12,2026-12-21,starts_late,false
+JAVA@2007-08-27,JAVA,Sun Microsystems,2007-08-27,2010-01-29,JAVA,NYSE,2021-10-05,2026-12-21,starts_late,false
+JCP@1996-01-02,JCP,J. C. Penney,1996-01-02,2013-12-02,JCP,,,,missing,false
+JH@1996-01-02,JH,John H. Harland,1996-01-02,1998-04-01,JH,,,,missing,false
+JHF@2001-06-29,JHF,John Hancock Financial Services,2001-06-29,2004-04-29,JHF,,,,missing,false
+JOS@1996-01-02,JOS,Jostens,1996-01-02,2000-05-10,JOS,,,,missing,false
+JP@1996-01-02,JP,Jefferson-Pilot,1996-01-02,2006-04-03,JP,,,,missing,false
+JR@1996-01-02,JR,James River,1996-01-02,1997-08-14,JR,,,,missing,false
+KFT@2007-04-02,KFT,Kraft Foods,2007-04-02,2012-10-02,KFT,,,,missing,false
+KG@2000-10-03,KG,King Pharmaceuticals,2000-10-03,2010-12-20,KG,NASDAQ,2011-02-28,2011-03-08,starts_late,false
+KM@1996-01-02,KM,Kmart,1996-01-02,2002-01-17,KM,,,,missing,false
+KMG@1996-01-02,KMG,Kerr-McGee,1996-01-02,2006-08-11,KMG,NYSE,1997-01-28,2018-12-14,starts_late,false
+KMI@2000-12-12,KMI,Kinder Morgan,2000-12-12,2007-05-31,KMI,NYSE,2011-02-11,2026-12-21,starts_late,false
+KORS@2013-11-13,KORS,Michael Kors,2013-11-13,2019-01-02,KORS,,,,missing,false
+KRB@1996-01-02,KRB,MBNA,1996-01-02,2006-01-03,KRB,,,,missing,false
+KRI@1996-01-02,KRI,Knight Ridder,1996-01-02,2006-06-28,KRI,,,,missing,false
+KSE@2000-08-21,KSE,KeySpan,2000-08-21,2007-08-27,KSE,,,,missing,false
+KWP@1996-01-02,KWP,King World Productions,1996-01-02,1999-11-16,KWP,,,,missing,false
+LB@2013-12-02,LB,L Brands,2013-12-02,2021-08-03,LB,NYSE,2024-06-28,2026-12-21,starts_late,false
+LDG@1996-01-02,LDG,Longs Drug Stores,1996-01-02,2001-07-02,LDG,,,,missing,false
+LDW@1996-01-02,LDW,Laidlaw,1996-01-02,1999-12-08,LDW,,,,missing,false
+LEH@1998-01-12,LEH,Lehman Brothers,1998-01-12,2008-09-17,LEH,,,,missing,false
+LIFE@2008-11-24,LIFE,Life Technologies,2008-11-24,2014-01-24,LIFE,NASDAQ,2026-01-29,2026-12-21,starts_late,false
+LIZ@1996-01-02,LIZ,Liz Claiborne,1996-01-02,2008-12-02,LIZ,,,,missing,false
+LLTC@2000-04-03,LLTC,Linear Technology,2000-04-03,2017-03-13,LLTC,NASDAQ,2016-01-04,2017-03-20,starts_late,false
+LLX@1996-01-02,LLX,Louisiana Land & Exploration,1996-01-02,1997-10-23,LLX,,,,missing,false
+LOR@1996-01-02,LOR,Loral,1996-01-02,1996-04-23,LOR,NYSE,2005-06-28,2019-12-03,starts_late,false
+LTD@1996-01-02,LTD,L Brands,1996-01-02,2013-12-02,LTD,,,,missing,false
+LU@1996-10-01,LU,Lucent Technologies,1996-10-01,2006-12-01,LU,NYSE,2020-10-30,2026-12-21,starts_late,false
+LXK@1999-08-13,LXK,Lexmark International,1999-08-13,2012-10-01,LXK,NYSE,2016-01-04,2016-11-29,starts_late,false
+MAY@1996-01-02,MAY,The May Department Stores Company,1996-01-02,2005-08-30,MAY,,,,missing,false
+MCIC@1996-01-02,MCIC,MCI Communications,1996-01-02,1998-09-15,MCIC,OTCMKTS,2012-03-16,2026-12-21,starts_late,false
+MCL@1996-01-02,MCL,Moore Corporation,1996-01-02,1999-05-28,MCL,,,,missing,false
+MEA@1996-01-02,MEA,Mead Corporation,1996-01-02,2002-01-30,MEA,AMEX,2005-08-17,2015-09-11,starts_late,false
+MEDI@2000-06-16,MEDI,MedImmune,2000-06-16,2007-06-01,MEDI,NYSE,2022-11-17,2026-12-21,starts_late,false
+MEE@2000-12-01,MEE,Massey Energy,2000-12-01,2000-12-22,MEE,,,,missing,false
+MEE@2008-06-23,MEE,Massey Energy,2008-06-23,2011-06-02,MEE,,,,missing,false
+MEL@1996-01-02,MEL,Mellon Financial,1996-01-02,2007-07-02,MEL,,,,missing,false
+MER@1996-01-02,MER,Merrill Lynch,1996-01-02,2009-01-02,MER,NYSE,2006-12-28,2008-12-31,starts_late,false
+MERQ@2000-06-29,MERQ,Mercury Interactive,2000-06-29,2006-01-04,MERQ,,,,missing,false
+MES@1996-01-02,MES,Melville,1996-01-02,1996-10-16,MES,NYSE ARCA,2016-01-04,2016-10-17,starts_late,false
+MHFI@2013-05-14,MHFI,McGraw Hill Financial,2013-05-14,2016-04-28,MHFI,,,,missing,false
+MHP@1996-01-02,MHP,McGraw-Hill,1996-01-02,2013-05-14,MHP,,,,missing,false
+MHS@2003-08-20,MHS,Medco Health Solutions,2003-08-20,2012-04-02,MHS,NYSE,2006-12-28,2013-04-10,starts_late,false
+MI@2002-02-11,MI,Marshall & Ilsley,2002-02-11,2011-07-06,MI,AMEX,2023-09-18,2026-12-21,starts_late,false
+MII@1996-01-02,MII,Morton International,1996-01-02,1999-06-22,MII,,,,missing,false
+MIL@1996-01-02,MIL,Millipore,1996-01-02,2010-07-15,MIL,NYSE,1996-05-08,2016-02-12,starts_late,false
+MIR@1997-08-07,MIR,Mirage Resorts,1997-08-07,2000-06-01,MIR,NYSE,2006-12-28,2010-12-03,starts_late,false
+MIR@2001-04-03,MIR,Mirant,2001-04-03,2003-07-17,MIR,NYSE,2006-12-28,2010-12-03,starts_late,false
+MKG@1996-01-02,MKG,Mallinckrodt,1996-01-02,2000-10-18,MKG,,,,missing,false
+MMI@2011-01-04,MMI,Motorola Mobility,2011-01-04,2012-05-25,MMI,NYSE,2013-10-31,2026-12-21,starts_late,false
+MNK@2014-08-19,MNK,Mallinckrodt,2014-08-19,2017-07-26,MNK,,,,missing,false
+MOB@1996-01-02,MOB,Mobil,1996-01-02,1999-12-01,MOB,NASDAQ,2022-08-25,2025-12-05,starts_late,false
+MOLX@1999-12-01,MOLX,Molex,1999-12-01,2013-12-10,MOLX,,,,missing,false
+MST@1996-01-02,MST,Mercantile Stores,1996-01-02,1998-08-14,MST,NASDAQ,2025-05-02,2026-12-21,starts_late,false
+MTC@1996-01-02,MTC,Monsanto,1996-01-02,2000-04-03,MTC,NASDAQ,2019-01-08,2026-12-21,starts_late,false
+MTL@1998-02-23,MTL,Mercantile Bancorporation,1998-02-23,1999-09-20,MTL,NYSE,2004-10-29,2022-12-15,starts_late,false
+MYG@1996-01-02,MYG,Maytag,1996-01-02,2006-04-03,MYG,,,,missing,false
+MZ@1996-01-02,MZ,Milacron,1996-01-02,2000-06-29,MZ,,,,missing,false
+N@1996-01-02,N,Inco,1996-01-02,2002-07-22,N,,,,missing,false
+NAE@1996-01-02,NAE,NorAm Energy,1996-01-02,1997-08-07,NAE,,,,missing,false
+NB@1996-01-02,NB,NationsBank,1996-01-02,1998-10-01,NB,NASDAQ,2016-01-04,2026-12-21,starts_late,false
+NCC@1996-01-02,NCC,National City Corporation,1996-01-02,2009-01-02,NCC,,,,missing,false
+NCE@1998-11-03,NCE,New Century Energies,1998-11-03,2000-08-21,NCE,,,,missing,false
+NCR@2000-01-04,NCR,NCR,2000-01-04,2007-10-01,NCR,,,,missing,false
+NE@2001-01-16,NE,Noble Drilling,2001-01-16,2009-03-27,NE,NYSE,2021-06-09,2026-12-21,starts_late,false
+NE@2011-01-18,NE,Noble Corporation,2011-01-18,2015-07-20,NE,NYSE,2021-06-09,2026-12-21,starts_late,false
+NFB@2002-07-17,NFB,North Fork Bancorporation,2002-07-17,2006-12-01,NFB,,,,missing,false
+NGH@1999-06-15,NGH,Nabisco Group Holdings,1999-06-15,2000-12-12,NGH,,,,missing,false
+NLC@1996-01-02,NLC,Nalco Chemical,1996-01-02,1999-08-02,NLC,NYSE,2011-09-13,2012-12-10,starts_late,false
+NLOK@2019-11-05,NLOK,NortonLifeLock,2019-11-05,2022-11-08,NLOK,,,,missing,false
+NLV@1997-07-28,NLV,NextLevel Systems,1997-07-28,1998-02-02,NLV,,,,missing,false
+NMK@1996-01-02,NMK,Niagara Mohawk Holdings,1996-01-02,2002-02-01,NMK,,,,missing,false
+NOB@1996-01-02,NOB,Norwest,1996-01-02,1998-11-03,NOB,,,,missing,false
+NOVL@1996-01-02,NOVL,Novell,1996-01-02,2011-04-28,NOVL,,,,missing,false
+NSI@1996-01-02,NSI,National Service Industries,1996-01-02,2001-12-03,NSI,NASDAQ,2023-12-07,2026-12-21,starts_late,false
+NSM@1996-01-02,NSM,National Semiconductor,1996-01-02,2011-09-26,NSM,NYSE,2012-03-08,2018-07-31,starts_late,false
+NSP@1996-01-02,NSP,Northern States Power,1996-01-02,2000-08-21,NSP,NYSE,1997-01-29,2026-12-21,starts_late,false
+NT@1996-01-02,NT,Nortel Networks,1996-01-02,2002-07-22,NT,,,,missing,false
+NVLS@2000-06-19,NVLS,Novellus Systems,2000-06-19,2012-06-05,NVLS,NASDAQ,2006-12-28,2017-07-24,starts_late,false
+NWS.A@2004-12-20,NWS.A,News Corporation,2004-12-20,2008-12-29,NWS-A,,,,missing,false
+NWSA@2008-12-29,NWSA,News Corporation,2008-12-29,,NWSA,NASDAQ,2013-06-19,2026-12-21,starts_late,false
+NXTL@1998-04-01,NXTL,Nextel Communications,1998-04-01,2005-08-15,NXTL,,,,missing,false
+NYN@1996-01-02,NYN,NYNEX,1996-01-02,1997-08-15,NYN,,,,missing,false
+OAT@1996-01-02,OAT,Quaker Oats,1996-01-02,2001-08-03,OAT,,,,missing,false
+OEC@1996-01-02,OEC,Ohio Edison,1996-01-02,1997-11-10,OEC,NYSE,2014-07-25,2026-12-21,starts_late,false
+OG@1996-01-02,OG,Ogden Corporation,1996-01-02,1996-08-16,OG,,,,missing,false
+OK@1999-12-02,OK,Old Kent Financial,1999-12-02,2001-04-02,OK,,,,missing,false
+OM@1996-01-02,OM,Outboard Marine,1996-01-02,1996-10-01,OM,NASDAQ,2020-09-15,2026-12-21,starts_late,false
+OMX@2004-11-01,OMX,OfficeMax,2004-11-01,2008-06-23,OMX,NYSE,2006-12-28,2013-11-05,starts_late,false
+ONE@1996-01-02,ONE,Bank One,1996-01-02,2004-07-01,ONE,NYSE,2010-06-16,2016-08-04,starts_late,false
+ORX@1996-01-02,ORX,Oryx Energy,1996-01-02,1999-03-01,ORX,,,,missing,false
+OWC@1996-01-02,OWC,Owens Corning,1996-01-02,2000-10-02,OWC,,,,missing,false
+P@1996-01-02,P,Phillips Petroleum,1996-01-02,2002-09-03,P,NYSE,2011-06-15,2019-02-26,starts_late,false
+PAC@1996-01-02,PAC,Pacific Telesis,1996-01-02,1997-04-01,PAC,NYSE,2006-02-27,2026-12-21,starts_late,false
+PALM@2000-07-28,PALM,Palm,2000-07-28,2002-08-14,PALM,NASDAQ,2007-10-25,2010-07-19,starts_late,false
+PCCW@1996-01-02,PCCW,Price/Costco,1996-01-02,1997-01-29,PCCW,,,,missing,false
+PCL@2002-01-17,PCL,Plum Creek Timber,2002-01-17,2016-02-22,PCL,,,,missing,false
+PCP@2007-06-01,PCP,Precision Castparts,2007-06-01,2016-02-01,PCP,NYSE,2016-01-04,2016-02-08,starts_late,false
+PCS@1998-11-24,PCS,Sprint PCS Group,1998-11-24,2004-04-23,PCS,BATS,2007-04-19,2013-10-17,starts_late,false
+PD@1996-01-02,PD,Phelps Dodge,1996-01-02,2007-03-20,PD,NYSE,2019-04-11,2026-12-21,starts_late,false
+PDG@1996-01-02,PDG,Placer Dome,1996-01-02,2002-07-22,PDG,,,,missing,false
+PE@1996-01-02,PE,PECO Energy,1996-01-02,2000-10-23,PE,NYSE,2014-05-23,2021-01-12,starts_late,false
+PEB@1999-05-06,PEB,PE Biosystems Group,1999-05-06,2000-11-30,PEB,NYSE,2009-12-09,2026-12-21,starts_late,false
+PEL@1996-01-02,PEL,PanEnergy,1996-01-02,1997-06-19,PEL,,,,missing,false
+PET@1996-01-02,PET,Pacific Enterprises,1996-01-02,1998-06-29,PET,NASDAQ,2022-08-09,2025-07-29,starts_late,false
+PGL@1996-01-02,PGL,Peoples Energy,1996-01-02,2007-02-22,PGL,,,,missing,false
+PGN@2000-12-11,PGN,Progress Energy,2000-12-11,2012-07-02,PGN,OTCMKTS,2014-07-21,2015-12-17,starts_late,false
+PHA@2000-04-03,PHA,Pharmacia,2000-04-03,2003-04-16,PHA,,,,missing,false
+PHB@1996-01-02,PHB,Pioneer Hi-Bred International,1996-01-02,1999-10-04,PHB,,2025-11-05,2025-11-05,starts_late,false
+PKI@1999-10-26,PKI,PerkinElmer,1999-10-26,2023-05-16,PKI,,,,missing,false
+PKN@1996-01-02,PKN,Perkin-Elmer,1996-01-02,1999-05-06,PKN,,,,missing,false
+PMCS@2001-08-03,PMCS,PMC-Sierra,2001-08-03,2007-07-02,PMCS,NASDAQ,2016-01-04,2016-01-25,starts_late,false
+PMI@1996-01-02,PMI,Premark International,1996-01-02,1996-05-31,PMI,NYSE MKT,2025-08-29,2026-12-21,starts_late,false
+PMTC@1997-04-03,PMTC,Parametric Technology,1997-04-03,2007-01-03,PMTC,,,,missing,false
+PNU@1996-01-02,PNU,Pharmacia & Upjohn,1996-01-02,2000-04-03,PNU,,,,missing,false
+PPW@1996-01-02,PPW,PacifiCorp,1996-01-02,1999-11-30,PPW,,,,missing,false
+PRD@1996-01-02,PRD,Polaroid,1996-01-02,2000-12-12,PRD,,,,missing,false
+PSFT@1998-10-02,PSFT,PeopleSoft,1998-10-02,2004-12-29,PSFT,EXPM,2008-04-10,2024-10-29,starts_late,false
+PSKY@2025-08-08,PSKY,Paramount Skydance,2025-08-08,2026-10-06,PSKY,NASDAQ,2025-11-05,2025-11-05,starts_late,false
+PTV@1999-11-05,PTV,Pactiv,1999-11-05,2010-11-17,PTV,,,,missing,false
+PVN@1996-01-02,PVN,Providian Financial,1996-01-02,2005-10-03,PVN,,,,missing,false
+PVT@1998-08-31,PVT,Provident Companies,1998-08-31,1999-07-01,PVT,NYSE,2019-03-25,2020-02-11,starts_late,false
+PWER@2000-10-23,PWER,Power-One,2000-10-23,2005-03-14,PWER,NYSE,2023-11-29,2026-12-21,starts_late,false
+PWJ@1999-06-04,PWJ,PaineWebber Group,1999-06-04,2000-11-06,PWJ,,,,missing,false
+PZE@1998-12-30,PZE,PennzEnergy,1998-12-30,1998-12-31,PZE,NYSE,2000-01-26,2018-05-18,starts_late,false
+PZL@1996-01-02,PZL,Pennzoil,1996-01-02,1998-12-30,PZL,,,,missing,false
+PZS@1996-01-02,PZS,Pittston (Services Group),1996-01-02,1996-01-22,PZS,,,,missing,false
+Q@2000-07-06,Q,Qwest Communications,2000-07-06,2011-04-01,Q,NYSE,2013-05-09,2017-11-14,starts_late,false
+QLGC@2000-12-12,QLGC,QLogic,2000-12-12,2011-01-18,QLGC,NASDAQ,2016-01-04,2016-08-24,starts_late,false
+QTRN@1999-11-16,QTRN,Quintiles Transnational,1999-11-16,2003-09-26,QTRN,,,,missing,false
+RAD@1996-01-02,RAD,Rite Aid,1996-01-02,2000-07-27,RAD,,,,missing,false
+RAL@1996-01-02,RAL,Ralston Purina,1996-01-02,2001-12-13,RAL,NYSE,2025-06-30,2026-12-21,starts_late,false
+RATL@2002-02-01,RATL,Rational Software,2002-02-01,2003-02-21,RATL,,,,missing,false
+RBD@1996-01-02,RBD,Rubbermaid,1996-01-02,1999-03-25,RBD,,,,missing,false
+RBK@1996-01-02,RBK,Reebok International,1996-01-02,2006-02-01,RBK,,,,missing,false
+RD@1996-01-02,RD,Royal Dutch Petroleum,1996-01-02,2002-07-22,RD,,,,missing,false
+REI@1999-02-08,REI,Reliant Energy,1999-02-08,2002-10-01,REI,AMEX,2007-04-10,2026-12-21,starts_late,false
+RJR@2002-09-04,RJR,R.J. Reynolds Tobacco Holdings,2002-09-04,2004-08-02,RJR,,,,missing,false
+RKY@1999-03-11,RKY,Adolph Coors Company,1999-03-11,2005-02-09,RKY,,,,missing,false
+RLM@1996-01-02,RLM,Reynolds Metals,1996-01-02,2000-05-04,RLM,NASDAQ,2018-09-05,2019-07-31,starts_late,false
+RML@1996-01-02,RML,Russell Corporation,1996-01-02,2000-12-12,RML,OTCMKTS,2026-09-09,2026-12-21,starts_late,false
+RN@1998-09-16,RN,RJR Nabisco Holdings,1998-09-16,1999-06-15,RN,,,,missing,false
+RNB@1996-01-02,RNB,Republic New York,1996-01-02,2000-01-03,RNB,,,,missing,false
+ROH@1996-01-02,ROH,Rohm and Haas,1996-01-02,2009-04-02,ROH,NYSE,2006-12-28,2009-04-01,starts_late,false
+RX@1998-07-01,RX,IMS Health,1998-07-01,2010-03-01,RX,,,,missing,false
+RYAN@1996-01-02,RYAN,Ryan's Family Steak Houses,1996-01-02,1997-01-02,RYAN,NYSE,2021-07-22,2026-12-21,starts_late,false
+RYC@1996-01-02,RYC,Raychem,1996-01-02,1999-08-13,RYC,,,,missing,false
+SAF@2006-11-30,SAF,Safeco,2006-11-30,2008-09-23,SAF,NYSE,2018-08-29,2021-08-30,starts_late,false
+SAFC@1996-01-02,SAFC,Safeco,1996-01-02,2006-11-30,SAFC,,,,missing,false
+SAI@1997-07-17,SAI,SunAmerica,1997-07-17,1999-01-04,SAI,,,,missing,false
+SAI@2009-12-21,SAI,SAIC,2009-12-21,2013-09-23,SAI,,,,missing,false
+SB@1996-01-02,SB,Salomon,1996-01-02,1997-11-28,SB,NYSE,2008-05-30,2026-12-21,starts_late,false
+SBC@1996-01-02,SBC,SBC Communications,1996-01-02,2005-12-01,SBC,NASDAQ,2024-09-18,2026-12-21,starts_late,false
+SBL@2000-12-11,SBL,Symbol Technologies,2000-12-11,2007-01-10,SBL,,,,missing,false
+SCE@1996-01-02,SCE,SCEcorp,1996-01-02,1996-02-05,SCE,,,,missing,false
+SCH@1997-06-02,SCH,Charles Schwab,1997-06-02,2005-12-20,SCH,,,,missing,false
+SDS@2002-07-22,SDS,SunGard Data Systems,2002-07-22,2005-08-12,SDS,NYSE,2006-07-13,2026-12-21,starts_late,false
+SEBL@2000-05-05,SEBL,Siebel Systems,2000-05-05,2006-02-01,SEBL,,,,missing,false
+SEG@1996-08-16,SEG,Seagate Technology,1996-08-16,2000-11-22,SEG,NYSE,2024-07-30,2026-12-21,starts_late,false
+SFA@1996-01-02,SFA,Scientific-Atlanta,1996-01-02,2006-02-27,SFA,,,,missing,false
+SFR@1996-01-02,SFR,Santa Fe Energy Resources,1996-01-02,1997-07-28,SFR,NYSE,2016-01-04,2017-11-17,starts_late,false
+SGI@1996-01-02,SGI,Silicon Graphics,1996-01-02,2000-06-21,SGI,NYSE,2003-12-18,2026-12-21,starts_late,false
+SGP@1996-01-02,SGP,Schering-Plough,1996-01-02,2009-11-04,SGP,NASDAQ,2026-02-06,2026-12-21,starts_late,false
+SHLD@2005-03-28,SHLD,Sears Holdings,2005-03-28,2012-09-05,SHLD,NASDAQ,2020-11-06,2021-10-12,starts_late,false
+SHN@1996-01-02,SHN,Shoney's,1996-01-02,1997-01-02,SHN,,,,missing,false
+SII@2006-10-02,SII,Smith International,2006-10-02,2010-08-27,SII,PINK,2009-08-11,2020-06-29,starts_late,false
+SIVB@2018-03-19,SIVB,SVB Financial Group,2018-03-19,2023-03-15,SIVB,,,,missing,false
+SK@1996-01-02,SK,Safety-Kleen,1996-01-02,1998-04-01,SK,BATS,2026-07-14,2026-12-21,starts_late,false
+SLE@1996-01-02,SLE,Sara Lee,1996-01-02,2012-06-29,SLE,NASDAQ,2025-11-05,2025-11-05,starts_late,false
+SLR@1998-12-31,SLR,Solectron,1998-12-31,2007-10-02,SLR,,,,missing,false
+SMED@1996-01-02,SMED,Shared Medical Systems,1996-01-02,1997-09-18,SMED,NASDAQ,1999-05-24,2022-09-07,starts_late,false
+SMI@1996-01-02,SMI,Springs Industries,1996-01-02,2000-12-12,SMI,BATS,2021-09-10,2025-06-18,starts_late,false
+SMS@1997-09-18,SMS,Shared Medical Systems,1997-09-18,2000-06-08,SMS,,,,missing,false
+SOTR@1999-03-01,SOTR,SouthTrust,1999-03-01,2004-11-01,SOTR,,,,missing,false
+SOV@2004-07-01,SOV,Sovereign Bancorp,2004-07-01,2009-01-30,SOV,NYSE,2006-12-28,2009-01-29,starts_late,false
+SPC@1996-01-02,SPC,The St. Paul Companies,1996-01-02,2004-04-02,SPC,,,,missing,false
+SRR@1996-01-02,SRR,Stride Rite,1996-01-02,1997-10-07,SRR,,,,missing,false
+SRV@1996-01-02,SRV,Service Corporation International,1996-01-02,2000-03-16,SRV,NYSE,2007-08-27,2026-12-21,starts_late,false
+STO@1996-01-02,STO,Stone Container,1996-01-02,1998-11-18,STO,NYSE,2001-06-18,2018-05-16,starts_late,false
+SUB@1998-01-28,SUB,Summit Bancorp,1998-01-28,2001-03-01,SUB,NYSE,2008-11-07,2026-12-21,starts_late,false
+SUN@1996-01-02,SUN,Sunoco,1996-01-02,2012-10-05,SUN,NYSE,2012-09-20,2026-12-21,starts_late,false
+SUNW@1996-01-02,SUNW,Sun Microsystems,1996-01-02,2007-08-27,SUNW,,,,missing,false
+SV@2000-07-13,SV,Stilwell Financial,2000-07-13,2003-01-02,SV,,,,missing,false
+SYMC@2003-03-31,SYMC,Symantec,2003-03-31,2019-11-05,SYMC,,,,missing,false
+TA@1996-01-02,TA,Transamerica,1996-01-02,1999-07-22,TA,NASDAQ,2007-02-01,2023-05-15,starts_late,false
+TAN@1996-01-02,TAN,Tandy,1996-01-02,2000-05-31,TAN,NYSE,2008-04-15,2026-12-21,starts_late,false
+TAP.B@2002-08-21,TAP.B,Travelers Property Casualty (Class B),2002-08-21,2004-04-02,TAP-B,,,,missing,false
+TCOMA@1996-01-02,TCOMA,Tele-Communications Inc.,1996-01-02,1999-03-10,TCOMA,,,,missing,false
+TDM@1996-01-02,TDM,Tandem Computers,1996-01-02,1997-09-02,TDM,,,,missing,false
+TDY@1996-01-02,TDY,Teledyne,1996-01-02,1996-08-16,TDY,NYSE,1999-11-23,2026-12-21,starts_late,false
+TE@2001-10-10,TE,TECO Energy,2001-10-10,2016-07-01,TE,NYSE,2021-07-08,2026-12-21,starts_late,false
+TEK@1996-01-02,TEK,Tektronix,1996-01-02,2007-11-16,TEK,NYSE,2024-10-22,2026-12-21,starts_late,false
+TIN@1996-01-02,TIN,Temple-Inland,1996-01-02,2007-12-31,TIN,NYSE,2017-01-25,2017-02-03,starts_late,false
+TLAB@1996-01-02,TLAB,Tellabs,1996-01-02,2011-12-21,TLAB,,,,missing,false
+TMC@1996-01-02,TMC,Times Mirror,1996-01-02,2000-06-13,TMC,NASDAQ,2021-09-10,2026-12-21,starts_late,false
+TMK@1996-01-02,TMK,Torchmark,1996-01-02,2019-08-08,TMK,,,,missing,false
+TMPW@2001-06-04,TMPW,TMP Worldwide,2001-06-04,2003-05-01,TMPW,,,,missing,false
+TNB@1996-01-02,TNB,Thomas & Betts,1996-01-02,2004-08-03,TNB,,,,missing,false
+TNV@1996-01-02,TNV,Trinova,1996-01-02,1997-04-18,TNV,,,,missing,false
+TOS@1999-09-20,TOS,Tosco,1999-09-20,2001-09-21,TOS,BATS,2026-01-28,2026-12-21,starts_late,false
+TOY@1996-01-02,TOY,"Toys ""R"" Us",1996-01-02,2005-07-22,TOY,,,,missing,false
+TRB@1996-01-02,TRB,Tribune Company,1996-01-02,2007-12-21,TRB,,,,missing,false
+TRW@1996-01-02,TRW,TRW Inc.,1996-01-02,2002-12-12,TRW,NYSE,2004-02-03,2015-05-26,starts_late,false
+TSG@2000-03-16,TSG,Sabre Holdings,2000-03-16,2007-04-02,TSG,NASDAQ,2010-10-15,2020-05-05,starts_late,false
+TSO@2007-09-27,TSO,Tesoro,2007-09-27,2017-08-01,TSO,,,,missing,false
+TUP@1996-05-31,TUP,Tupperware,1996-05-31,2004-03-25,TUP,,,,missing,false
+TX@1996-01-02,TX,Texaco,1996-01-02,2001-10-10,TX,NYSE,2006-02-01,2026-12-21,starts_late,false
+TXU@1996-01-02,TXU,TXU Corporation,1996-01-02,2007-10-10,TXU,,,,missing,false
+TYC@1996-01-02,TYC,Tyco International,1996-01-02,2009-03-17,TYC,,,,missing,false
+TYC@2010-08-27,TYC,Tyco International,2010-08-27,2016-09-06,TYC,,,,missing,false
+U@1996-01-02,U,US Airways Group,1996-01-02,2002-05-15,U,NYSE,2020-09-18,2026-12-21,starts_late,false
+UA@2014-05-01,UA,Under Armour,2014-05-01,2022-06-21,UA,NYSE,2016-04-07,2026-12-21,starts_late,false
+UCC@1996-01-02,UCC,Union Camp,1996-01-02,1999-05-03,UCC,NYSE,2007-02-02,2026-12-21,starts_late,false
+UCL@1996-01-02,UCL,Unocal,1996-01-02,2005-08-11,UCL,NASDAQ,2020-06-10,2026-12-21,starts_late,false
+UCM@1996-01-02,UCM,Unicom,1996-01-02,2000-10-23,UCM,,,,missing,false
+UEP@1996-01-02,UEP,Union Electric,1996-01-02,1998-01-02,UEP,,,,missing,false
+UK@1996-01-02,UK,Union Carbide,1996-01-02,2001-02-07,UK,NASDAQ,2016-01-25,2016-03-18,starts_late,false
+UMG@1996-01-02,UMG,MediaOne Group,1996-01-02,2000-06-15,UMG,,,,missing,false
+UPC@1998-10-01,UPC,Union Planters,1998-10-01,2004-07-01,UPC,NASDAQ,2021-03-23,2026-12-21,starts_late,false
+UPR@1996-10-16,UPR,Union Pacific Resources,1996-10-16,2000-07-17,UPR,,,,missing,false
+USH@1996-01-02,USH,USLIFE,1996-01-02,1997-06-18,USH,,,,missing,false
+USHC@1996-01-02,USHC,U.S. Healthcare,1996-01-02,1996-07-19,USHC,,,,missing,false
+USS@1996-01-02,USS,United States Surgical,1996-01-02,1998-10-02,USS,,,,missing,false
+UST@1996-01-02,UST,UST Inc.,1996-01-02,2009-01-06,UST,NYSE,2010-02-02,2026-12-21,starts_late,false
+USW@1996-01-02,USW,US West,1996-01-02,2000-07-03,USW,,,,missing,false
+UTX@1996-01-02,UTX,United Technologies,1996-01-02,2020-04-03,UTX,,,,missing,false
+UVN@2001-02-07,UVN,Univision Communications,2001-02-07,2007-03-29,UVN,,,,missing,false
+VAT@1996-01-02,VAT,Varity,1996-01-02,1996-09-06,VAT,,,,missing,false
+VC@2000-06-29,VC,Visteon,2000-06-29,2006-01-03,VC,NASDAQ,2010-10-05,2026-12-21,starts_late,false
+VIA.B@1996-01-02,VIA.B,Viacom,1996-01-02,2011-12-01,VIA-B,,,,missing,false
+VIAC@2019-12-05,VIAC,ViacomCBS,2019-12-05,2022-02-17,VIAC,NYSE,2005-12-05,2019-12-04,ends_early,false
+VO@1996-01-02,VO,Seagram,1996-01-02,2000-12-11,VO,NYSE,2004-01-30,2026-12-21,starts_late,false
+VRTS@2000-04-03,VRTS,Veritas Software,2000-04-03,2005-07-05,VRTS,NYSE,2009-01-02,2026-12-21,starts_late,false
+W@1996-01-02,W,Westvaco,1996-01-02,2002-01-30,W,NYSE,2014-10-02,2026-12-21,starts_late,false
+WAI@1996-01-02,WAI,Western Atlas,1996-01-02,1998-08-11,WAI,,2025-11-05,2025-11-05,starts_late,false
+WB@1996-01-02,WB,Wachovia,1996-01-02,2009-01-02,WB,NASDAQ,2014-04-17,2026-12-21,starts_late,false
+WCOM@1996-04-01,WCOM,WorldCom,1996-04-01,2002-05-15,WCOM,,,,missing,false
+WFR@2007-05-31,WFR,MEMC Electronic Materials,2007-05-31,2011-12-19,WFR,,,,missing,false
+WFT@2005-07-22,WFT,Weatherford International,2005-07-22,2009-02-26,WFT,,,,missing,false
+WH@1996-01-02,WH,Whitman Corporation,1996-01-02,1998-01-30,WH,NYSE,2018-05-21,2026-12-21,starts_late,false
+WIN@1996-01-02,WIN,Winn-Dixie Stores,1996-01-02,2004-12-03,WIN,,,,missing,false
+WIN@2006-07-18,WIN,Windstream,2006-07-18,2015-04-07,WIN,,,,missing,false
+WLA@1996-01-02,WLA,Warner-Lambert,1996-01-02,2000-06-20,WLA,,,,missing,false
+WLL@1996-12-31,WLL,Willamette Industries,1996-12-31,2002-02-11,WLL,NYSE,2003-11-20,2020-12-01,starts_late,false
+WLP@1999-06-09,WLP,WellPoint Health Networks,1999-06-09,2014-12-03,WLP,NYSE,2014-09-22,2014-12-02,starts_late,false
+WMTT@1996-01-02,WMTT,Willamette Industries,1996-01-02,1996-12-31,WMTT,,,,missing,false
+WMX@1996-01-02,WMX,Waste Management (old),1996-01-02,1998-07-17,WMX,,,,missing,false
+WPI@1999-04-12,WPI,Watson Pharmaceuticals,1999-04-12,2013-01-24,WPI,,,,missing,false
+WPO@2007-12-31,WPO,The Washington Post Company,2007-12-31,2013-11-29,WPO,,,,missing,false
+WWY@1996-01-02,WWY,Wm. Wrigley Jr. Company,1996-01-02,2008-10-07,WWY,,,,missing,false
+WX@1996-01-02,WX,Westinghouse Electric,1996-01-02,1997-12-01,WX,NYSE,2007-08-15,2015-12-10,starts_late,false
+WYE@2002-03-11,WYE,Wyeth,2002-03-11,2009-10-16,WYE,,,,missing,false
+YELL@1996-01-02,YELL,Yellow Corporation,1996-01-02,1996-11-04,YELL,,,,missing,false
+YNR@2000-01-06,YNR,Young & Rubicam,2000-01-06,2000-10-03,YNR,,,,missing,false
+Z@1996-01-02,Z,Venator Group,1996-01-02,1999-01-04,Z,NASDAQ,2015-08-03,2026-12-21,starts_late,false
