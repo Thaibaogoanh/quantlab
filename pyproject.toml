@@ -1,0 +1,42 @@
+[project]
+name = "quantlab"
+version = "0.1.0"
+description = "Market-neutral long-short US equity research: free data, purged CV, cost-aware optimization, sealed holdout + Deflated Sharpe."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "polars>=1.0",
+    "pyarrow>=16",
+    "duckdb>=1.0",
+    "numpy>=2.0",
+    "scipy>=1.13",
+    "statsmodels>=0.14",
+    "scikit-learn>=1.5",
+    "lightgbm>=4.3",
+    "cvxpy>=1.5",
+    "requests>=2.32",
+    "python-dotenv>=1.0",
+    "matplotlib>=3.9",
+]
+
+[dependency-groups]
+dev = ["pytest>=8", "hypothesis>=6.100", "ruff>=0.6", "ipykernel>=6.29"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/quantlab"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["todo: spec test for a step the learner has not implemented yet (skipped in CI)"]
+addopts = "-m 'not todo'"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "NPY", "PD"]

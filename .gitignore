@@ -1,0 +1,13 @@
+# raw/derived data never goes to the public repo (licence + size); only manifests do
+/data/**
+!/data/
+!/data/snapshots/
+!/data/snapshots/*/
+!/data/snapshots/*/MANIFEST.json
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/
+.hypothesis/
+.env
