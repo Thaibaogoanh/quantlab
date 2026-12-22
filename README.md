@@ -129,6 +129,41 @@ Real-time combination (only anomalies published before the current year; weights
 
 Caveats: OSAP long-short returns are gross (no spread or impact) and equal- or value-weighted as in each paper; the DSR deflates only for the 4 combination trials, not for the selection of these 23 anomalies by the literature.
 
+### Side project 1: momentum and reversal on HOSE (Vietnam), data < 2024-01
+
+Pre-registered in [`preregistration-vn.md`](docs/research/preregistration-vn.md) (commit `a2419a3`). Point-in-time HOSE universe from the exchange recorded on each day (488 codes ever on HOSE, 94 left before the end). Execution one session after formation; buys are not filled at the ceiling price, sells not at the floor price.
+
+| Signal | IC mean | IC t (NW) | Q5-Q1 gross Sharpe (theoretical, no shorting) |
+|---|---|---|---|
+| mom_12_1 | 0.047 | 2.07 | 0.63 |
+| mom_6_1 | 0.052 | 2.40 | 0.69 |
+| strev_1 | -0.026 | -1.89 | -0.89 |
+| wrev_5 | -0.024 | -2.16 | -1.09 |
+
+Long-only top quintile vs the equal-weight universe (net of commission, sell tax and spread). DSR uses 3.2 effective trials out of 12.
+
+| Variant | Active Sharpe net | 95% CI | DSR | Active Sharpe gross | Turnover/mo | Cash |
+|---|---|---|---|---|---|---|
+| mom_12_1 / fill_all | -0.02 | [-0.69, 0.72] | 0.000 | 0.37 | 29% | 0.0% |
+| mom_12_1 / limit | -0.19 | [-0.96, 0.61] | 0.000 | 0.20 | 28% | 1.0% |
+| mom_6_1 / fill_all | -0.00 | [-0.72, 0.76] | 0.000 | 0.42 | 38% | 0.0% |
+| mom_6_1 / limit | -0.15 | [-0.95, 0.67] | 0.000 | 0.27 | 37% | 1.9% |
+| strev_1 / fill_all | -2.29 | [-3.57, -1.51] | 0.000 | -1.20 | 80% | 0.0% |
+| strev_1 / limit **(primary)** | -2.63 | [-3.74, -1.84] | 0.000 | -1.51 | 72% | 1.2% |
+| strev_1 / limit / commission_x0.5 | -2.50 | [-3.58, -1.72] | 0.000 | -1.51 | 72% | 1.2% |
+| strev_1 / limit / commission_x2.0 | -2.91 | [-4.05, -2.08] | 0.000 | -1.51 | 72% | 1.2% |
+| strev_1 / limit / excl_limit_at_formation | -2.46 | [-3.62, -1.62] | 0.000 | -1.23 | 74% | 1.2% |
+| wrev_5 / fill_all | -2.53 | [-3.25, -2.08] | 0.000 | -1.30 | 80% | 0.0% |
+| wrev_5 / limit | -2.89 | [-3.63, -2.43] | 0.000 | -1.59 | 75% | 2.8% |
+| wrev_5 / limit / excl_limit_at_formation | -2.53 | [-3.17, -2.03] | 0.000 | -1.21 | 76% | 2.7% |
+
+| Sensitivity (primary unless named) | Active Sharpe net |
+|---|---|
+| delist_-0.3 | -2.67 |
+| delist_-1.0 | -2.65 |
+| top100 / mom_12_1 | -0.22 |
+| top100 / strev_1 | -2.61 |
+
 <!-- results:end -->
 
 ## 5. What did not work

@@ -21,6 +21,21 @@
 | A0 số anomaly độc lập hiệu dụng (2011–2023) | 5,1 (large) / 5,3 (op) trên 23; cặp sát nhất Illiquidity–Size 0,94 | như trên |
 | Tên tín hiệu khớp OSAP SignalDoc (release 2026.10) | 24/24; dấu khớp 22/24 — `beta_252` (ta −1 BAB, OSAP +1) và `sgr` (OSAP: Placebo, không dấu) là khác biệt có chủ đích | `osap_names.json` @ `3a63776` |
 
+## Dự án phụ HOSE (`results/vn/study.json` @ `a2419a3`, dev 2014-01 → 2023-10, 118 tháng)
+| Metric | Giá trị |
+|---|---|
+| Dữ liệu | 1.975 mã (HOSE/HNX/UPCoM, gồm mã hủy), 1.873 có giá trước 2024; 488 mã từng ở HOSE, 94 mã rời HOSE; universe 158 (2014) → 306 (2021) mã |
+| Kiểm dữ liệu | 82% bước điều chỉnh khớp mức cắt giá tham chiếu (cổ tức tiền mặt có trong `adClose`); 761/964.618 phiên HOSE có return vượt ±7,5% |
+| Phiên thực thi chạm trần / sàn | 3,6% / 2,5% số mã-tháng trong universe |
+| IC (t NW) | `mom_12_1` 0,047 (2,07) · `mom_6_1` 0,052 (2,40) · `strev_1` −0,026 (−1,89) · `wrev_5` −0,024 (−2,16) |
+| Quintile `strev_1` (return tháng sau) | Q1 (vừa tăng mạnh) 1,37% · Q5 (vừa giảm mạnh) −0,11% → **tiếp diễn, không đảo chiều** |
+| **Metric chính** `strev_1` long-only, active net | Sharpe **−2,63**, CI95 [−3,74; −1,84] — gross −1,51; chi phí 0,88%/tháng, turnover 72% |
+| `mom_12_1` long-only, active | gross Sharpe 0,37 (khớp hết) → 0,20 (có trần/sàn) → net **−0,19** |
+| Chi phí của biên độ ±7% với momentum | ≈ 0,16%/tháng gross (mã thắng nhất chạm trần, lệnh mua không khớp) |
+
+Dự đoán (prior Claude, ghi trước) vs kết quả: **0/4 trúng** — IC reversal dương (trượt: âm), IC momentum ≈ 0 (trượt: 0,047), Sharpe active reversal ∈ [−0,3; 0,6] (trượt: −2,63), trần/sàn giảm return `wrev_5` > 20% (trượt: ~10%).
+Đọc kết quả: thị trường nhỏ lẻ, biên độ giá → giá điều chỉnh chậm (price-limit delay) → tiếp diễn ở 1 tháng; reversal kiểu Mỹ thua nặng. Momentum có IC thật nhưng **không sống sót qua chi phí + biên độ** ở dạng long-only. Lần chạy 1 và 2 cho số active giống hệt (sửa cửa sổ chỉ ảnh hưởng chuỗi tuyệt đối); trial 13–24 = lần chạy 2.
+
 ## A0: dự đoán (prior của Claude, ghi trước) vs kết quả
 | Dự đoán | Kết quả | |
 |---|---|---|
@@ -41,8 +56,10 @@ Trial 5–8 trong `trials.csv` là lần chạy lại y hệt trial 1–4, với
 - Phase 7: Sharpe CI block bootstrap (kiểm tỷ lệ bao phủ), PSR, DSR (E[max SR] kiểm bằng Monte Carlo), N hiệu dụng, FF alpha; backtest engine có trọng số trôi + chi phí mã bị loại (3); e2e trên thị trường giả lập (1); niêm phong holdout (4).
 - Nghiên cứu A0 (OSAP thật): giai đoạn paper, hồi quy gộp McLean–Pontiff, tổ hợp thời gian thực không leakage, tương quan + N hiệu dụng, bảng paper vs tái tạo, README tự sinh (8 + 1).
 - Robustness (checklist E/F): drawdown + thời gian hồi phục, kết quả theo năm, khủng hoảng 2008 / 2011 / 2020 / 2022, sensitivity η × {0,5; 2} và delisting −30% / −100% ở AUM $100M, giữ nguyên dự báo (5 + 1).
-- Pipeline CLI 12 stage; stage nghiên cứu bắt buộc `--prediction` và ghi `trials.csv`; stage holdout có 4 lớp khóa; `report` sinh README.
-- **Tổng: 84 test pass, ruff sạch.**
+- HOSE: client VNDIRECT (5), panel PIT + nhãn + hủy niêm yết + leakage (6), long-only có trần/sàn + chi phí VN (6).
+- Avellaneda–Lee: OU, eigenportfolio, s-score, máy trạng thái, PnL ngày t+1, ma trận thành viên (7).
+- Pipeline CLI 15 stage; stage nghiên cứu bắt buộc `--prediction` và ghi `trials.csv`; stage holdout có 4 lớp khóa; `report` sinh README.
+- **Tổng: 112 test pass, ruff sạch.**
 
 ## Bug test đã bắt được (ghi lại vì là bằng chứng quy trình)
 1. Panel: lọc "có giao dịch tuần cuối" trước khi tính nhãn làm mất return tháng hủy niêm yết (+4,5% bị thay bằng −30%). Sửa: nhãn trước, lọc sau.
@@ -57,7 +74,7 @@ Trial 5–8 trong `trials.csv` là lần chạy lại y hệt trial 1–4, với
 3. ~~`osap`~~ xong (24/24). Sau `ic`: bảng tái tạo ours vs OSAP LS (corr, mean) vào README.
 4. Người học ghi dự đoán → `ic` → `cv` → `backtest` → review bằng `senior-quant-reviewer`.
 5. Freeze + dự đoán → `holdout` (1 lần) → `report`.
-6. Dự án phụ: HOSE (vnstock), Avellaneda–Lee.
+6. ~~HOSE~~ xong (số thật). Avellaneda–Lee: code xong, chờ giá Tiingo → `statarb`.
 7. Người học: trả lời câu 28–32 (A0).
 
 ## Changelog
@@ -67,3 +84,4 @@ Trial 5–8 trong `trials.csv` là lần chạy lại y hệt trial 1–4, với
 - 2026-12-22 — OSAP: 24/24 tên khớp; so sánh tái tạo nhân `Sign` OSAP; năm công bố từ SignalDoc; `sgr` = đối chứng âm; provenance bỏ qua output khi xét dirty.
 - 2026-12-22 — Nghiên cứu A0 trên OSAP thật (đăng ký trước → chạy → sensitivity mẫu paper); README tự sinh bảng A0; 5 câu hỏi mới.
 - 2026-12-22 — Robustness E/F cho stage backtest/holdout (η, delisting, theo năm, khủng hoảng, hồi phục drawdown).
+- 2026-12-22 — HOSE: dữ liệu VNDIRECT (vnstock bị PyPI cách ly), đăng ký trước, kết quả thật (tiếp diễn thay vì đảo chiều); Avellaneda–Lee code + test, chờ giá.
