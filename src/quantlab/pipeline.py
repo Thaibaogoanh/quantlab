@@ -169,9 +169,23 @@ def stage_osap(_: argparse.Namespace) -> None:
     for rf in osap.FILES.values():
         download(rf, timeout=600)
     write_manifest(SNAPSHOT, list(osap.FILES.values()), extra={"osap_revision": osap.REVISION})
-    doc = pl.read_csv(osap.FILES["signal_doc"].path, infer_schema_length=1000)
-    names = set(doc[doc.columns[0]].to_list())
-    check = {s.name: {"osap": s.osap, "found_in_signaldoc": s.osap in names} for s in SIGNALS}
+    meta = {
+        r["osap"]: r for r in osap.signal_meta(osap.FILES["signal_doc"].path).iter_rows(named=True)
+    }
+    check = {}
+    for s in SIGNALS:
+        m = meta.get(s.osap)
+        check[s.name] = {
+            "osap": s.osap,
+            "found_in_signaldoc": m is not None,
+            "our_sign": s.sign,
+            "osap_sign": m and m["osap_sign"],
+            "sign_matches": bool(m and m["osap_sign"] == s.sign),
+            "role": s.role,
+            "osap_pub_year": m and m["pub_year"],
+            "osap_sample_end_year": m and m["sample_end_year"],
+            "osap_category": m and m["category"],
+        }
     print(write_result("data_quality/osap_names.json", check, data_snapshot=SNAPSHOT).read_text())
 
 
@@ -280,7 +294,13 @@ def stage_ic(a: argparse.Namespace) -> None:
 
     panel = _dev_panel(a.sample)
     sigs = [s for s in PRICE + FUND if s in panel.columns]
-    pub = {s.name: int(s.paper.split()[-1]) for s in SIGNALS if s.paper.split()[-1].isdigit()}
+    meta = None
+    if osap.FILES["signal_doc"].path.exists():
+        meta = osap.signal_meta(osap.FILES["signal_doc"].path)
+        yr = dict(zip(meta["osap"], meta["pub_year"], strict=True))
+        pub = {s.name: int(yr[s.osap]) for s in SIGNALS if yr.get(s.osap)}
+    else:
+        pub = {s.name: int(s.paper.split()[-1]) for s in SIGNALS if s.paper.split()[-1].isdigit()}
     table, ls = ic_stage(panel, sigs, pub, CFG.get("ic", {}).get("nw_lags", 6))
     icdir = RESULTS / "ic" / a.sample
     icdir.mkdir(parents=True, exist_ok=True)
@@ -308,7 +328,7 @@ def stage_ic(a: argparse.Namespace) -> None:
         ours = ls.with_columns(pl.col("signal").replace_strict(mp).alias("osap")).select(
             "osap", "date", "ls"
         )
-        cmp = compare(ours, long_short(osap.FILES["large"].path, list(mp.values())))
+        cmp = compare(ours, long_short(osap.FILES["large"].path, list(mp.values())), meta)
         cmp.write_csv(icdir / "osap_replication.csv")
     write_result(
         f"ic/{a.sample}/summary.json",

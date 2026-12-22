@@ -58,3 +58,6 @@ Tên OSAP phải được đối chiếu với `SignalDoc.csv` (stage `osap`) tr
 ## Thay đổi sau đăng ký
 | Ngày | Thay đổi | Lý do | Đã thấy kết quả chưa? |
 |---|---|---|---|
+| 2026-12-22 | Năm công bố dùng cho tách IC trước/sau công bố lấy từ OSAP `SignalDoc.csv` (cột Year), không gõ tay từ chuỗi paper | Nguồn có kiểm chứng; vài năm gõ tay sai (OperProf 2006 chứ không phải 2015) | Chưa — chưa có giá, chưa tính IC nào |
+| 2026-12-22 | `sgr` đổi vai trò thành **đối chứng âm** (negative control): kỳ vọng IC ≈ 0; IC mạnh = dấu hiệu bug. Vẫn nằm trong 24 tín hiệu, không bị loại khỏi kết hợp | OSAP xếp `sgr` vào nhóm Placebo, không có dấu kỳ vọng | Chưa |
+| 2026-12-22 | So sánh tái tạo OSAP nhân LS của mình với `Sign` của OSAP; `beta_252` giữ dấu −1 (BAB) cho nghiên cứu, chỉ đảo dấu khi đối chiếu với OSAP Beta (+1) | Hai bên định nghĩa chân long khác nhau; không đổi tín hiệu của mình | Chưa |

@@ -54,12 +54,35 @@ def long_short(path, signals: list[str]) -> pl.DataFrame:
     )
 
 
-def compare(ours: pl.DataFrame, theirs: pl.DataFrame) -> pl.DataFrame:
-    """ours: osap, date, ls (our decile LS, month t+1 return dated at formation t).
+def signal_meta(path) -> pl.DataFrame:
+    """osap, osap_sign, pub_year, sample_end_year, category from SignalDoc.csv."""
+    doc = pl.read_csv(path, infer_schema_length=2000)
+    return doc.select(
+        pl.col("Acronym").alias("osap"),
+        pl.col("Sign").cast(pl.Float64).alias("osap_sign"),
+        pl.col("Year").cast(pl.Int64, strict=False).alias("pub_year"),
+        pl.col("SampleEndYear").cast(pl.Int64, strict=False).alias("sample_end_year"),
+        pl.col("Cat.Signal").alias("category"),
+    )
 
-    OSAP dates a portfolio return by the month it is earned, so shift ours by one month.
+
+def compare(
+    ours: pl.DataFrame, theirs: pl.DataFrame, meta: pl.DataFrame | None = None
+) -> pl.DataFrame:
+    """ours: osap, date, ls = top-minus-bottom decile of the RAW signal, month t+1 return dated
+    at formation t.
+
+    Two alignments: (1) OSAP dates a portfolio return by the month it is earned -> shift ours by
+    one month; (2) OSAP's LS is long the *expected-high* side (signal x Sign) -> multiply ours by
+    OSAP's Sign. Placebos have no Sign and no LS series, so they drop out of the join.
     """
     o = ours.with_columns(pl.col("date").dt.offset_by("1mo").dt.month_end())
+    if meta is not None:
+        o = (
+            o.join(meta.select("osap", "osap_sign"), on="osap", how="inner")
+            .with_columns((pl.col("ls") * pl.col("osap_sign")).alias("ls"))
+            .drop("osap_sign")
+        )
     j = o.join(theirs, on=["osap", "date"], how="inner")
     return (
         j.group_by("osap")

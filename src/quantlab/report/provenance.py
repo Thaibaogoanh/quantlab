@@ -27,7 +27,18 @@ def provenance(config: dict[str, Any] | None = None, data_snapshot: str | None =
     cfg = json.dumps(config or {}, sort_keys=True, default=str)
     return {
         "git_commit": _git("rev-parse", "HEAD"),
-        "git_dirty": _git("status", "--porcelain", "--untracked-files=no") != "",
+        # outputs (manifests, results) do not make a run irreproducible; code and config do
+        "git_dirty": _git(
+            "status",
+            "--porcelain",
+            "--untracked-files=no",
+            "--",
+            ".",
+            ":(exclude)data/snapshots",
+            ":(exclude)results",
+            ":(exclude)docs/research/trials.csv",
+        )
+        != "",
         "config_hash": hashlib.sha256(cfg.encode()).hexdigest()[:16],
         "data_snapshot": data_snapshot,
         "run_utc": dt.datetime.now(dt.UTC).isoformat(timespec="seconds"),

@@ -20,6 +20,21 @@
       "sha256": "29ab4cd571e8bf181e2ec4146223f086bd335a74c42890bfdef51b966fa7e69e",
       "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_5_Factors_2x3_daily_CSV.zip"
     },
+    "osap/PredictorAltPorts_LiqScreen_ME_gt_NYSE20pct.parquet": {
+      "bytes": 18770749,
+      "sha256": "fcd2ae4053d7262868f5531be051ab6039161f7422091651116cf4a6990f3734",
+      "url": "https://huggingface.co/datasets/OpenSourceAP/CrossSection/resolve/Data-Release-2026.10/Portfolios/Full%20Sets%20Alt/PredictorAltPorts_LiqScreen_ME_gt_NYSE20pct.parquet"
+    },
+    "osap/PredictorPortsFull.parquet": {
+      "bytes": 18651119,
+      "sha256": "76599d94beab94cc8973d8a126e8efbed98ee79f677738c55b2389f17387ba96",
+      "url": "https://huggingface.co/datasets/OpenSourceAP/CrossSection/resolve/Data-Release-2026.10/Portfolios/Full%20Sets%20OP/PredictorPortsFull.parquet"
+    },
+    "osap/SignalDoc.csv": {
+      "bytes": 183100,
+      "sha256": "0ceb11020c2138c2477b732948beaac2e67ccaad8428753e3a79af2bb5ea0178",
+      "url": "https://huggingface.co/datasets/OpenSourceAP/CrossSection/resolve/Data-Release-2026.10/SignalDoc.csv"
+    },
     "sp500/historical_components.csv": {
       "bytes": 1550277,
       "sha256": "dc86999e335668d60eaa654c7ec6a39e6de43fe5773fc059758decdf5f057665",
@@ -37,8 +52,9 @@
     }
   },
   "meta": {
+    "osap_revision": "Data-Release-2026.10",
     "sp500_commit": "f4ded53582bf937f7c002fb0f27640603f8c841e"
   },
   "snapshot": "2026-12-22",
-  "updated_utc": "2026-12-22T14:37:05+00:00"
+  "updated_utc": "2026-12-22T14:48:55+00:00"
 }

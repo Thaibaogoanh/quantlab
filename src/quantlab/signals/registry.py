@@ -3,8 +3,9 @@
 sign: expected direction from the original literature (+1 = high value -> high future return).
 Signals are multiplied by sign before combination, so every input is "higher = better".
 osap: closest Open Source Asset Pricing acronym, for the replication check against OSAP
-long-short returns. Names marked verify=True must be checked against OSAP's SignalDoc before
-the comparison is reported.
+long-short returns; all 24 names verified against OSAP SignalDoc (release 2026.10).
+Known deliberate difference: beta_252 uses -1 (betting-against-beta, Frazzini & Pedersen 2014)
+while OSAP's Beta (Fama & MacBeth 1973) uses +1; the replication check aligns signs.
 """
 
 from __future__ import annotations
@@ -21,6 +22,7 @@ class Signal:
     osap: str
     paper: str
     verify: bool = True
+    role: str = "predictor"  # "predictor" | "negative_control" (expected ~0 IC; strong IC = bug)
 
 
 SIGNALS: list[Signal] = [
@@ -48,7 +50,15 @@ SIGNALS: list[Signal] = [
     Signal("agr", "investment", "fund", -1, "AssetGrowth", "Cooper, Gulen & Schill 2008"),
     Signal("accruals", "accruals", "fund", -1, "Accruals", "Sloan 1996"),
     Signal("lev", "leverage", "fund", +1, "Leverage", "Bhandari 1988"),
-    Signal("sgr", "investment", "fund", -1, "sgr", "Lakonishok, Shleifer & Vishny 1994"),
+    Signal(
+        "sgr",
+        "investment",
+        "fund",
+        -1,
+        "sgr",
+        "Lakonishok, Shleifer & Vishny 1994",
+        role="negative_control",
+    ),  # OSAP classifies sgr as a Placebo
     Signal("nsi", "issuance", "fund", -1, "ShareIss1Y", "Pontiff & Woodgate 2008"),
 ]
 
