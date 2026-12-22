@@ -1,0 +1,46 @@
+# Single source of truth for research settings. Changing anything here after results exist
+# = a new trial (log it in docs/research/trials.csv) and, for [holdout], a protocol breach.
+
+[data]
+snapshot = "2026-12-22"
+price_start = "1995-01-01"   # 12+ months of lookback before the first universe date (1996-01-02)
+
+[holdout]
+# Chosen 2026-12-22 BEFORE any price/return was downloaded (decision D5).
+start = "2024-01-01"         # dev sample = everything strictly before this date
+
+[universe]
+min_price = 5.0              # $5 filter at formation (pre-registered)
+
+[signals]
+winsor_pct = 0.01
+missing_fill = 0.0           # after ranking to [-0.5, 0.5], 0 = cross-sectional median
+
+[cv]
+label_horizon_months = 1
+embargo_months = 1
+first_test_year = 2005       # price signals; fundamental signals start ~2010 (XBRL)
+inner_val_months = 36
+
+[portfolio]
+gross_leverage = 2.0
+max_weight = 0.02
+risk_aversion = 10.0
+turnover_penalty = 0.0005
+
+[costs]
+impact_eta = 1.0             # square-root law coefficient; sensitivity x {0.5, 1, 2}
+aum_levels = [1e7, 1e8, 1e9]
+default_half_spread = 0.0005 # used only when the high-low estimator is undefined
+
+[delisting]
+# return applied in the month a security's price series ends with no successor (D5c)
+default_return = 0.0
+sensitivity = [0.0, -0.3, -1.0]
+
+[sample]
+# Pre-registered 2026-12-22 after measuring price coverage, BEFORE any return was computed:
+# Tiingo free lacks most pre-2006 dead firms (member-month coverage 41% in 1996, 98% in 2024).
+# Main research sample starts in the first year from which coverage stays >= min_coverage;
+# the full 1997+ sample is run only as a labelled, survivorship-biased comparison.
+min_coverage = 0.85
