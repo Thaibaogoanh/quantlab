@@ -1,0 +1,29 @@
+{
+  "metrics": {
+    "fetch": {
+      "empty": 0,
+      "error": 0,
+      "ok": 15,
+      "skipped": 1960
+    },
+    "listings": {
+      "HNX|delisted": 60,
+      "HNX|listed": 299,
+      "HOSE|delisted": 35,
+      "HOSE|listed": 412,
+      "UPCOM|delisted": 365,
+      "UPCOM|listed": 804
+    },
+    "listings_sha256": "706d254f417205c34743b8badcfa0639252cb04cbbaf31daac1670d6fcc578b9",
+    "n_codes": 1975,
+    "vnindex_first": "2017-08-24",
+    "vnindex_last": "2026-12-22"
+  },
+  "provenance": {
+    "config_hash": "44136fa355b3678a",
+    "data_snapshot": "2026-12-22",
+    "git_commit": "aa05449a3a926803b5bbc7511936a86b1b388305",
+    "git_dirty": false,
+    "run_utc": "2026-12-22T16:22:10+00:00"
+  }
+}
