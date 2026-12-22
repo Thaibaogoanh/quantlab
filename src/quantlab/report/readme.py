@@ -50,19 +50,28 @@ def block() -> str:
             f"| Universe | S&P 500 point-in-time, {m['first_snapshot']} to {m['last_snapshot']}, "
             f"{m['n_unique_tickers']} tickers, {m['n_intervals']} membership spells{_flag(u)} |",
             f"| Members per snapshot | {m['snapshot_size_min']} to {m['snapshot_size_max']} |",
-            f"| Cross-check vs source intervals | {m['cross_check_vs_published_intervals']} |",
+            f"| Cross-check vs source intervals | "
+            f"{m['cross_check_vs_published_intervals'].get('match', 0)}/{m['n_intervals']} match |",
         ]
     if c:
         m = c["metrics"]
-        lines.append(
+        cy = m["coverage_by_year"]
+        lines += [
             f"| Member-months with a usable price series | "
-            f"{_fmt(m['member_month_coverage'], 1, pct=True)}{_flag(c)} |"
-        )
+            f"{_fmt(m['member_month_coverage'], 1, pct=True)}{_flag(c)} |",
+            f"| Coverage 1996 / 2005 / 2015 / 2024 | {_fmt(cy.get('1996'), 1, pct=True)} / "
+            f"{_fmt(cy.get('2005'), 1, pct=True)} / {_fmt(cy.get('2015'), 1, pct=True)} / "
+            f"{_fmt(cy.get('2024'), 1, pct=True)} |",
+            f"| Main sample start (coverage >= {m['min_coverage_rule']:.0%} rule) | "
+            f"{m['research_start_year']} |",
+            f"| Spells recovered by ticker-rename chaining | "
+            f"{m['spells_recovered_by_rename_chaining']} |",
+        ]
     else:
         lines.append("| Member-months with a usable price series | TBD |")
     lines += ["", "### Results", ""]
     rows = [
-        ("Dev OOS (walk-forward)", "backtest/price_ridge_opt.json"),
+        ("Dev OOS (walk-forward, main sample)", "backtest/main_price_ridge_opt.json"),
         ("Holdout (run once)", "holdout/result.json"),
     ]
     lines += [
