@@ -66,8 +66,13 @@ def effective_trials(returns: np.ndarray) -> float:
     ratio): K identical trials -> 1, K uncorrelated trials -> K.
     """
     x = np.asarray(returns, dtype=float)
+    if x.ndim == 2:
+        x = x[np.isfinite(x).all(axis=1)]  # common, finite rows only
+        x = (
+            x[:, np.nanstd(x, axis=0) > 0] if len(x) > 1 else x[:, :0]
+        )  # constant series carry no info
     if x.ndim != 2 or x.shape[1] < 2:
-        return float(x.shape[1] if x.ndim == 2 else 1)
+        return float(max(x.shape[1], 1) if x.ndim == 2 else 1)
     c = np.corrcoef(x, rowvar=False)
     ev = np.clip(np.linalg.eigvalsh(np.nan_to_num(c)), 0, None)
     return float(ev.sum() ** 2 / (ev**2).sum())

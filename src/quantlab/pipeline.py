@@ -8,6 +8,8 @@ Data stages (no research numbers):
   prices     Tiingo daily prices, resumable                  (TIINGO_API_KEY)
   edgar      SEC companyfacts + SIC                          (SEC_USER_AGENT)
   osap       OSAP long-short returns                         (huggingface.co reachable)
+  vn-study   HOSE momentum / reversal study  (--prediction)
+  vn-data    HOSE side project: VNDIRECT listings, VN-Index, prices (no key, 1 req/s)
   anomalies  study A0 on real OSAP LS: decay, large-cap, combo, DSR  (--prediction)
   panel      monthly research panel (development period only; holdout sealed)
 Research stages (need --prediction, logged to docs/research/trials.csv before running):
@@ -232,6 +234,65 @@ def stage_anomalies(a: argparse.Namespace) -> None:
         "DSR",
         round(p["dsr"], 3),
     )
+
+
+def stage_vn_data(a: argparse.Namespace) -> None:
+    """HOSE side project: listings (incl. delisted), VN-Index, daily prices for every code."""
+    from quantlab.vn import data as vn
+
+    c = vn.VNDClient(min_interval=a.min_interval)
+    vn.VN_RAW.mkdir(parents=True, exist_ok=True)
+    lst = c.listings()
+    lst.write_parquet(vn.VN_RAW / "listings.parquet")
+    idx = c.index("VNINDEX")
+    idx.write_parquet(vn.VN_RAW / "vnindex.parquet")
+    st = vn.fetch_all(lst["code"].to_list(), c, end=SNAPSHOT, max_requests=a.max_requests)
+    from quantlab.data.fetch import sha256_file
+
+    rep = {
+        "listings": {
+            f"{f}|{s}": int(n) for f, s, n in lst.group_by("floor", "status").len().iter_rows()
+        },
+        "n_codes": lst.height,
+        "vnindex_first": idx["date"].min(),
+        "vnindex_last": idx["date"].max(),
+        "fetch": st,
+        "listings_sha256": sha256_file(vn.VN_RAW / "listings.parquet"),
+    }
+    print(write_result("data_quality/vn_data.json", rep, data_snapshot=SNAPSHOT).read_text())
+
+
+def stage_vn_study(a: argparse.Namespace) -> None:
+    """HOSE momentum / reversal (pre-registered: docs/research/preregistration-vn.md)."""
+    _require_prediction(a)
+    from quantlab.vn import run as vnrun
+
+    res = vnrun.run()
+    series = res.pop("_series")
+    out = RESULTS / "vn"
+    out.mkdir(parents=True, exist_ok=True)
+    pl.concat([v.with_columns(pl.lit(k).alias("variant")) for k, v in series.items()]).write_csv(
+        out / "series.csv", line_terminator="\n"
+    )
+    for k, r in res["portfolios"].items():
+        append_trial(
+            "VN",
+            f"HOSE long-only top quintile {k}",
+            period="2014-01..2023-12",
+            model=f"vn:{k}",
+            n_assets=r["mean_holdings"],
+            sr_gross_monthly=None,
+            sr_net_monthly=(r["active_net"].get("sr_ann", float("nan")) / np.sqrt(12)),
+            ic_mean=None,
+            turnover=r["turnover_monthly"],
+            prediction=a.prediction,
+            kept=k == res["primary"]["variant"],
+            notes="active return vs EW universe; preregistration-vn.md",
+        )
+    res["prediction"] = a.prediction
+    path = write_result("vn/study.json", res, data_snapshot=SNAPSHOT)
+    p = res["primary"]
+    print(path, "primary", p["variant"], "SR", p.get("sr_ann"), p.get("sr_ann_ci95"))
 
 
 def build_panel(unseal: bool = False) -> pl.DataFrame:
@@ -644,6 +705,10 @@ def main(argv: list[str] | None = None) -> None:
     for s in ("edgar", "osap", "panel", "report"):
         sub.add_parser(s)
     sub.add_parser("anomalies").add_argument("--prediction", default="")
+    sub.add_parser("vn-study").add_argument("--prediction", default="")
+    vd = sub.add_parser("vn-data")
+    vd.add_argument("--max-requests", type=int, default=None)
+    vd.add_argument("--min-interval", type=float, default=1.0)
     for s in ("ic", "cv", "backtest", "holdout"):
         p = sub.add_parser(s)
         p.add_argument("--prediction", default="")
@@ -662,6 +727,8 @@ def main(argv: list[str] | None = None) -> None:
         "edgar": stage_edgar,
         "osap": stage_osap,
         "anomalies": stage_anomalies,
+        "vn-data": stage_vn_data,
+        "vn-study": stage_vn_study,
         "panel": stage_panel,
         "ic": stage_ic,
         "cv": stage_cv,
