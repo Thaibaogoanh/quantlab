@@ -8,6 +8,7 @@ Data stages (no research numbers):
   prices     Tiingo daily prices, resumable                  (TIINGO_API_KEY)
   edgar      SEC companyfacts + SIC                          (SEC_USER_AGENT)
   osap       OSAP long-short returns                         (huggingface.co reachable)
+  statarb    Avellaneda-Lee PCA stat-arb on S&P 500 members  (--prediction, prices)
   vn-study   HOSE momentum / reversal study  (--prediction)
   vn-data    HOSE side project: VNDIRECT listings, VN-Index, prices (no key, 1 req/s)
   anomalies  study A0 on real OSAP LS: decay, large-cap, combo, DSR  (--prediction)
@@ -293,6 +294,37 @@ def stage_vn_study(a: argparse.Namespace) -> None:
     path = write_result("vn/study.json", res, data_snapshot=SNAPSHOT)
     p = res["primary"]
     print(path, "primary", p["variant"], "SR", p.get("sr_ann"), p.get("sr_ann_ci95"))
+
+
+def stage_statarb(a: argparse.Namespace) -> None:
+    """Avellaneda-Lee PCA stat-arb (pre-registered: docs/research/preregistration-statarb.md)."""
+    _require_prediction(a)
+    from quantlab.statarb import run as sa
+
+    _need(_p("security_master.parquet"), "master")
+    prices = tiingo.load_prices()
+    if prices.height == 0:
+        sys.exit("no Tiingo prices cached: run `python -m quantlab.pipeline prices` (needs key)")
+    res = sa.run(prices, pl.read_parquet(_p("security_master.parquet")))
+    res.pop("_series")
+    for w in sa.WINDOWS:
+        if w in res:
+            append_trial(
+                "SA",
+                f"Avellaneda-Lee PCA {w}",
+                period=w,
+                model="al-pca",
+                n_assets=res[w]["mean_members"],
+                sr_gross_monthly=res[w]["gross"]["sr_ann"] / np.sqrt(12),
+                sr_net_monthly=res[w]["net"]["sr_ann"] / np.sqrt(12),
+                ic_mean=None,
+                turnover=None,
+                prediction=a.prediction,
+                kept=w == "main",
+                notes="daily strategy; monthly SR = annual / sqrt(12)",
+            )
+    res["prediction"] = a.prediction
+    print(write_result("statarb/al_pca.json", res, data_snapshot=SNAPSHOT))
 
 
 def build_panel(unseal: bool = False) -> pl.DataFrame:
@@ -706,6 +738,7 @@ def main(argv: list[str] | None = None) -> None:
         sub.add_parser(s)
     sub.add_parser("anomalies").add_argument("--prediction", default="")
     sub.add_parser("vn-study").add_argument("--prediction", default="")
+    sub.add_parser("statarb").add_argument("--prediction", default="")
     vd = sub.add_parser("vn-data")
     vd.add_argument("--max-requests", type=int, default=None)
     vd.add_argument("--min-interval", type=float, default=1.0)
@@ -729,6 +762,7 @@ def main(argv: list[str] | None = None) -> None:
         "anomalies": stage_anomalies,
         "vn-data": stage_vn_data,
         "vn-study": stage_vn_study,
+        "statarb": stage_statarb,
         "panel": stage_panel,
         "ic": stage_ic,
         "cv": stage_cv,
