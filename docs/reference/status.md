@@ -59,7 +59,7 @@ Trial 5–8 trong `trials.csv` là lần chạy lại y hệt trial 1–4, với
 - HOSE: client VNDIRECT (5), panel PIT + nhãn + hủy niêm yết + leakage (6), long-only có trần/sàn + chi phí VN (6).
 - Avellaneda–Lee: OU, eigenportfolio, s-score, máy trạng thái, PnL ngày t+1, ma trận thành viên (7).
 - Pipeline CLI 15 stage; stage nghiên cứu bắt buộc `--prediction` và ghi `trials.csv`; stage holdout có 4 lớp khóa; `report` sinh README.
-- **Tổng: 112 test pass, ruff sạch.**
+- **Tổng: 110 test pass, ruff sạch.**
 
 ## Bug test đã bắt được (ghi lại vì là bằng chứng quy trình)
 1. Panel: lọc "có giao dịch tuần cuối" trước khi tính nhãn làm mất return tháng hủy niêm yết (+4,5% bị thay bằng −30%). Sửa: nhãn trước, lọc sau.
