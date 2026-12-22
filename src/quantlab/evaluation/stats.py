@@ -1,0 +1,113 @@
+"""Performance statistics with honest uncertainty (validation-protocol F).
+
+Sharpe ratios here are per-period (not annualised) unless the name says _ann. PSR/DSR follow
+Bailey & López de Prado (2012, 2014):
+  PSR(SR*) = Phi( (SR - SR*) * sqrt(T-1) / sqrt(1 - g3*SR + (g4-1)/4 * SR^2) )
+  SR0      = sqrt(V[SR_trials]) * ((1-gamma) * Phi^-1(1 - 1/N) + gamma * Phi^-1(1 - 1/(N e)))
+  DSR      = PSR(SR0)
+g3 = skewness, g4 = kurtosis (not excess; normal = 3), gamma = Euler-Mascheroni.
+"""
+
+from __future__ import annotations
+
+import math
+
+import numpy as np
+from scipy import stats
+
+EULER_GAMMA = 0.5772156649015329
+
+
+def sharpe(r: np.ndarray) -> float:
+    r = np.asarray(r, dtype=float)
+    r = r[np.isfinite(r)]
+    sd = r.std(ddof=1)
+    return float(r.mean() / sd) if len(r) > 1 and sd > 0 else float("nan")
+
+
+def annualize_sharpe(sr: float, periods_per_year: int = 12) -> float:
+    return sr * math.sqrt(periods_per_year)
+
+
+def sharpe_se(sr: float, t: int, skew: float = 0.0, kurt: float = 3.0) -> float:
+    """Std. error of the per-period Sharpe (Lo 2002 / Mertens 2002, non-normal returns)."""
+    return math.sqrt((1 - skew * sr + (kurt - 1) / 4 * sr**2) / (t - 1))
+
+
+def psr(r: np.ndarray, sr_star: float = 0.0) -> float:
+    r = np.asarray(r, dtype=float)
+    r = r[np.isfinite(r)]
+    t = len(r)
+    sr = sharpe(r)
+    g3 = float(stats.skew(r))
+    g4 = float(stats.kurtosis(r, fisher=False))
+    den = math.sqrt(max(1 - g3 * sr + (g4 - 1) / 4 * sr**2, 1e-12))
+    return float(stats.norm.cdf((sr - sr_star) * math.sqrt(t - 1) / den))
+
+
+def expected_max_sharpe(n_trials: float, var_sr: float) -> float:
+    """E[max SR] of N independent trials whose true SR is 0 (False Strategy Theorem)."""
+    if n_trials <= 1:
+        return 0.0
+    z1 = stats.norm.ppf(1 - 1 / n_trials)
+    z2 = stats.norm.ppf(1 - 1 / (n_trials * math.e))
+    return math.sqrt(var_sr) * ((1 - EULER_GAMMA) * z1 + EULER_GAMMA * z2)
+
+
+def dsr(r: np.ndarray, n_trials: float, var_sr_trials: float) -> dict[str, float]:
+    sr0 = expected_max_sharpe(n_trials, var_sr_trials)
+    return {"sr": sharpe(r), "sr0": sr0, "dsr": psr(r, sr0), "n_trials": float(n_trials)}
+
+
+def effective_trials(returns: np.ndarray) -> float:
+    """Effective number of independent trials from a (T, K) matrix of trial return series.
+
+    N_eff = (sum eigenvalues)^2 / sum eigenvalues^2 of the correlation matrix (participation
+    ratio): K identical trials -> 1, K uncorrelated trials -> K.
+    """
+    x = np.asarray(returns, dtype=float)
+    if x.ndim != 2 or x.shape[1] < 2:
+        return float(x.shape[1] if x.ndim == 2 else 1)
+    c = np.corrcoef(x, rowvar=False)
+    ev = np.clip(np.linalg.eigvalsh(np.nan_to_num(c)), 0, None)
+    return float(ev.sum() ** 2 / (ev**2).sum())
+
+
+def block_bootstrap_sharpe_ci(
+    r: np.ndarray, block: int = 6, n_boot: int = 2000, alpha: float = 0.05, seed: int = 0
+) -> tuple[float, float]:
+    """Moving-block bootstrap CI of the per-period Sharpe (keeps autocorrelation)."""
+    r = np.asarray(r, dtype=float)
+    r = r[np.isfinite(r)]
+    t = len(r)
+    rng = np.random.default_rng(seed)
+    n_blocks = math.ceil(t / block)
+    srs = np.empty(n_boot)
+    for b in range(n_boot):
+        starts = rng.integers(0, t - block + 1, n_blocks)
+        sample = np.concatenate([r[s : s + block] for s in starts])[:t]
+        srs[b] = sharpe(sample)
+    return float(np.nanquantile(srs, alpha / 2)), float(np.nanquantile(srs, 1 - alpha / 2))
+
+
+def max_drawdown(r: np.ndarray) -> float:
+    w = np.cumprod(1 + np.nan_to_num(np.asarray(r, dtype=float)))
+    peak = np.maximum.accumulate(w)
+    return float((w / peak - 1).min())
+
+
+def factor_regression(r: np.ndarray, factors: np.ndarray, nw_lags: int = 6) -> dict:
+    """Alpha/betas of strategy returns on factor returns, Newey-West t-stats."""
+    import statsmodels.api as sm
+
+    ok = np.isfinite(r) & np.isfinite(factors).all(axis=1)
+    res = sm.OLS(r[ok], sm.add_constant(factors[ok])).fit(
+        cov_type="HAC", cov_kwds={"maxlags": nw_lags}
+    )
+    return {
+        "alpha": float(res.params[0]),
+        "alpha_t": float(res.tvalues[0]),
+        "betas": [float(b) for b in res.params[1:]],
+        "r2": float(res.rsquared),
+        "n": int(ok.sum()),
+    }
