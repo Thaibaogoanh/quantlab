@@ -10,3 +10,8 @@ def test_missing_results_render_as_tbd(tmp_path, monkeypatch):
     text = md.read_text("utf-8")
     assert "STALE_BLOCK" not in text and text.endswith("tail\n")
     assert "| Holdout (run once) | TBD |" in out
+
+
+def test_a0_block_tbd_when_missing(tmp_path, monkeypatch):
+    monkeypatch.setattr(readme, "RESULTS", tmp_path)
+    assert any("TBD" in line for line in readme._a0_block())

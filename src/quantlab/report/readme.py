@@ -34,6 +34,66 @@ def _flag(doc: dict | None) -> str:
     return f" (commit `{p['git_commit'][:7]}`{dirty})"
 
 
+def _a0_block() -> list[str]:
+    d = _load("osap/a0_study.json")
+    head = [
+        "",
+        "### Study A0: published anomalies on real OSAP returns (gross of costs, data < 2024-01)",
+        "",
+    ]
+    if not d:
+        return head + ["TBD (run `python -m quantlab.pipeline anomalies`)."]
+    m = d["metrics"]
+    out = head + [
+        f"Pre-registered in [`preregistration-osap.md`](docs/research/preregistration-osap.md)"
+        f"{_flag(d)}. 23 predictors; `op` = original-paper universe, `large` = stocks above the "
+        "NYSE 20th size percentile (closer to the S&P 500).",
+        "",
+        "| Universe | Post-publication decay b_post (pre-registered) | b_post, paper-sample "
+        "in-sample (sensitivity) | Effective # independent anomalies (2011-23) |",
+        "|---|---|---|---|",
+    ]
+    for u, v in m["universes"].items():
+        a, b = v["pooled_decay"], v["pooled_decay_strict_sample"]
+        out.append(
+            f"| {u} | {_fmt(a['b_post'], 0, pct=True)} (t = {_fmt(a['t_post'])}) | "
+            f"{_fmt(b['b_post'], 0, pct=True)} (t = {_fmt(b['t_post'])}) | "
+            f"{_fmt(v['correlation_main']['effective_n'], 1)} |"
+        )
+    r = m["large_vs_op"]["main"]
+    out += [
+        "",
+        f"Large-cap keeps a median {_fmt(r['median_ratio_where_op_positive'], 0, pct=True)} of "
+        "the all-stock long-short mean over 2011-2023 "
+        f"(pooled {_fmt(r['pooled_ratio'], 0, pct=True)}).",
+        "",
+        "Real-time combination (only anomalies published before the current year; weights from "
+        "past returns only). 4 pre-registered trials; DSR uses their effective number "
+        f"({_fmt(m['dsr_inputs']['n_trials_effective'], 2)}).",
+        "",
+        "| Trial | Window | Sharpe (ann.) | 95% CI | DSR | FF5+UMD alpha/mo (t) | Max DD |",
+        "|---|---|---|---|---|---|---|",
+    ]
+    for k, c in m["combos"].items():
+        for w, lab in (("main", "2011-2023"), ("full", "1964-2023")):
+            x = c[w]
+            ci = x["sr_ann_ci95"]
+            f = x["ff5_umd"]
+            star = " **(primary)**" if k == m["primary"]["trial"] and w == "main" else ""
+            out.append(
+                f"| {k}{star} | {lab} | {_fmt(x['sr_ann'])} | [{_fmt(ci[0])}, {_fmt(ci[1])}] | "
+                f"{_fmt(x['dsr'], 3)} | {_fmt(f['alpha'], 2, pct=True)} ({_fmt(f['alpha_t'])}) | "
+                f"{_fmt(x['max_drawdown'], 1, pct=True)} |"
+            )
+    out += [
+        "",
+        "Caveats: OSAP long-short returns are gross (no spread or impact) and equal- or "
+        "value-weighted as in each paper; the DSR deflates only for the 4 combination trials, "
+        "not for the selection of these 23 anomalies by the literature.",
+    ]
+    return out
+
+
 def block() -> str:
     lines = [
         START,
@@ -92,6 +152,7 @@ def block() -> str:
                 f"{_fmt(r['net']['dsr'])} | {_fmt(r['ff_alpha_net']['alpha_t'])} | "
                 f"{_fmt(r['turnover_monthly'], 1, pct=True)} |"
             )
+    lines += _a0_block()
     lines += ["", END]
     return "\n".join(lines)
 
