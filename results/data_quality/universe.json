@@ -1,0 +1,28 @@
+{
+  "metrics": {
+    "cross_check_vs_published_intervals": {
+      "match": 1419
+    },
+    "first_snapshot": "1996-01-02",
+    "last_snapshot": "2026-12-04",
+    "monthly_size_max": 506,
+    "monthly_size_min": 499,
+    "n_intervals": 1419,
+    "n_month_ends": 371,
+    "n_snapshots": 764,
+    "n_snapshots_outside_495_510": 0,
+    "n_tickers_with_multiple_company_names": 49,
+    "n_tickers_with_multiple_spells": 80,
+    "n_unique_tickers": 1338,
+    "snapshot_size_max": 507,
+    "snapshot_size_median": 500.0,
+    "snapshot_size_min": 498
+  },
+  "provenance": {
+    "config_hash": "3dc1583c7164cea6",
+    "data_snapshot": "2026-12-22",
+    "git_commit": "2a332d847d0d0936b0c92df0458ee9a94abb8831",
+    "git_dirty": false,
+    "run_utc": "2026-12-22T14:12:48+00:00"
+  }
+}

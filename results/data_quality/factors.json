@@ -1,0 +1,61 @@
+{
+  "metrics": {
+    "daily": {
+      "columns": [
+        "date",
+        "Mkt_RF",
+        "SMB",
+        "HML",
+        "RMW",
+        "CMA",
+        "RF",
+        "UMD"
+      ],
+      "first": "1963-07-01",
+      "last": "2026-10-30",
+      "null_counts": {
+        "CMA": 0,
+        "HML": 0,
+        "Mkt_RF": 0,
+        "RF": 0,
+        "RMW": 0,
+        "SMB": 0,
+        "UMD": 0,
+        "date": 0
+      },
+      "rows": 15940
+    },
+    "monthly": {
+      "columns": [
+        "date",
+        "Mkt_RF",
+        "SMB",
+        "HML",
+        "RMW",
+        "CMA",
+        "RF",
+        "UMD"
+      ],
+      "first": "1963-07-31",
+      "last": "2026-10-31",
+      "null_counts": {
+        "CMA": 0,
+        "HML": 0,
+        "Mkt_RF": 0,
+        "RF": 0,
+        "RMW": 0,
+        "SMB": 0,
+        "UMD": 0,
+        "date": 0
+      },
+      "rows": 760
+    }
+  },
+  "provenance": {
+    "config_hash": "44136fa355b3678a",
+    "data_snapshot": "2026-12-22",
+    "git_commit": "2a332d847d0d0936b0c92df0458ee9a94abb8831",
+    "git_dirty": false,
+    "run_utc": "2026-12-22T14:12:49+00:00"
+  }
+}

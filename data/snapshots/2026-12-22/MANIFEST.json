@@ -1,0 +1,39 @@
+{
+  "files": {
+    "french/F-F_Momentum_Factor_CSV.zip": {
+      "bytes": 5612,
+      "sha256": "ea83a1f0152077a624330ebe273e38b7e2c817c51950acf5365fd299b25ac60b",
+      "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Momentum_Factor_CSV.zip"
+    },
+    "french/F-F_Momentum_Factor_daily_CSV.zip": {
+      "bytes": 85436,
+      "sha256": "f85df2c620ed02244006c06f6f69d04f745265a2dcc6464ff840faf30e017b41",
+      "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Momentum_Factor_daily_CSV.zip"
+    },
+    "french/F-F_Research_Data_5_Factors_2x3_CSV.zip": {
+      "bytes": 11961,
+      "sha256": "d261c5ca313a95388bd06ccbd619ab2ea89e903460542ae7b3afe1ee8e4a9422",
+      "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_5_Factors_2x3_CSV.zip"
+    },
+    "french/F-F_Research_Data_5_Factors_2x3_daily_CSV.zip": {
+      "bytes": 150745,
+      "sha256": "29ab4cd571e8bf181e2ec4146223f086bd335a74c42890bfdef51b966fa7e69e",
+      "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_5_Factors_2x3_daily_CSV.zip"
+    },
+    "sp500/historical_components.csv": {
+      "bytes": 1550277,
+      "sha256": "dc86999e335668d60eaa654c7ec6a39e6de43fe5773fc059758decdf5f057665",
+      "url": "https://raw.githubusercontent.com/fja05680/sp500/f4ded53582bf937f7c002fb0f27640603f8c841e/S%26P%20500%20Historical%20Components.csv"
+    },
+    "sp500/ticker_intervals.csv": {
+      "bytes": 54174,
+      "sha256": "8abf76228d653c6ae08af48322ff68d6e14fa28e292c10a443a37a4fa5d6f281",
+      "url": "https://raw.githubusercontent.com/fja05680/sp500/f4ded53582bf937f7c002fb0f27640603f8c841e/S%26P%20500%20Ticker%20Intervals.csv"
+    }
+  },
+  "meta": {
+    "sp500_commit": "f4ded53582bf937f7c002fb0f27640603f8c841e"
+  },
+  "snapshot": "2026-12-22",
+  "updated_utc": "2026-12-22T14:12:47+00:00"
+}
