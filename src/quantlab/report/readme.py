@@ -94,6 +94,54 @@ def _a0_block() -> list[str]:
     return out
 
 
+def _vn_block() -> list[str]:
+    d = _load("vn/study.json")
+    head = ["", "### Side project 1: momentum and reversal on HOSE (Vietnam), data < 2024-01", ""]
+    if not d:
+        return head + ["TBD (run `python -m quantlab.pipeline vn-data` then `vn-study`)."]
+    m = d["metrics"]
+    q = m["data_quality"]
+    out = head + [
+        f"Pre-registered in [`preregistration-vn.md`](docs/research/preregistration-vn.md)"
+        f"{_flag(d)}. Point-in-time HOSE universe from the exchange recorded on each day "
+        f"({q['codes_ever_on_hose']} codes ever on HOSE, {q['codes_left_hose_before_end']} left "
+        "before the end). Execution one session after formation; buys are not filled at the "
+        "ceiling price, sells not at the floor price.",
+        "",
+        "| Signal | IC mean | IC t (NW) | Q5-Q1 gross Sharpe (theoretical, no shorting) |",
+        "|---|---|---|---|",
+    ]
+    for s_, v in m["signals"].items():
+        ls = v["q5_minus_q1_gross"]
+        out.append(
+            f"| {s_} | {_fmt(v.get('ic_mean'), 3)} | {_fmt(v.get('ic_t_nw'))} | "
+            f"{_fmt(ls.get('sr_ann'))} |"
+        )
+    out += [
+        "",
+        "Long-only top quintile vs the equal-weight universe (net of commission, sell tax and "
+        f"spread). DSR uses {_fmt(m['dsr_inputs']['n_trials_effective'], 1)} effective trials "
+        f"out of {m['dsr_inputs']['n_trials_raw']}.",
+        "",
+        "| Variant | Active Sharpe net | 95% CI | DSR | Active Sharpe gross | Turnover/mo | Cash |",
+        "|---|---|---|---|---|---|---|",
+    ]
+    for k, v in m["portfolios"].items():
+        a, g = v["active_net"], v["active_gross"]
+        ci = a.get("sr_ann_ci95", [None, None])
+        star = " **(primary)**" if k == m["primary"]["variant"] else ""
+        out.append(
+            f"| {k}{star} | {_fmt(a.get('sr_ann'))} | [{_fmt(ci[0])}, {_fmt(ci[1])}] | "
+            f"{_fmt(a.get('dsr'), 3)} | {_fmt(g.get('sr_ann'))} | "
+            f"{_fmt(v['turnover_monthly'], 0, pct=True)} | {_fmt(v['mean_cash'], 1, pct=True)} |"
+        )
+    sens = m.get("sensitivity", {})
+    if sens:
+        out += ["", "| Sensitivity (primary unless named) | Active Sharpe net |", "|---|---|"]
+        out += [f"| {k} | {_fmt(v.get('sr_ann'))} |" for k, v in sens.items()]
+    return out
+
+
 def block() -> str:
     lines = [
         START,
@@ -153,6 +201,7 @@ def block() -> str:
                 f"{_fmt(r['turnover_monthly'], 1, pct=True)} |"
             )
     lines += _a0_block()
+    lines += _vn_block()
     lines += ["", END]
     return "\n".join(lines)
 

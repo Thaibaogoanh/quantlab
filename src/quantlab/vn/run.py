@@ -30,7 +30,22 @@ def data_quality(daily: pl.DataFrame, panel: pl.DataFrame) -> dict:
         .agg(pl.col("date").max().alias("last_hose"))
         .filter(pl.col("last_hose") < daily["date"].max() - dt.timedelta(days=10))
     )
+    adj = (
+        daily.sort("code", "date")
+        .with_columns((pl.col("adClose") / pl.col("close")).alias("k"))
+        .with_columns(
+            (pl.col("k") / pl.col("k").shift(1) - 1).over("code").alias("dk"),
+            (pl.col("basicPrice") / pl.col("close").shift(1) - 1).over("code").alias("gap"),
+        )
+        .filter(pl.col("dk").abs() > 1e-3)
+    )
+    # an adjustment step that mirrors the reference-price cut = corporate action / dividend
+    explained = (adj["dk"] + adj["gap"] / (1 + adj["gap"])).abs() < 2e-3
     return {
+        "adjustment_steps": int(adj.height),
+        "adjustment_steps_explained_by_reference_cut": float(explained.mean())
+        if adj.height
+        else None,
         "daily_rows": daily.height,
         "codes_with_prices": int(daily["code"].n_unique()),
         "codes_ever_on_hose": int(hose_codes),
