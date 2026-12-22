@@ -11,7 +11,8 @@ from quantlab.vn import data as vn
 from quantlab.vn.panel import build_vn_panel
 from quantlab.vn.study import PRIMARY, VNCosts, long_only, run_study
 
-DEV = (dt.date(2014, 1, 31), dt.date(2023, 12, 31))
+# last formation month whose exit session (first session of t+2) is before the holdout
+DEV = (dt.date(2014, 1, 31), dt.date(2023, 10, 31))
 
 
 def load_sealed() -> pl.DataFrame:
@@ -31,21 +32,30 @@ def data_quality(daily: pl.DataFrame, panel: pl.DataFrame) -> dict:
         .filter(pl.col("last_hose") < daily["date"].max() - dt.timedelta(days=10))
     )
     adj = (
-        daily.sort("code", "date")
+        daily.filter(pl.col("adClose").is_finite() & (pl.col("close") > 0))
+        .sort("code", "date")
         .with_columns((pl.col("adClose") / pl.col("close")).alias("k"))
         .with_columns(
             (pl.col("k") / pl.col("k").shift(1) - 1).over("code").alias("dk"),
             (pl.col("basicPrice") / pl.col("close").shift(1) - 1).over("code").alias("gap"),
         )
-        .filter(pl.col("dk").abs() > 1e-3)
+        .filter(pl.col("dk").is_finite() & (pl.col("dk").abs() > 1e-3))
     )
-    # an adjustment step that mirrors the reference-price cut = corporate action / dividend
-    explained = (adj["dk"] + adj["gap"] / (1 + adj["gap"])).abs() < 2e-3
+    # an adjustment step that mirrors the reference-price cut = corporate action / dividend;
+    # 1% relative tolerance because reference prices are rounded to the tick
+    explained = ((1 + adj["dk"]) * (1 + adj["gap"]) - 1).abs() < 0.01
+    hose = (
+        daily.filter(pl.col("floor") == "HOSE")
+        .sort("code", "date")
+        .with_columns((pl.col("adClose") / pl.col("adClose").shift(1) - 1).over("code").alias("r"))
+    )
     return {
         "adjustment_steps": int(adj.height),
         "adjustment_steps_explained_by_reference_cut": float(explained.mean())
         if adj.height
         else None,
+        "hose_daily_adj_returns_beyond_7.5pct": int((hose["r"].abs() > 0.075).sum()),
+        "hose_daily_rows": int(hose.height),
         "daily_rows": daily.height,
         "codes_with_prices": int(daily["code"].n_unique()),
         "codes_ever_on_hose": int(hose_codes),

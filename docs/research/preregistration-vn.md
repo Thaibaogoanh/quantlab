@@ -50,3 +50,5 @@ Không thêm tín hiệu sau khi thấy kết quả; thêm = trial mới, ghi l�
 ## Thay đổi sau đăng ký
 | Ngày | Thay đổi | Lý do | Đã thấy kết quả chưa? |
 |---|---|---|---|
+| 2026-12-22 | Tháng hình thành cuối = 2023-10 (không phải 2023-11) | Quy tắc đã đăng ký "nhãn cuối kết thúc trước 2024-01": nhãn của 2023-11 thoát ở phiên đầu 2024-01 (niêm phong) → null; lần chạy 1 tính 2 tháng cuối với return 0 trong chuỗi tuyệt đối (active không bị ảnh hưởng vì benchmark NaN) | **Có** — lần chạy 1: primary −2,63 |
+| 2026-12-22 | Chỉ số chất lượng "bước điều chỉnh khớp mức cắt tham chiếu": chỉ tính giá trị hữu hạn, dung sai tương đối 1% (thay vì tuyệt đối 2e-3); thêm số phiên HOSE có return điều chỉnh vượt ±7,5% | Phép kiểm cũ đếm cả NaN và quá chặt với sự kiện lớn do làm tròn bước giá; chỉ là đo chất lượng dữ liệu, không đổi tín hiệu/nhãn | Có |
