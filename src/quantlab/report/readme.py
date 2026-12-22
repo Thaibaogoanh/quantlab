@@ -34,6 +34,11 @@ def _flag(doc: dict | None) -> str:
     return f" (commit `{p['git_commit'][:7]}`{dirty})"
 
 
+def _cell(name: str) -> str:
+    """Variant names use | as a separator, which would split a markdown table cell."""
+    return name.replace("|", " / ")
+
+
 def _a0_block() -> list[str]:
     d = _load("osap/a0_study.json")
     head = [
@@ -131,14 +136,14 @@ def _vn_block() -> list[str]:
         ci = a.get("sr_ann_ci95", [None, None])
         star = " **(primary)**" if k == m["primary"]["variant"] else ""
         out.append(
-            f"| {k}{star} | {_fmt(a.get('sr_ann'))} | [{_fmt(ci[0])}, {_fmt(ci[1])}] | "
+            f"| {_cell(k)}{star} | {_fmt(a.get('sr_ann'))} | [{_fmt(ci[0])}, {_fmt(ci[1])}] | "
             f"{_fmt(a.get('dsr'), 3)} | {_fmt(g.get('sr_ann'))} | "
             f"{_fmt(v['turnover_monthly'], 0, pct=True)} | {_fmt(v['mean_cash'], 1, pct=True)} |"
         )
     sens = m.get("sensitivity", {})
     if sens:
         out += ["", "| Sensitivity (primary unless named) | Active Sharpe net |", "|---|---|"]
-        out += [f"| {k} | {_fmt(v.get('sr_ann'))} |" for k, v in sens.items()]
+        out += [f"| {_cell(k)} | {_fmt(v.get('sr_ann'))} |" for k, v in sens.items()]
     return out
 
 
