@@ -115,4 +115,4 @@ như đang nói với interviewer (≤ 5 câu). Mỗi câu ghi file cần đọc
 - **Q-D2. Công bố có dùng AI hỗ trợ** trong README (mình khuyên có, 1 dòng trung thực). Đồng ý?
   > Trả lời:
 - **Q-D3. Nguồn dữ liệu VN** là API công khai không tài liệu của VNDIRECT (D23), tải lịch sự 1 request/giây, không phát hành lại dữ liệu thô. Bạn đồng ý dùng cho nghiên cứu cá nhân, hay muốn đổi sang nguồn có giấy phép rõ ràng?
-  > Trả lời:
+  > Trả lời: Đồng ý dùng VNDIRECT (2026-12-22).
