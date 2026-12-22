@@ -21,7 +21,7 @@
 
 ## Đang làm
 - 1.1 Universe (người học). Song song: đăng ký Tiingo free, tạo `.env` từ `.env.example`.
-- Chưa làm: commit đầu tiên + tạo repo GitHub public (chờ người học).
+- Repo public: https://github.com/Thaibaogoanh/quantlab — commit đầu `8f47895`, CI xanh (ruff + pytest) trên ubuntu.
 
 ## Test list (cập nhật khi viết code)
 | Test | Chứng minh | Trạng thái |
@@ -48,3 +48,4 @@
 - 2026-12-22 — Khởi tạo QuantLab.
 - 2026-12-22 — Phương án B dữ liệu (không WRDS); Phase 2 thêm bước tự xây + đối chiếu OSAP; dự án phụ 2 = Avellaneda–Lee.
 - 2026-12-22 — Chuyển sang dữ liệu 100% miễn phí; Phase 1 thành 4 tuần với security master + metric chất lượng dữ liệu; lịch dịch +2 tuần, dự án phụ 2 rút còn 2 tuần.
+- 2026-12-22 — Commit đầu + repo GitHub public + `.gitattributes` (LF); CI run đầu tiên thành công.
