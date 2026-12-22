@@ -29,11 +29,16 @@
       "bytes": 54174,
       "sha256": "8abf76228d653c6ae08af48322ff68d6e14fa28e292c10a443a37a4fa5d6f281",
       "url": "https://raw.githubusercontent.com/fja05680/sp500/f4ded53582bf937f7c002fb0f27640603f8c841e/S%26P%20500%20Ticker%20Intervals.csv"
+    },
+    "tiingo/supported_tickers.zip": {
+      "bytes": 812445,
+      "sha256": "9564cd705eb140f8c205d07b482e51ed824f9064b7e16f57db951c4dddd75c2c",
+      "url": "https://apimedia.tiingo.com/docs/tiingo/daily/supported_tickers.zip"
     }
   },
   "meta": {
     "sp500_commit": "f4ded53582bf937f7c002fb0f27640603f8c841e"
   },
   "snapshot": "2026-12-22",
-  "updated_utc": "2026-12-22T14:12:47+00:00"
+  "updated_utc": "2026-12-22T14:37:05+00:00"
 }

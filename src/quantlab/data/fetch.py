@@ -67,9 +67,9 @@ def write_manifest(snapshot: str, files: list[RawFile], extra: dict | None = Non
     """Record url + sha256 + size of every raw file of a snapshot. Merges with an existing one."""
     out = SNAPSHOTS / snapshot / "MANIFEST.json"
     out.parent.mkdir(parents=True, exist_ok=True)
-    manifest = json.loads(out.read_text("utf-8")) if out.exists() else {"files": {}}
+    old = json.loads(out.read_text("utf-8")) if out.exists() else {"files": {}}
+    manifest = json.loads(json.dumps(old))
     manifest["snapshot"] = snapshot
-    manifest["updated_utc"] = dt.datetime.now(dt.UTC).isoformat(timespec="seconds")
     for rf in files:
         manifest["files"][f"{rf.source}/{rf.name}"] = {
             "url": rf.url,
@@ -78,7 +78,12 @@ def write_manifest(snapshot: str, files: list[RawFile], extra: dict | None = Non
         }
     if extra:
         manifest.setdefault("meta", {}).update(extra)
-    out.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n", "utf-8", newline="\n")
+    # idempotent: rewrite (and bump the timestamp) only when content changed, so re-running a
+    # stage on the same bytes leaves the git tree clean and provenance stays reproducible
+    strip = lambda m: {k: v for k, v in m.items() if k != "updated_utc"}  # noqa: E731
+    if strip(manifest) != strip(old):
+        manifest["updated_utc"] = dt.datetime.now(dt.UTC).isoformat(timespec="seconds")
+        out.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n", "utf-8", newline="\n")
     return out
 
 
