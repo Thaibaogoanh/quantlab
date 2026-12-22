@@ -1,0 +1,275 @@
+{
+  "metrics": {
+    "accruals": {
+      "found_in_signaldoc": true,
+      "osap": "Accruals",
+      "osap_category": "Predictor",
+      "osap_pub_year": 1996,
+      "osap_sample_end_year": 1991,
+      "osap_sign": -1.0,
+      "our_sign": -1,
+      "role": "predictor",
+      "sign_matches": true
+    },
+    "agr": {
+      "found_in_signaldoc": true,
+      "osap": "AssetGrowth",
+      "osap_category": "Predictor",
+      "osap_pub_year": 2008,
+      "osap_sample_end_year": 2003,
+      "osap_sign": -1.0,
+      "our_sign": -1,
+      "role": "predictor",
+      "sign_matches": true
+    },
+    "amihud": {
+      "found_in_signaldoc": true,
+      "osap": "Illiquidity",
+      "osap_category": "Predictor",
+      "osap_pub_year": 2002,
+      "osap_sample_end_year": 1997,
+      "osap_sign": 1.0,
+      "our_sign": 1,
+      "role": "predictor",
+      "sign_matches": true
+    },
+    "beta_252": {
+      "found_in_signaldoc": true,
+      "osap": "Beta",
+      "osap_category": "Predictor",
+      "osap_pub_year": 1973,
+      "osap_sample_end_year": 1968,
+      "osap_sign": 1.0,
+      "our_sign": -1,
+      "role": "predictor",
+      "sign_matches": false
+    },
+    "bm": {
+      "found_in_signaldoc": true,
+      "osap": "BM",
+      "osap_category": "Predictor",
+      "osap_pub_year": 1980,
+      "osap_sample_end_year": 1976,
+      "osap_sign": 1.0,
+      "our_sign": 1,
+      "role": "predictor",
+      "sign_matches": true
+    },
+    "cfp": {
+      "found_in_signaldoc": true,
+      "osap": "CF",
+      "osap_category": "Predictor",
+      "osap_pub_year": 1994,
+      "osap_sample_end_year": 1990,
+      "osap_sign": 1.0,
+      "our_sign": 1,
+      "role": "predictor",
+      "sign_matches": true
+    },
+    "ep": {
+      "found_in_signaldoc": true,
+      "osap": "EP",
+      "osap_category": "Predictor",
+      "osap_pub_year": 1977,
+      "osap_sample_end_year": 1971,
+      "osap_sign": 1.0,
+      "our_sign": 1,
+      "role": "predictor",
+      "sign_matches": true
+    },
+    "gp": {
+      "found_in_signaldoc": true,
+      "osap": "GP",
+      "osap_category": "Predictor",
+      "osap_pub_year": 2013,
+      "osap_sample_end_year": 2010,
+      "osap_sign": 1.0,
+      "our_sign": 1,
+      "role": "predictor",
+      "sign_matches": true
+    },
+    "high52": {
+      "found_in_signaldoc": true,
+      "osap": "High52",
+      "osap_category": "Predictor",
+      "osap_pub_year": 2004,
+      "osap_sample_end_year": 2001,
+      "osap_sign": 1.0,
+      "our_sign": 1,
+      "role": "predictor",
+      "sign_matches": true
+    },
+    "idiovol_252": {
+      "found_in_signaldoc": true,
+      "osap": "IdioVol3F",
+      "osap_category": "Predictor",
+      "osap_pub_year": 2006,
+      "osap_sample_end_year": 2000,
+      "osap_sign": -1.0,
+      "our_sign": -1,
+      "role": "predictor",
+      "sign_matches": true
+    },
+    "lev": {
+      "found_in_signaldoc": true,
+      "osap": "Leverage",
+      "osap_category": "Predictor",
+      "osap_pub_year": 1988,
+      "osap_sample_end_year": 1981,
+      "osap_sign": 1.0,
+      "our_sign": 1,
+      "role": "predictor",
+      "sign_matches": true
+    },
+    "log_dvol_21": {
+      "found_in_signaldoc": true,
+      "osap": "DolVol",
+      "osap_category": "Predictor",
+      "osap_pub_year": 1998,
+      "osap_sample_end_year": 1995,
+      "osap_sign": -1.0,
+      "our_sign": -1,
+      "role": "predictor",
+      "sign_matches": true
+    },
+    "maxret_21": {
+      "found_in_signaldoc": true,
+      "osap": "MaxRet",
+      "osap_category": "Predictor",
+      "osap_pub_year": 2011,
+      "osap_sample_end_year": 2005,
+      "osap_sign": -1.0,
+      "our_sign": -1,
+      "role": "predictor",
+      "sign_matches": true
+    },
+    "mom_12_1": {
+      "found_in_signaldoc": true,
+      "osap": "Mom12m",
+      "osap_category": "Predictor",
+      "osap_pub_year": 1993,
+      "osap_sample_end_year": 1989,
+      "osap_sign": 1.0,
+      "our_sign": 1,
+      "role": "predictor",
+      "sign_matches": true
+    },
+    "mom_6_1": {
+      "found_in_signaldoc": true,
+      "osap": "Mom6m",
+      "osap_category": "Predictor",
+      "osap_pub_year": 1993,
+      "osap_sample_end_year": 1989,
+      "osap_sign": 1.0,
+      "our_sign": 1,
+      "role": "predictor",
+      "sign_matches": true
+    },
+    "nsi": {
+      "found_in_signaldoc": true,
+      "osap": "ShareIss1Y",
+      "osap_category": "Predictor",
+      "osap_pub_year": 2008,
+      "osap_sample_end_year": 2003,
+      "osap_sign": -1.0,
+      "our_sign": -1,
+      "role": "predictor",
+      "sign_matches": true
+    },
+    "opprof": {
+      "found_in_signaldoc": true,
+      "osap": "OperProf",
+      "osap_category": "Predictor",
+      "osap_pub_year": 2006,
+      "osap_sample_end_year": 2003,
+      "osap_sign": 1.0,
+      "our_sign": 1,
+      "role": "predictor",
+      "sign_matches": true
+    },
+    "roe": {
+      "found_in_signaldoc": true,
+      "osap": "RoE",
+      "osap_category": "Predictor",
+      "osap_pub_year": 1996,
+      "osap_sample_end_year": 1993,
+      "osap_sign": 1.0,
+      "our_sign": 1,
+      "role": "predictor",
+      "sign_matches": true
+    },
+    "season": {
+      "found_in_signaldoc": true,
+      "osap": "MomSeason",
+      "osap_category": "Predictor",
+      "osap_pub_year": 2008,
+      "osap_sample_end_year": 2002,
+      "osap_sign": 1.0,
+      "our_sign": 1,
+      "role": "predictor",
+      "sign_matches": true
+    },
+    "sgr": {
+      "found_in_signaldoc": true,
+      "osap": "sgr",
+      "osap_category": "Placebo",
+      "osap_pub_year": 1994,
+      "osap_sample_end_year": 1990,
+      "osap_sign": null,
+      "our_sign": -1,
+      "role": "negative_control",
+      "sign_matches": false
+    },
+    "size": {
+      "found_in_signaldoc": true,
+      "osap": "Size",
+      "osap_category": "Predictor",
+      "osap_pub_year": 1981,
+      "osap_sample_end_year": 1975,
+      "osap_sign": -1.0,
+      "our_sign": -1,
+      "role": "predictor",
+      "sign_matches": true
+    },
+    "sp": {
+      "found_in_signaldoc": true,
+      "osap": "SP",
+      "osap_category": "Predictor",
+      "osap_pub_year": 1996,
+      "osap_sample_end_year": 1991,
+      "osap_sign": 1.0,
+      "our_sign": 1,
+      "role": "predictor",
+      "sign_matches": true
+    },
+    "strev_1": {
+      "found_in_signaldoc": true,
+      "osap": "STreversal",
+      "osap_category": "Predictor",
+      "osap_pub_year": 1990,
+      "osap_sample_end_year": 1987,
+      "osap_sign": -1.0,
+      "our_sign": -1,
+      "role": "predictor",
+      "sign_matches": true
+    },
+    "vol_63": {
+      "found_in_signaldoc": true,
+      "osap": "RealizedVol",
+      "osap_category": "Predictor",
+      "osap_pub_year": 2006,
+      "osap_sample_end_year": 2000,
+      "osap_sign": -1.0,
+      "our_sign": -1,
+      "role": "predictor",
+      "sign_matches": true
+    }
+  },
+  "provenance": {
+    "config_hash": "44136fa355b3678a",
+    "data_snapshot": "2026-12-22",
+    "git_commit": "3a63776ecdf1d738e7b2bf84585f386f7f11ae2a",
+    "git_dirty": false,
+    "run_utc": "2026-12-22T14:53:51+00:00"
+  }
+}
