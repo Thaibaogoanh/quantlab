@@ -49,3 +49,22 @@ def test_higher_aum_costs_more(setup):
     assert big["cost_impact"].sum() > small["cost_impact"].sum()
     # naive weights do not depend on AUM -> identical gross returns
     assert small["gross"].to_list() == pytest.approx(big["gross"].to_list())
+
+
+def test_sensitivity_eta_and_delisting(setup):
+    from quantlab.research import bt_sensitivity
+
+    panel, preds, daily, ff = setup
+    p = preds.filter(pl.col("date") <= D(2005, 3, 31))
+    ffm = (
+        ff.with_columns(pl.col("date").dt.month_end().alias("m"))
+        .group_by("m")
+        .agg(pl.col(c).sum() for c in ("Mkt_RF", "SMB", "HML", "RMW", "CMA", "UMD", "RF"))
+        .rename({"m": "date"})
+    )
+    base = BTConfig(mode="naive", aum=1e8, use_industry=False)
+    out = bt_sensitivity(panel, p, daily, ff, ffm, base, eta_mults=(0.5, 2.0), delist=(-1.0,))
+    assert set(out) == {"eta_x0.5", "eta_x2.0", "delist_-1.0"}
+    lo, hi = out["eta_x0.5"], out["eta_x2.0"]
+    assert hi["cost_impact_monthly"] > lo["cost_impact_monthly"]
+    assert hi["net"]["mean_monthly"] < lo["net"]["mean_monthly"]

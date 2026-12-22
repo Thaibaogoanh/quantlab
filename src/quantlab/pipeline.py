@@ -476,6 +476,12 @@ def _bt_config():
     )
 
 
+def _with_aum(cfg, aum: float):
+    from quantlab.backtest import BTConfig
+
+    return BTConfig(**{**cfg.__dict__, "aum": aum})
+
+
 def _strip_series(res: dict, tag: str) -> dict:
     out = {}
     for aum, r in res.items():
@@ -501,6 +507,23 @@ def stage_backtest(a: argparse.Namespace) -> None:
     res = bt_stage(panel, preds, daily, ff_d, ff_m, base, CFG["costs"]["aum_levels"], n, v, inds)
     tag = f"{a.sample}_{a.tier}_{a.model}_{a.mode}"
     summary = _strip_series(res, tag)
+    from quantlab.research import bt_sensitivity
+
+    sens = bt_sensitivity(
+        panel,
+        preds,
+        daily,
+        ff_d,
+        ff_m,
+        _with_aum(base, 1e8),  # primary-metric AUM
+        delist=[
+            d for d in CFG["delisting"]["sensitivity"] if d != CFG["delisting"]["default_return"]
+        ],
+        delist_base=CFG["delisting"]["default_return"],
+        n_trials=n,
+        var_sr=v,
+        industries=inds,
+    )
     for aum, r in summary.items():
         append_trial(
             "5-bt",
@@ -516,7 +539,13 @@ def stage_backtest(a: argparse.Namespace) -> None:
         )
     write_result(
         f"backtest/{tag}.json",
-        {"prediction": a.prediction, "n_trials": n, "var_sr_trials": v, "by_aum": summary},
+        {
+            "prediction": a.prediction,
+            "n_trials": n,
+            "var_sr_trials": v,
+            "by_aum": summary,
+            "sensitivity_at_100m": sens,
+        },
         config={**CFG["portfolio"], **CFG["costs"]},
         data_snapshot=SNAPSHOT,
     )

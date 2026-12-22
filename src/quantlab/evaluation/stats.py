@@ -111,3 +111,82 @@ def factor_regression(r: np.ndarray, factors: np.ndarray, nw_lags: int = 6) -> d
         "r2": float(res.rsquared),
         "n": int(ok.sum()),
     }
+
+
+def drawdown_stats(r: np.ndarray) -> dict:
+    """Max drawdown with its peak / trough / recovery index (period index of the return that
+    closes the gap; None if never recovered) and the longest underwater stretch in periods."""
+    w = np.cumprod(1 + np.nan_to_num(np.asarray(r, dtype=float)))
+    w = np.concatenate([[1.0], w])  # wealth before the first return
+    peak = np.maximum.accumulate(w)
+    dd = w / peak - 1
+    if dd.min() >= 0:
+        return {
+            "max_drawdown": 0.0,
+            "peak_idx": None,
+            "trough_idx": None,
+            "recovery_idx": None,
+            "months_to_recover": 0,
+            "longest_underwater_months": 0,
+        }
+    trough = int(np.argmin(dd))
+    peak_i = int(np.argmax(w[: trough + 1]))
+    rec = np.nonzero(w[trough:] >= w[peak_i])[0]
+    rec_i = int(trough + rec[0]) if len(rec) else None
+    under, longest = 0, 0
+    for x in dd[1:]:
+        under = under + 1 if x < 0 else 0
+        longest = max(longest, under)
+    # convert wealth indices (0 = start) to return indices (0 = first return)
+    return {
+        "max_drawdown": float(dd[trough]),
+        "peak_idx": max(peak_i - 1, 0),
+        "trough_idx": trough - 1,
+        "recovery_idx": None if rec_i is None else rec_i - 1,
+        "months_to_recover": None if rec_i is None else rec_i - trough,
+        "longest_underwater_months": int(longest),
+    }
+
+
+def by_year(dates, r: np.ndarray, periods_per_year: int = 12) -> dict:
+    """dates = the period each return is EARNED in."""
+    r = np.asarray(r, dtype=float)
+    years = np.array([d.year for d in dates])
+    out = {}
+    for y in sorted(set(years.tolist())):
+        x = r[years == y]
+        x = x[np.isfinite(x)]
+        sr = sharpe(x) if len(x) > 2 else float("nan")
+        out[str(y)] = {
+            "months": int(len(x)),
+            "compound": float(np.prod(1 + x) - 1),
+            "sr_ann": annualize_sharpe(sr, periods_per_year) if np.isfinite(sr) else float("nan"),
+        }
+    return out
+
+
+REGIMES = {
+    "gfc_2008": ("2007-10-01", "2009-03-31"),
+    "euro_2011": ("2011-07-01", "2011-09-30"),
+    "covid_2020": ("2020-02-01", "2020-04-30"),
+    "rates_2022": ("2022-01-01", "2022-12-31"),
+}
+
+
+def regime_returns(dates, r: np.ndarray, regimes: dict | None = None) -> dict:
+    import datetime as dt
+
+    regimes = regimes or REGIMES
+    r = np.asarray(r, dtype=float)
+    out = {}
+    for name, (a, b) in regimes.items():
+        lo, hi = dt.date.fromisoformat(a), dt.date.fromisoformat(b)
+        m = np.array([lo <= d <= hi for d in dates], dtype=bool) & np.isfinite(r)
+        x = r[m]
+        out[name] = {
+            "window": [a, b],
+            "months": int(m.sum()),
+            "compound": float(np.prod(1 + x) - 1) if len(x) else float("nan"),
+            "worst_month": float(x.min()) if len(x) else float("nan"),
+        }
+    return out

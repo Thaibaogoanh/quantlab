@@ -67,3 +67,16 @@ def build_price_panel(
         & (pl.col("end").is_null() | (pl.col("end") > pl.col("date")))
     )
     return panel.filter(pl.col("close") >= min_price).drop("start", "end").sort(["date", "sid"])
+
+
+def apply_delisting(panel: pl.DataFrame, alt: float, base: float = 0.0) -> pl.DataFrame:
+    """Re-label delisted rows under another delisting-return convention (D5c sensitivity):
+    undo the `base` convention used when the panel was built, then apply `alt`."""
+    if base <= -1:
+        raise ValueError("a -100% base convention cannot be undone; rebuild the panel instead")
+    return panel.with_columns(
+        pl.when(pl.col("delisted_fwd"))
+        .then((1 + pl.col("ret_fwd")) / (1 + base) * (1 + alt) - 1)
+        .otherwise(pl.col("ret_fwd"))
+        .alias("ret_fwd")
+    )

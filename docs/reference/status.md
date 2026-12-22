@@ -40,8 +40,9 @@ Trial 5–8 trong `trials.csv` là lần chạy lại y hệt trial 1–4, với
 - Phase 4–6: beta FF5+UMD, FF12 từ file SIC chính thức, neutralize, Ledoit–Wolf, CVXPY (nghiệm giải tích + ràng buộc 1e-6), Corwin–Schultz, impact căn bậc hai (16).
 - Phase 7: Sharpe CI block bootstrap (kiểm tỷ lệ bao phủ), PSR, DSR (E[max SR] kiểm bằng Monte Carlo), N hiệu dụng, FF alpha; backtest engine có trọng số trôi + chi phí mã bị loại (3); e2e trên thị trường giả lập (1); niêm phong holdout (4).
 - Nghiên cứu A0 (OSAP thật): giai đoạn paper, hồi quy gộp McLean–Pontiff, tổ hợp thời gian thực không leakage, tương quan + N hiệu dụng, bảng paper vs tái tạo, README tự sinh (8 + 1).
+- Robustness (checklist E/F): drawdown + thời gian hồi phục, kết quả theo năm, khủng hoảng 2008 / 2011 / 2020 / 2022, sensitivity η × {0,5; 2} và delisting −30% / −100% ở AUM $100M, giữ nguyên dự báo (5 + 1).
 - Pipeline CLI 12 stage; stage nghiên cứu bắt buộc `--prediction` và ghi `trials.csv`; stage holdout có 4 lớp khóa; `report` sinh README.
-- **Tổng: 78 test pass, ruff sạch.**
+- **Tổng: 84 test pass, ruff sạch.**
 
 ## Bug test đã bắt được (ghi lại vì là bằng chứng quy trình)
 1. Panel: lọc "có giao dịch tuần cuối" trước khi tính nhãn làm mất return tháng hủy niêm yết (+4,5% bị thay bằng −30%). Sửa: nhãn trước, lọc sau.
@@ -65,3 +66,4 @@ Trial 5–8 trong `trials.csv` là lần chạy lại y hệt trial 1–4, với
 - 2026-12-22 — Chốt holdout 2024-01-01 trước khi tải giá; code toàn bộ Phase 1–7 + pipeline; đo độ phủ giá thật; quy tắc mẫu chính ≥ 85% → 2011; preregistration 24 tín hiệu; README dạng báo cáo; 27 câu hỏi kiểm tra.
 - 2026-12-22 — OSAP: 24/24 tên khớp; so sánh tái tạo nhân `Sign` OSAP; năm công bố từ SignalDoc; `sgr` = đối chứng âm; provenance bỏ qua output khi xét dirty.
 - 2026-12-22 — Nghiên cứu A0 trên OSAP thật (đăng ký trước → chạy → sensitivity mẫu paper); README tự sinh bảng A0; 5 câu hỏi mới.
+- 2026-12-22 — Robustness E/F cho stage backtest/holdout (η, delisting, theo năm, khủng hoảng, hồi phục drawdown).

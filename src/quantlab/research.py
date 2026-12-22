@@ -71,10 +71,18 @@ def cv_stage(
     return out
 
 
-def summarize_returns(r: np.ndarray, n_trials: float, var_sr: float) -> dict:
+def summarize_returns(r: np.ndarray, n_trials: float, var_sr: float, earn_dates=None) -> dict:
+    """earn_dates (optional): the month each return is earned -> by-year and crisis tables."""
     sr = stats.sharpe(r)
     lo, hi = stats.block_bootstrap_sharpe_ci(r)
     d = stats.dsr(r, n_trials, var_sr)
+    extra = {}
+    if earn_dates is not None:
+        extra = {
+            "drawdown": stats.drawdown_stats(r),
+            "by_year": stats.by_year(earn_dates, r),
+            "regimes": stats.regime_returns(earn_dates, r),
+        }
     return {
         "months": int(np.isfinite(r).sum()),
         "mean_monthly": float(np.nanmean(r)),
@@ -85,6 +93,7 @@ def summarize_returns(r: np.ndarray, n_trials: float, var_sr: float) -> dict:
         "dsr": d["dsr"],
         "dsr_sr0_monthly": d["sr0"],
         "max_drawdown": stats.max_drawdown(r),
+        **extra,
     }
 
 
@@ -109,10 +118,11 @@ def bt_stage(
         ffm = ff_monthly.with_columns(pl.col("date").dt.month_end().alias("earn"))
         j = bt_m.join(ffm, on="earn", how="left")
         fac = j.select(FACTORS).to_numpy().astype(float)
+        earn = bt_m["earn"].to_list()
         res[str(int(aum))] = {
             "series": bt,
-            "gross": summarize_returns(bt["gross"].to_numpy(), n_trials, var_sr),
-            "net": summarize_returns(bt["net"].to_numpy(), n_trials, var_sr),
+            "gross": summarize_returns(bt["gross"].to_numpy(), n_trials, var_sr, earn),
+            "net": summarize_returns(bt["net"].to_numpy(), n_trials, var_sr, earn),
             "ff_alpha_net": stats.factor_regression(bt["net"].to_numpy(), fac),
             "turnover_monthly": float(bt["turnover"].mean()),
             "cost_spread_monthly": float(bt["cost_spread"].mean()),
@@ -121,3 +131,40 @@ def bt_stage(
             "solver_not_optimal": int((~bt["status"].is_in(["optimal", "naive"])).sum()),
         }
     return res
+
+
+def bt_sensitivity(
+    panel: pl.DataFrame,
+    preds: pl.DataFrame,
+    daily: pl.DataFrame,
+    ff_daily: pl.DataFrame,
+    ff_monthly: pl.DataFrame,
+    base: BTConfig,
+    *,
+    eta_mults=(0.5, 2.0),
+    delist=(-0.3, -1.0),
+    delist_base: float = 0.0,
+    n_trials: float = 1.0,
+    var_sr: float = 0.0,
+    industries: list[str] | None = None,
+) -> dict:
+    """Pre-registered robustness at the base AUM (validation-protocol E and A):
+    impact eta x {0.5, 2} and delisting return {-30%, -100%} instead of the default.
+    Forecasts are held fixed: only costs / labels change, so differences are attributable."""
+    from quantlab.data.panel import apply_delisting
+
+    runs = {
+        f"eta_x{m}": (panel, BTConfig(**{**base.__dict__, "impact_eta": base.impact_eta * m}))
+        for m in eta_mults
+    }
+    runs |= {f"delist_{d}": (apply_delisting(panel, d, delist_base), base) for d in delist}
+    out = {}
+    for name, (pnl, cfg) in runs.items():
+        r = bt_stage(
+            pnl, preds, daily, ff_daily, ff_monthly, cfg, [cfg.aum], n_trials, var_sr, industries
+        )[str(int(cfg.aum))]
+        out[name] = {k: v for k, v in r.items() if k != "series"}
+        out[name]["n_delisted_rows"] = (
+            int(pnl["delisted_fwd"].sum()) if "delisted_fwd" in pnl.columns else 0
+        )
+    return out
