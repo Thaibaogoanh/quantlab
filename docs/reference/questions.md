@@ -88,9 +88,31 @@ như đang nói với interviewer (≤ 5 câu). Mỗi câu ghi file cần đọc
 32. **Tổ hợp thời gian thực.** Chỉ ra đúng dòng code bảo đảm trọng số tại tháng t chỉ dùng return ≤ t−1, và test nào sẽ fail nếu dòng đó sai.
     > Trả lời:
 
+## H. Dự án phụ HOSE (`vn/`)
+
+33. **Universe point-in-time.** Vì sao lọc theo cột `floor` *tại ngày hình thành* chứ không theo danh sách niêm yết hiện tại? Cho ví dụ FLC: nếu dùng danh sách hiện tại thì kết quả lệch theo hướng nào?
+    > Trả lời:
+34. **Lệnh không khớp ở trần/sàn.** Vì sao bỏ qua điều này làm reversal ngắn hạn trông tốt hơn thực tế? Trong `long_only`, khi một mã cần bán bị khóa sàn thì trọng số các mã khác thay đổi ra sao (`rebalance_weights`)?
+    > Trả lời:
+35. **Benchmark.** Vì sao không dùng VN-Index làm benchmark chính? Thiên lệch ước chừng theo hướng nào và lớn cỡ nào?
+    > Trả lời:
+36. **Kiểm tra cổ tức.** Giải thích phép kiểm "bước điều chỉnh adClose/close khớp với mức cắt giá tham chiếu". Nếu tỷ lệ khớp chỉ 50% thì bạn nghi gì?
+    > Trả lời:
+
+## I. Avellaneda–Lee (`statarb/al.py`)
+
+37. **s-score.** Vì sao X cuối cửa sổ luôn bằng 0 (gợi ý: OLS có hệ số chặn), và vì sao vậy s = −m/σ_eq? Vì sao trung tâm hóa m theo chiều cắt ngang?
+    > Trả lời:
+38. **κ > 252/30.** Ngưỡng này loại những mã nào, và tại sao cửa sổ 60 phiên làm ước lượng b gần 1 bị chệch (gợi ý: chệch Kendall của AR(1) trên mẫu nhỏ)?
+    > Trả lời:
+39. **Hedge.** Viết công thức trọng số cổ phiếu ròng của một vị thế long phần dư mã i. Vì sao danh mục gần trung tính với cả 15 factor?
+    > Trả lời:
+
 ## Quyết định cần bạn xác nhận (không phải câu hỏi kiểm tra)
 
 - **Q-D1. Mẫu chính bắt đầu 2011** theo quy tắc độ phủ ≥ 85% (đã chốt trước khi thấy return). Đồng ý giữ, hay muốn ngưỡng khác? Đổi bây giờ vẫn hợp lệ vì chưa có return nào được tính.
   > Trả lời:
 - **Q-D2. Công bố có dùng AI hỗ trợ** trong README (mình khuyên có, 1 dòng trung thực). Đồng ý?
+  > Trả lời:
+- **Q-D3. Nguồn dữ liệu VN** là API công khai không tài liệu của VNDIRECT (D23), tải lịch sự 1 request/giây, không phát hành lại dữ liệu thô. Bạn đồng ý dùng cho nghiên cứu cá nhân, hay muốn đổi sang nguồn có giấy phép rõ ràng?
   > Trả lời:
