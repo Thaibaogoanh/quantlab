@@ -38,9 +38,12 @@ def run(ls: dict[str, pl.DataFrame], meta: pl.DataFrame, ff_monthly: pl.DataFram
     out: dict = {"windows": {"full": FULL, "main": MAIN}, "universes": {}}
     for u, d in ls.items():
         lab = an.label_periods(d, meta)
+        strict = an.label_periods(d, meta, strict=True)
         out["universes"][u] = {
             "n_signals": int(d["osap"].n_unique()),
             "pooled_decay": an.pooled_decay(lab),
+            "pooled_decay_strict_sample": an.pooled_decay(strict),
+            "decay_table_strict_sample": an.decay_table(strict).to_dicts(),
             "decay_table": an.decay_table(lab).to_dicts(),
             "window_main": an.window_table(d, *MAIN).to_dicts(),
             "window_full": an.window_table(d, *FULL).to_dicts(),
@@ -62,6 +65,9 @@ def run(ls: dict[str, pl.DataFrame], meta: pl.DataFrame, ff_monthly: pl.DataFram
             "per_signal": j.to_dicts(),
         }
     out["large_vs_op"] = ratio
+    out["paper_vs_osap_op"] = an.paper_vs_reproduction(
+        an.label_periods(ls["op"], meta, strict=True), meta
+    ).to_dicts()
 
     # Q3: 4 pre-registered trials
     series = {f"{u}_{s}": an.realtime_combo(ls[u], meta, s) for u in UNIVERSES for s in SCHEMES}

@@ -24,18 +24,26 @@ from quantlab.evaluation.ic import newey_west_t
 PERIODS = ("in_sample", "oos_pre_pub", "post_pub")
 
 
-def label_periods(ls: pl.DataFrame, meta: pl.DataFrame) -> pl.DataFrame:
+def label_periods(ls: pl.DataFrame, meta: pl.DataFrame, strict: bool = False) -> pl.DataFrame:
+    """strict=False (pre-registered): in_sample = every year <= SampleEndYear.
+    strict=True (sensitivity, McLean-Pontiff definition): years before SampleStartYear are
+    'pre_sample' and excluded from the decay regression."""
     y = pl.col("date").dt.year()
+    start = pl.col("sample_start_year") if strict else pl.lit(-1)
+    cols = ["osap", "pub_year", "sample_end_year"] + (["sample_start_year"] if strict else [])
     return (
-        ls.join(meta.select("osap", "pub_year", "sample_end_year"), on="osap", how="inner")
+        ls.join(meta.select(cols), on="osap", how="inner")
         .with_columns(
-            pl.when(y <= pl.col("sample_end_year"))
+            pl.when(y < start)
+            .then(pl.lit("pre_sample"))
+            .when(y <= pl.col("sample_end_year"))
             .then(pl.lit("in_sample"))
             .when(y <= pl.col("pub_year"))
             .then(pl.lit("oos_pre_pub"))
             .otherwise(pl.lit("post_pub"))
             .alias("period")
         )
+        .drop("sample_start_year", strict=False)
         .sort("osap", "date")
     )
 
@@ -69,6 +77,7 @@ def window_table(ls: pl.DataFrame, start, end, nw_lags: int = 6) -> pl.DataFrame
 
 
 def pooled_decay(labelled: pl.DataFrame) -> dict:
+    labelled = labelled.filter(pl.col("period").is_in(PERIODS))
     ins = (
         labelled.filter(pl.col("period") == "in_sample")
         .group_by("osap")
@@ -152,3 +161,25 @@ def correlation_summary(ls: pl.DataFrame) -> dict:
         "bottom_pairs": [{"corr": v, "a": a, "b": b} for v, a, b in pairs[-5:]],
         "matrix": {"names": names, "corr": np.round(c, 4).tolist()},
     }
+
+
+def paper_vs_reproduction(labelled_strict: pl.DataFrame, meta: pl.DataFrame) -> pl.DataFrame:
+    """Paper's reported LS return/t (SignalDoc) vs OSAP's reproduction over the paper's own sample
+    years. Paper numbers use the paper's own weighting/quantiles, so gaps are expected."""
+    ins = (
+        labelled_strict.filter(pl.col("period") == "in_sample")
+        .group_by("osap")
+        .agg(pl.col("osap_ls").mean().alias("osap_mean"), pl.col("osap_ls").alias("x"))
+    )
+    rows = []
+    for r in ins.iter_rows(named=True):
+        mean, t = newey_west_t(np.array(r["x"]), 6)
+        rows.append({"osap": r["osap"], "osap_mean_pct": 100 * mean, "osap_t": t})
+    j = pl.DataFrame(rows).join(
+        meta.select("osap", "paper_return_pct", "paper_t", "sample_start_year", "sample_end_year"),
+        on="osap",
+        how="left",
+    )
+    return j.with_columns(
+        (pl.col("osap_mean_pct") - pl.col("paper_return_pct")).alias("diff_pct")
+    ).sort("osap")

@@ -55,13 +55,16 @@ def long_short(path, signals: list[str]) -> pl.DataFrame:
 
 
 def signal_meta(path) -> pl.DataFrame:
-    """osap, osap_sign, pub_year, sample_end_year, category from SignalDoc.csv."""
+    """osap, osap_sign, pub_year, sample_start/end_year, paper return (%/month) and t, category."""
     doc = pl.read_csv(path, infer_schema_length=2000)
     return doc.select(
         pl.col("Acronym").alias("osap"),
         pl.col("Sign").cast(pl.Float64).alias("osap_sign"),
         pl.col("Year").cast(pl.Int64, strict=False).alias("pub_year"),
+        pl.col("SampleStartYear").cast(pl.Int64, strict=False).alias("sample_start_year"),
         pl.col("SampleEndYear").cast(pl.Int64, strict=False).alias("sample_end_year"),
+        pl.col("Return").cast(pl.Float64, strict=False).alias("paper_return_pct"),
+        pl.col("T-Stat").cast(pl.Float64, strict=False).alias("paper_t"),
         pl.col("Cat.Signal").alias("category"),
     )
 

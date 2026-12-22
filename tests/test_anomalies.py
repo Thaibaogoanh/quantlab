@@ -26,6 +26,7 @@ META = pl.DataFrame(
         "osap": ["A", "B"],
         "osap_sign": [1.0, -1.0],
         "pub_year": [2000, 2005],
+        "sample_start_year": [1990, 1990],
         "sample_end_year": [1995, 2001],
         "category": ["Predictor", "Predictor"],
     }
@@ -129,7 +130,10 @@ def test_study_a0_runs_end_to_end_on_synthetic():
             "osap": ["A", "B", "C"],
             "osap_sign": [1.0, 1.0, -1.0],
             "pub_year": [1970, 1990, 2005],
+            "sample_start_year": [1962, 1975, 1990],
             "sample_end_year": [1965, 1985, 2000],
+            "paper_return_pct": [0.5, 0.5, 0.5],
+            "paper_t": [3.0, 3.0, 3.0],
             "category": ["Predictor"] * 3,
         }
     )
@@ -148,3 +152,16 @@ def test_study_a0_runs_end_to_end_on_synthetic():
     assert 1.0 <= res["dsr_inputs"]["n_trials_effective"] <= 4.0
     assert res["universes"]["op"]["pooled_decay"]["n_signals_used"] >= 1
     assert max(s["date"].max() for s in res["_series"].values()) <= dt.date(2023, 12, 31)
+
+
+def test_strict_sample_excludes_years_before_paper_start():
+    ls = pl.DataFrame(
+        {
+            "osap": ["A"] * 3,
+            "date": [dt.date(1989, 12, 31), dt.date(1990, 1, 31), dt.date(2001, 1, 31)],
+            "osap_ls": [9.0, 0.01, 0.0],
+        }
+    )
+    got = label_periods(ls, META, strict=True)["period"].to_list()
+    assert got == ["pre_sample", "in_sample", "post_pub"]
+    assert label_periods(ls, META)["period"].to_list()[0] == "in_sample"

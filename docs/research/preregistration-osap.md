@@ -45,3 +45,4 @@ Kết quả ở đây **không** dùng để chọn tín hiệu cho mẫu chính
 ## Thay đổi sau đăng ký
 | Ngày | Thay đổi | Lý do | Đã thấy kết quả chưa? |
 |---|---|---|---|
+| 2026-12-22 | Thêm sensitivity Q1 "in-sample chặt" = đúng [SampleStartYear, SampleEndYear] của paper (định nghĩa McLean–Pontiff); năm trước SampleStartYear = `pre_sample`, bỏ khỏi hồi quy. Metric chính Q1 **giữ nguyên** như đăng ký. Thêm bảng paper (SignalDoc Return/T-Stat) vs OSAP tái tạo | Định nghĩa đăng ký gộp cả 1926–1962 (ngoài mẫu paper) vào in-sample → High52 có trung bình in-sample ≈ 0 và bị loại | **Có** — đã thấy b_post (op −0.18, large −0.09) và bảng decay |
