@@ -91,7 +91,7 @@ Trial 5–8 trong `trials.csv` là lần chạy lại y hệt trial 1–4, với
 3. ~~`osap`~~ xong (24/24). Sau `ic`: bảng tái tạo ours vs OSAP LS (corr, mean) vào README.
 4. Người học ghi dự đoán → `ic` → `cv` → `backtest` → review bằng `senior-quant-reviewer`.
 5. Freeze + dự đoán → `holdout` (1 lần) → `report`.
-6. ~~HOSE~~ giai đoạn 1 + 2 xong (số thật); holdout HOSE chờ dự đoán của bạn. Avellaneda–Lee: code xong, chờ giá Tiingo → `statarb`.
+6. ~~HOSE~~ giai đoạn 1 + 2 xong (số thật); holdout HOSE chờ dự đoán của bạn. Avellaneda–Lee: code xong, đã đối chiếu tham số với PDF paper (khớp, trừ hedge), chờ giá Tiingo → `statarb`. Value/size HOSE: dừng (D26, dữ liệu BCTC không point-in-time).
 7. Người học: trả lời câu 28–32 (A0).
 
 ## Changelog
@@ -104,3 +104,4 @@ Trial 5–8 trong `trials.csv` là lần chạy lại y hệt trial 1–4, với
 - 2026-12-22 — HOSE: dữ liệu VNDIRECT (vnstock bị PyPI cách ly), đăng ký trước, kết quả thật (tiếp diễn thay vì đảo chiều); Avellaneda–Lee code + test, chờ giá.
 - 2026-12-23 — HOSE giai đoạn 2 (khám phá, đăng ký trước): không biến thể nào sống qua chi phí; ứng viên holdout `mom_6_1|K6`; stage `vn-holdout` có khóa.
 - 2026-12-23 — Review toàn repo (`docs/research/review-2026-12-23.md`): sửa 1 MAJOR (DSR mẫu chính gộp trial A0) + 1 MINOR (t IC ngoài mẫu → Newey–West); ghi 4 hạn chế MINOR.
+- 2026-12-23 — A–L: điền cột paper (Sharpe 1.44 / 0.9 trích từ PDF bản 2009), tham số khớp, ghi khác biệt hedge SPY. Thăm dò BCTC VNDIRECT → không đủ point-in-time, không làm value/size HOSE (D26).
