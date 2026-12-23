@@ -131,3 +131,16 @@ def test_by_period_tables():
     assert set(t["regimes"]) == set(VN_REGIMES)
     assert "2015" in t["by_year"]
     assert "months_to_recover" in t["drawdown"]
+
+
+def test_vn_holdout_gate_locks():
+    from quantlab.vn.run import VN_LOG_HEADER, vn_holdout_gate
+
+    log = f"# log\n| 1 | abc1234 | main |\n\n{VN_LOG_HEADER}\n| 1 | def5678 | pred 0.1 |\n"
+    ok = dict(dirty=False, unsealed=True, already_run=False)
+    assert vn_holdout_gate(log, "def5678aaaa", **ok) == ""
+    assert "HOSE section" in vn_holdout_gate(log, "abc1234zzz", **ok)  # main-study commit only
+    assert "dirty" in vn_holdout_gate(log, "def5678aaaa", **{**ok, "dirty": True})
+    assert "UNSEAL" in vn_holdout_gate(log, "def5678aaaa", **{**ok, "unsealed": False})
+    assert "already" in vn_holdout_gate(log, "def5678aaaa", **{**ok, "already_run": True})
+    assert "no" in vn_holdout_gate("# log", "def5678aaaa", **ok)

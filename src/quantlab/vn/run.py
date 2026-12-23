@@ -151,3 +151,55 @@ def run_phase2(costs: VNCosts | None = None) -> dict:
     res["phase1_primary_periods"] = period_tables(phase1[f"{PRIMARY}|limit"], "active_net")
     res["dev_window"] = DEV
     return res
+
+
+VN_LOG_HEADER = "## HOSE holdout"
+HOLDOUT_FORMATION = (dt.date(2023, 12, 31), None)  # first formation whose exec AND exit are >= 2024
+
+
+def vn_holdout_gate(
+    log_text: str, commit: str, dirty: bool, unsealed: bool, already_run: bool
+) -> str:
+    """'' if every lock is open, else the reason. The frozen commit must appear in the HOSE section
+    of holdout-log.md together with the learner's written prediction."""
+    if already_run:
+        return "HOSE holdout already run once (results/vn/holdout exists): rerun = protocol breach"
+    if dirty:
+        return "working tree is dirty: commit the frozen configuration first"
+    if VN_LOG_HEADER not in log_text:
+        return f"holdout-log.md has no '{VN_LOG_HEADER}' section"
+    section = log_text.split(VN_LOG_HEADER, 1)[1]
+    if commit[:7] not in section:
+        return f"write commit {commit[:7]} and your prediction in the HOSE section, commit, rerun"
+    if not unsealed:
+        return "set QUANTLAB_UNSEAL_HOLDOUT to confirm"
+    return ""
+
+
+def run_vn_holdout(variant: str, costs: VNCosts | None = None) -> dict:
+    """Runs the frozen phase-2 candidate on the sealed period (call only after the gate)."""
+    from quantlab.vn.study import REF_AUM, _sr_block
+
+    sig, k = variant.split("|K")
+    k = int(k)
+    base = costs or VNCosts()
+    c = VNCosts(base.commission, base.sell_tax, base.min_half_spread, REF_AUM, base.impact_eta)
+    daily = holdout.seal(vn.load_prices(), "date", unseal=True)
+    panel = build_vn_panel(daily, last_date=daily["date"].max())
+    h0 = HOLDOUT_FORMATION[0]
+    # start K-1 months earlier so the overlapping book is fully built at the first holdout month;
+    # those warm-up months use dev labels and are NOT reported
+    warm = panel.filter(pl.col("date") >= h0 - dt.timedelta(days=31 * (k - 1) + 1))
+    s = long_only(warm, sig, c, hold=k).filter(pl.col("date") >= h0)
+    s = s.filter(pl.col("bench").is_finite())  # last formations have no exit session yet
+    return {
+        "variant": variant,
+        "aum_vnd": REF_AUM,
+        "formation_months": [str(s["date"].min()), str(s["date"].max())],
+        "active_net": _sr_block(s["active_net"].to_numpy(), 1.0, 0.0),
+        "active_gross": _sr_block(s["active_gross"].to_numpy(), 1.0, 0.0),
+        "abs_net": _sr_block(s["net"].to_numpy(), 1.0, 0.0),
+        "turnover_monthly": float(s["turnover"].mean()),
+        "periods": period_tables(s, "active_net"),
+        "_series": s,
+    }

@@ -10,6 +10,7 @@ Data stages (no research numbers):
   osap       OSAP long-short returns                         (huggingface.co reachable)
   statarb    Avellaneda-Lee PCA stat-arb on S&P 500 members  (--prediction, prices)
   vn-study   HOSE momentum / reversal study  (--prediction)
+  vn-holdout HOSE sealed run of the frozen phase-2 candidate (once; locks like holdout)
   vn-phase2  HOSE exploratory: holding periods, continuation, capacity  (--prediction)
   vn-data    HOSE side project: VNDIRECT listings, VN-Index, prices (no key, 1 req/s)
   anomalies  study A0 on real OSAP LS: decay, large-cap, combo, DSR  (--prediction)
@@ -359,6 +360,32 @@ def stage_vn_phase2(a: argparse.Namespace) -> None:
     res["prediction"] = a.prediction
     print(write_result("vn/phase2.json", res, data_snapshot=SNAPSHOT))
     print(res["holdout_candidate"])
+
+
+def stage_vn_holdout(_: argparse.Namespace) -> None:
+    """HOSE holdout: runs the frozen phase-2 candidate ONCE (preregistration-vn2.md)."""
+    from quantlab.report.provenance import provenance
+    from quantlab.vn import run as vnrun
+
+    out_dir = RESULTS / "vn" / "holdout"
+    p2 = RESULTS / "vn" / "phase2.json"
+    _need(p2, "vn-phase2")
+    prov = provenance()
+    why = vnrun.vn_holdout_gate(
+        (ROOT / "docs" / "research" / "holdout-log.md").read_text("utf-8"),
+        prov["git_commit"],
+        prov["git_dirty"],
+        holdout.unsealed(),
+        out_dir.exists() and any(out_dir.iterdir()),
+    )
+    if why:
+        sys.exit(why)
+    cand = json.loads(p2.read_text("utf-8"))["metrics"]["holdout_candidate"]
+    res = vnrun.run_vn_holdout(cand["variant"])
+    out_dir.mkdir(parents=True, exist_ok=True)
+    res.pop("_series").write_csv(out_dir / "series.csv", line_terminator="\n")
+    res["dev_candidate"] = cand
+    print(write_result("vn/holdout/result.json", res, data_snapshot=SNAPSHOT).read_text())
 
 
 def build_panel(unseal: bool = False) -> pl.DataFrame:
@@ -773,6 +800,7 @@ def main(argv: list[str] | None = None) -> None:
     sub.add_parser("anomalies").add_argument("--prediction", default="")
     sub.add_parser("vn-study").add_argument("--prediction", default="")
     sub.add_parser("vn-phase2").add_argument("--prediction", default="")
+    sub.add_parser("vn-holdout")
     sub.add_parser("statarb").add_argument("--prediction", default="")
     vd = sub.add_parser("vn-data")
     vd.add_argument("--max-requests", type=int, default=None)
@@ -798,6 +826,7 @@ def main(argv: list[str] | None = None) -> None:
         "vn-data": stage_vn_data,
         "vn-study": stage_vn_study,
         "vn-phase2": stage_vn_phase2,
+        "vn-holdout": stage_vn_holdout,
         "statarb": stage_statarb,
         "panel": stage_panel,
         "ic": stage_ic,
