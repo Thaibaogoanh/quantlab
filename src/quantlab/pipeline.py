@@ -10,6 +10,7 @@ Data stages (no research numbers):
   osap       OSAP long-short returns                         (huggingface.co reachable)
   statarb    Avellaneda-Lee PCA stat-arb on S&P 500 members  (--prediction, prices)
   vn-study   HOSE momentum / reversal study  (--prediction)
+  vn-phase2  HOSE exploratory: holding periods, continuation, capacity  (--prediction)
   vn-data    HOSE side project: VNDIRECT listings, VN-Index, prices (no key, 1 req/s)
   anomalies  study A0 on real OSAP LS: decay, large-cap, combo, DSR  (--prediction)
   panel      monthly research panel (development period only; holdout sealed)
@@ -325,6 +326,39 @@ def stage_statarb(a: argparse.Namespace) -> None:
             )
     res["prediction"] = a.prediction
     print(write_result("statarb/al_pca.json", res, data_snapshot=SNAPSHOT))
+
+
+def stage_vn_phase2(a: argparse.Namespace) -> None:
+    """HOSE phase 2, exploratory (pre-registered: docs/research/preregistration-vn2.md)."""
+    _require_prediction(a)
+    from quantlab.vn import run as vnrun
+
+    res = vnrun.run_phase2()
+    series = res.pop("_series")
+    out = RESULTS / "vn"
+    out.mkdir(parents=True, exist_ok=True)
+    pl.concat([v.with_columns(pl.lit(k).alias("variant")) for k, v in series.items()]).write_csv(
+        out / "phase2_series.csv", line_terminator="\n"
+    )
+    for k, v in res["variants"].items():
+        r = v["aum_100bn"]
+        append_trial(
+            "VN2",
+            f"HOSE phase 2 (exploratory) long-only {k} at 100bn VND",
+            period="2014-01..2023-10",
+            model=f"vn2:{k}",
+            n_assets=np.nan,
+            sr_gross_monthly=None,
+            sr_net_monthly=r["active_net"].get("sr_ann", float("nan")) / np.sqrt(12),
+            ic_mean=None,
+            turnover=r["turnover_monthly"],
+            prediction=a.prediction,
+            kept=k == res["holdout_candidate"]["variant"],
+            notes="exploratory, hypotheses suggested by phase-1 dev results",
+        )
+    res["prediction"] = a.prediction
+    print(write_result("vn/phase2.json", res, data_snapshot=SNAPSHOT))
+    print(res["holdout_candidate"])
 
 
 def build_panel(unseal: bool = False) -> pl.DataFrame:
@@ -738,6 +772,7 @@ def main(argv: list[str] | None = None) -> None:
         sub.add_parser(s)
     sub.add_parser("anomalies").add_argument("--prediction", default="")
     sub.add_parser("vn-study").add_argument("--prediction", default="")
+    sub.add_parser("vn-phase2").add_argument("--prediction", default="")
     sub.add_parser("statarb").add_argument("--prediction", default="")
     vd = sub.add_parser("vn-data")
     vd.add_argument("--max-requests", type=int, default=None)
@@ -762,6 +797,7 @@ def main(argv: list[str] | None = None) -> None:
         "anomalies": stage_anomalies,
         "vn-data": stage_vn_data,
         "vn-study": stage_vn_study,
+        "vn-phase2": stage_vn_phase2,
         "statarb": stage_statarb,
         "panel": stage_panel,
         "ic": stage_ic,

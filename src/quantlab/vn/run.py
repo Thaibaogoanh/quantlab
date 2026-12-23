@@ -9,7 +9,7 @@ import polars as pl
 from quantlab import holdout
 from quantlab.vn import data as vn
 from quantlab.vn.panel import build_vn_panel
-from quantlab.vn.study import PRIMARY, VNCosts, long_only, run_study
+from quantlab.vn.study import PRIMARY, VNCosts, long_only, period_tables, run_study
 
 # last formation month whose exit session (first session of t+2) is before the holdout
 DEV = (dt.date(2014, 1, 31), dt.date(2023, 10, 31))
@@ -134,5 +134,20 @@ def run(costs: VNCosts | None = None) -> dict:
             ),
         }
     res["n_months_dev"] = int(dev["date"].n_unique())
+    res["dev_window"] = DEV
+    return res
+
+
+def run_phase2(costs: VNCosts | None = None) -> dict:
+    """preregistration-vn2.md: holding periods, 1-month continuation, capacity (dev only)."""
+    from quantlab.vn.study import run_phase2 as _p2
+
+    costs = costs or VNCosts()
+    daily = load_sealed()
+    panel = build_vn_panel(daily, last_date=daily["date"].max())
+    dev = panel.filter(pl.col("date").is_between(*DEV))
+    phase1 = run_study(dev, costs)["_series"]  # its 12 variants count as trials for the DSR
+    res = _p2(dev, costs, prior_series=phase1)
+    res["phase1_primary_periods"] = period_tables(phase1[f"{PRIMARY}|limit"], "active_net")
     res["dev_window"] = DEV
     return res

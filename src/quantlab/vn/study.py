@@ -28,6 +28,39 @@ class VNCosts:
     commission: float = 0.0015
     sell_tax: float = 0.001
     min_half_spread: float = 0.001
+    aum_vnd: float = 0.0  # 0 = no market impact (phase 1); phase 2 uses 1e10 / 1e11 / 1e12
+    impact_eta: float = 1.0
+
+
+VN_REGIMES = {
+    "selloff_2018": ("2018-04-01", "2018-07-31"),
+    "covid_2020": ("2020-02-01", "2020-04-30"),
+    "crash_2022": ("2022-04-01", "2022-11-30"),
+}
+
+
+def target_weights(top_sets: list[list[str]], hold: int) -> dict[str, float]:
+    """Overlapping portfolios (Jegadeesh-Titman): average of the equal-weight top sets formed in
+    the last `hold` months (most recent last). Empty sets count as cash."""
+    recent = top_sets[-hold:]
+    w: dict[str, float] = {}
+    for s in recent:
+        for c in s:
+            w[c] = w.get(c, 0.0) + 1.0 / (len(s) * len(recent))
+    return w
+
+
+def period_tables(series: pl.DataFrame, col: str) -> dict:
+    """By-year, regime and drawdown tables; a formation-month return is earned in the next month."""
+    earn = series.with_columns(pl.col("date").dt.offset_by("1mo").dt.month_end().alias("earn"))
+    earn = earn.filter(pl.col(col).is_finite())
+    r = earn[col].to_numpy()
+    d = earn["earn"].to_list()
+    return {
+        "by_year": stats.by_year(d, r),
+        "regimes": stats.regime_returns(d, r, VN_REGIMES),
+        "drawdown": stats.drawdown_stats(r),
+    }
 
 
 def rebalance_weights(
@@ -68,17 +101,20 @@ def long_only(
     *,
     limit_aware: bool = True,
     exclude_limit_at_formation: bool = False,
+    hold: int = 1,
 ) -> pl.DataFrame:
     prev: dict[str, float] = {}
+    sets: list[list[str]] = []
     rows = []
     for (date,), g in panel.sort("date").group_by(["date"], maintain_order=True):
         if exclude_limit_at_formation:
             g = g.with_columns(
                 (pl.col("in_univ") & ~pl.col("hit_up") & ~pl.col("hit_dn")).alias("in_univ")
             )
-        top = _top(g, signal)
-        target = {c: 1.0 / len(top) for c in top} if top else {}
+        sets.append(_top(g, signal))
         info = {r["code"]: r for r in g.iter_rows(named=True)}
+        # older sub-portfolios may hold names absent this month (series ended): drop them
+        target = {k: v for k, v in target_weights(sets, hold).items() if k in info}
         # names held but absent this month: series ended -> already valued by the last label
         prev = {k: v for k, v in prev.items() if k in info}
         if limit_aware:
@@ -95,6 +131,13 @@ def long_only(
             hs = info[k]["half_spread"]
             hs = max(costs.min_half_spread, hs if hs is not None and np.isfinite(hs) else 0.0)
             cost += abs(dw) * (costs.commission + hs) + (costs.sell_tax * -dw if dw < 0 else 0.0)
+            if costs.aum_vnd > 0:
+                sig = info[k].get("vol_63")
+                adv = info[k].get("medval63")
+                sig = sig if sig is not None and np.isfinite(sig) else 0.03
+                adv = adv if adv is not None and np.isfinite(adv) and adv > 0 else 1e9
+                # square-root law: cost fraction = eta * sigma * sqrt(traded VND / ADV)
+                cost += costs.impact_eta * sig * np.sqrt(abs(dw) * costs.aum_vnd / adv) * abs(dw)
         lab = {k: (info[k]["label"] if info[k]["label"] is not None else 0.0) for k in w}
         gross = float(sum(w[k] * lab[k] for k in w))
         univ = g.filter(pl.col("in_univ") & pl.col("label").is_not_null())["label"]
@@ -202,4 +245,67 @@ def run_study(panel: pl.DataFrame, costs: VNCosts, label_suffix: str = "") -> di
     out["portfolios"] = pf
     out["primary"] = {"variant": f"{PRIMARY}|limit", **pf[f"{PRIMARY}|limit"]["active_net"]}
     out["_series"] = variants
+    return out
+
+
+PHASE2 = [("mom_12_1", k) for k in (1, 3, 6)] + [("mom_6_1", k) for k in (1, 3, 6)]
+PHASE2 += [("cont_1", k) for k in (1, 3)]
+AUMS = (1e10, 1e11, 1e12)
+REF_AUM = 1e11
+
+
+def run_phase2(panel: pl.DataFrame, costs: VNCosts, prior_series: dict | None = None) -> dict:
+    """preregistration-vn2.md. prior_series: phase-1 active_net series (counted as trials)."""
+    runs = {}
+    for sig, k in PHASE2:
+        for aum in AUMS:
+            c = VNCosts(
+                costs.commission, costs.sell_tax, costs.min_half_spread, aum, costs.impact_eta
+            )
+            runs[(sig, k, aum)] = long_only(panel, sig, c, hold=k)
+    # DSR over ALL VN trials (phase 1 + phase 2 at the reference AUM)
+    cols = {f"{s}|K{k}": runs[(s, k, REF_AUM)].select("date", "active_net") for s, k in PHASE2}
+    cols |= {f"p1:{n}": v.select("date", "active_net") for n, v in (prior_series or {}).items()}
+    mat = None
+    for name, df in cols.items():
+        x = df.rename({"active_net": name})
+        mat = x if mat is None else mat.join(x, on="date", how="inner")
+    m = mat.drop("date").to_numpy()
+    n_eff = stats.effective_trials(m)
+    var_sr = float(np.nanvar([stats.sharpe(m[:, i]) for i in range(m.shape[1])], ddof=1))
+    ics = {}
+    for sig in ("mom_12_1", "mom_6_1", "cont_1"):
+        ser = ic_series(panel.filter(pl.col("in_univ")), sig, label="label", min_n=30)
+        ics[sig] = {**summarize(ser), "months": int(ser.height)}
+    out: dict = {
+        "dsr_inputs": {
+            "n_trials_raw": m.shape[1],
+            "n_trials_effective": n_eff,
+            "var_sr_monthly": var_sr,
+        },
+        "ic": ics,
+        "variants": {},
+    }
+    for (sig, k, aum), df in runs.items():
+        key = f"{sig}|K{k}"
+        v = out["variants"].setdefault(key, {})
+        v[f"aum_{int(aum / 1e9)}bn"] = {
+            "active_net": _sr_block(df["active_net"].to_numpy(), n_eff, var_sr),
+            "active_gross": _sr_block(df["active_gross"].to_numpy(), n_eff, var_sr),
+            "turnover_monthly": float(df["turnover"].mean()),
+            "cost_monthly": float(df["cost"].mean()),
+            "mean_cash": float(df["cash"].mean()),
+        }
+        if aum == REF_AUM:
+            v["periods_active_net_100bn"] = period_tables(df, "active_net")
+    ref = f"aum_{int(REF_AUM / 1e9)}bn"
+    best = max(out["variants"], key=lambda k: out["variants"][k][ref]["active_net"].get("dsr", -1))
+    d = out["variants"][best][ref]["active_net"].get("dsr", float("nan"))
+    out["holdout_candidate"] = {
+        "variant": best,
+        "dsr_dev": d,
+        "dev_supports": bool(d >= 0.5),
+        "rule": "max DSR of active net at 100bn VND (preregistration-vn2.md)",
+    }
+    out["_series"] = {f"{s}|K{k}|{int(a / 1e9)}bn": df for (s, k, a), df in runs.items()}
     return out

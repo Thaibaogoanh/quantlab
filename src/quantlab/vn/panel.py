@@ -55,6 +55,11 @@ def build_vn_panel(
         pl.col("traded").cast(pl.Int32).rolling_sum(21, min_samples=1).over("code").alias("n_tr21"),
         pl.col("nmValue").rolling_median(63, min_samples=21).over("code").alias("medval63"),
         (pl.col("adClose") / pl.col("adClose").shift(5) - 1).over("code").alias("ret5"),
+        (pl.col("adClose") / pl.col("adClose").shift(1) - 1)
+        .over("code")
+        .rolling_std(63, min_samples=21)
+        .over("code")
+        .alias("vol_63"),
         corwin_schultz(pl.col("adHigh"), pl.col("adLow")).over("code").alias("cs"),
     ).with_columns(
         (pl.col("cs").rolling_mean(21, min_samples=10).over("code") / 2).alias("half_spread")
@@ -107,6 +112,7 @@ def build_vn_panel(
         (pl.col("px_m1") / pl.col("px_m6") - 1).alias("mom_6_1"),
         (-(pl.col("adClose") / pl.col("px_m1") - 1)).alias("strev_1"),
         (-pl.col("ret5")).alias("wrev_5"),
+        (pl.col("adClose") / pl.col("px_m1") - 1).alias("cont_1"),
         (
             (pl.col("floor") == "HOSE")
             & (pl.col("n_tr21") >= min_traded)
@@ -117,8 +123,9 @@ def build_vn_panel(
         .alias("in_univ"),
     )
     keep = [
-        "code", "date", "midx", "floor", "in_univ", "close", "adClose", "medval63", "half_spread",
-        "hit_up", "hit_dn", "mom_12_1", "mom_6_1", "strev_1", "wrev_5",
+        "code", "date", "midx", "floor", "in_univ", "close", "adClose", "medval63",
+        "half_spread", "vol_63",
+        "hit_up", "hit_dn", "mom_12_1", "mom_6_1", "strev_1", "wrev_5", "cont_1",
         "exec_date", "exec_up", "exec_dn", "exec_traded", "label", "delisted",
     ]  # fmt: skip
     return p.select(keep).sort("date", "code")

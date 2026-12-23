@@ -88,3 +88,46 @@ def test_quintile_ls_top_minus_bottom():
     ls = quintile_ls(p, "strev_1")
     assert ls["ls"].mean() > 0
     assert set(ls.columns) >= {"date", "q1", "q5", "ls"}
+
+
+def test_hold_k_averages_last_k_top_sets():
+    from quantlab.vn.study import target_weights
+
+    sets = [["A", "B"], ["C", "D"], ["E", "F"]]
+    w = target_weights(sets, hold=3)
+    assert w == pytest.approx({k: 1 / 6 for k in "ABCDEF"})
+    w1 = target_weights(sets, hold=1)
+    assert w1 == pytest.approx({"E": 0.5, "F": 0.5})
+    w2 = target_weights([["A", "B"], ["A", "C"]], hold=2)
+    assert w2 == pytest.approx({"A": 0.5, "B": 0.25, "C": 0.25})
+
+
+def test_longer_hold_cuts_turnover():
+    p = _panel(n_months=36, plant=0.0)
+    t1 = long_only(p, "strev_1", VNCosts(), hold=1)["turnover"].mean()
+    t6 = long_only(p, "strev_1", VNCosts(), hold=6)["turnover"].mean()
+    assert t6 < 0.5 * t1
+
+
+def test_impact_grows_with_aum_and_zero_aum_is_unchanged():
+    p = _panel(n_months=12).with_columns(
+        pl.lit(0.02).alias("vol_63"), pl.lit(5e9).alias("medval63")
+    )
+    base = long_only(p, "strev_1", VNCosts())
+    zero = long_only(p, "strev_1", VNCosts(aum_vnd=0.0))
+    small = long_only(p, "strev_1", VNCosts(aum_vnd=1e10))
+    big = long_only(p, "strev_1", VNCosts(aum_vnd=1e12))
+    assert zero["cost"].to_list() == pytest.approx(base["cost"].to_list())
+    assert (small["cost"] >= zero["cost"] - 1e-12).all()
+    assert big["cost"].sum() > small["cost"].sum()
+
+
+def test_by_period_tables():
+    from quantlab.vn.study import VN_REGIMES, period_tables
+
+    p = _panel(n_months=30, plant=0.01)
+    s = long_only(p, "strev_1", VNCosts())
+    t = period_tables(s, "active_net")
+    assert set(t["regimes"]) == set(VN_REGIMES)
+    assert "2015" in t["by_year"]
+    assert "months_to_recover" in t["drawdown"]
