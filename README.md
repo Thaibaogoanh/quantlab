@@ -218,6 +218,7 @@ in the generated tables of section 4; this section only states what they show.
 ```bash
 uv sync
 uv run pytest -q                                   # incl. look-ahead property tests
+uv run python -m quantlab.doctor                   # read-only: what is missing, next command
 uv run python -m quantlab.pipeline osap            # no key: OSAP returns + SignalDoc
 uv run python -m quantlab.pipeline anomalies --prediction "..."   # Study A0
 uv run python -m quantlab.pipeline vn-data         # no key: HOSE prices (about 1 hour, 1 req/s)
