@@ -74,14 +74,16 @@ Trial 5–8 trong `trials.csv` là lần chạy lại y hệt trial 1–4, với
 - Avellaneda–Lee: OU, eigenportfolio, s-score, máy trạng thái, PnL ngày t+1, ma trận thành viên (7).
 - HOSE giai đoạn 2: danh mục chồng lấp K tháng, impact căn bậc hai theo AUM, bảng theo năm/khủng hoảng, khóa holdout HOSE (5).
 - Pipeline CLI 17 stage; stage nghiên cứu bắt buộc `--prediction` và ghi `trials.csv`; stage holdout có 4 lớp khóa; `report` sinh README.
-- **Tổng: 115 test pass, ruff sạch.**
+- **Tổng: 116 test pass, ruff sạch.**
 
 ## Bug test đã bắt được (ghi lại vì là bằng chứng quy trình)
 1. Panel: lọc "có giao dịch tuần cuối" trước khi tính nhãn làm mất return tháng hủy niêm yết (+4,5% bị thay bằng −30%). Sửa: nhãn trước, lọc sau.
 2. Test bootstrap kiểm 1 mẫu — sai về thống kê (CI 95% trượt 5% số lần). Sửa thành test tỷ lệ bao phủ.
 3. `.gitignore` `data/` nuốt `src/quantlab/data/`; JSON ghi CRLF trên Windows; manifest đổi timestamp mỗi lần chạy làm provenance "dirty" (sửa thêm: `git_dirty` bỏ qua đường dẫn output).
-5. Định nghĩa in-sample trong đăng ký A0 gộp cả năm ngoài mẫu paper (High52 có in-sample ≈ 0) → thêm sensitivity theo mẫu paper, ghi là "đã thấy kết quả".
 4. Năm công bố gõ tay sai (OperProf ghi 2015, đúng là 2006) → lấy từ SignalDoc.
+5. Định nghĩa in-sample trong đăng ký A0 gộp cả năm ngoài mẫu paper (High52 có in-sample ≈ 0) → thêm sensitivity theo mẫu paper, ghi là "đã thấy kết quả".
+6. HOSE: 2 tháng hình thành cuối có nhãn null do niêm phong → sửa cửa sổ dev về 2023-10; phép kiểm cổ tức đếm cả NaN.
+7. Review: DSR mẫu chính lấy N từ toàn bộ sổ trial (gộp A0) → chỉ lấy phase của mẫu chính.
 
 ## Tiếp theo (theo thứ tự)
 1. Người học: tạo `.env`; trả lời Q-D1 (mẫu từ 2011) và Q-D2 (ghi chú AI trong README).
@@ -101,3 +103,4 @@ Trial 5–8 trong `trials.csv` là lần chạy lại y hệt trial 1–4, với
 - 2026-12-22 — Robustness E/F cho stage backtest/holdout (η, delisting, theo năm, khủng hoảng, hồi phục drawdown).
 - 2026-12-22 — HOSE: dữ liệu VNDIRECT (vnstock bị PyPI cách ly), đăng ký trước, kết quả thật (tiếp diễn thay vì đảo chiều); Avellaneda–Lee code + test, chờ giá.
 - 2026-12-23 — HOSE giai đoạn 2 (khám phá, đăng ký trước): không biến thể nào sống qua chi phí; ứng viên holdout `mom_6_1|K6`; stage `vn-holdout` có khóa.
+- 2026-12-23 — Review toàn repo (`docs/research/review-2026-12-23.md`): sửa 1 MAJOR (DSR mẫu chính gộp trial A0) + 1 MINOR (t IC ngoài mẫu → Newey–West); ghi 4 hạn chế MINOR.

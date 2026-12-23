@@ -591,13 +591,9 @@ def stage_cv(a: argparse.Namespace) -> None:
 
 
 def _trial_stats() -> tuple[float, float]:
-    srs = [
-        float(t["sr_gross_monthly"])
-        for t in read_trials()
-        if t["sr_gross_monthly"] not in ("", "None", "nan")
-    ]
-    srs = [s for s in srs if np.isfinite(s)]
-    return float(max(len(srs), 1)), float(np.var(srs, ddof=1)) if len(srs) > 1 else 0.0
+    from quantlab.evaluation.trials import MAIN_PHASES, trial_sr_stats
+
+    return trial_sr_stats(read_trials(), MAIN_PHASES)
 
 
 def _bt_inputs(panel: pl.DataFrame):

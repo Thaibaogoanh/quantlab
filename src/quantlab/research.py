@@ -12,7 +12,7 @@ import polars as pl
 
 from quantlab.backtest import BTConfig, run
 from quantlab.evaluation import stats
-from quantlab.evaluation.ic import decile_spread, ic_series, ic_table
+from quantlab.evaluation.ic import decile_spread, ic_series, ic_table, newey_west_t
 from quantlab.models.combine import walk_forward_predict
 from quantlab.models.cv import walk_forward
 from quantlab.risk.model import FACTORS
@@ -62,7 +62,7 @@ def cv_stage(
             "pred": pred,
             "diags": diags,
             "oos_ic_mean": float(ics["ic"].mean()) if ics.height else float("nan"),
-            "oos_ic_t": float(ics["ic"].mean() / ics["ic"].std() * np.sqrt(ics.height))
+            "oos_ic_t": newey_west_t(ics["ic"].to_numpy(), 6)[1]
             if ics.height > 2
             else float("nan"),
             "ls_sr_monthly": stats.sharpe(ls["ls"].to_numpy()) if ls.height else float("nan"),

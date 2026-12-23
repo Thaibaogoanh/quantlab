@@ -33,3 +33,20 @@ def test_assert_no_holdout():
     holdout.assert_no_holdout(DF.head(1))
     with pytest.raises(holdout.HoldoutSealedError):
         holdout.assert_no_holdout(DF)
+
+
+def test_main_study_dsr_ignores_side_study_trials():
+    import numpy as np
+
+    from quantlab.evaluation.trials import MAIN_PHASES, trial_sr_stats
+
+    rows = [
+        {"phase": "2-ic", "sr_gross_monthly": "0.10", "sr_net_monthly": ""},
+        {"phase": "5-bt", "sr_gross_monthly": "0.20", "sr_net_monthly": "0.05"},
+        {"phase": "A0-osap", "sr_gross_monthly": "0.30", "sr_net_monthly": ""},
+        {"phase": "VN", "sr_gross_monthly": "", "sr_net_monthly": "-0.7"},
+        {"phase": "3-cv", "sr_gross_monthly": "nan", "sr_net_monthly": "None"},
+    ]
+    n, v = trial_sr_stats(rows, MAIN_PHASES)
+    assert n == 2.0  # 2-ic (gross) and 5-bt (net preferred); A0/VN excluded; cv row has no SR
+    assert v == pytest.approx(np.var([0.10, 0.05], ddof=1))
