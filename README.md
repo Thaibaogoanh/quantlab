@@ -157,6 +157,21 @@ Long-only top quintile vs the equal-weight universe (net of commission, sell tax
 | wrev_5 / limit | -2.89 | [-3.63, -2.43] | 0.000 | -1.59 | 75% | 2.8% |
 | wrev_5 / limit / excl_limit_at_formation | -2.53 | [-3.17, -2.03] | 0.000 | -1.21 | 76% | 2.7% |
 
+Phase 2 (exploratory: hypotheses suggested by phase 1, same dev sample, so optimistic; [`preregistration-vn2.md`](docs/research/preregistration-vn2.md) (commit `8ddacc8`)). Active Sharpe net by AUM, square-root impact with ADV = 63-day median traded value.
+
+| Variant (signal, holding months) | 10bn VND | 100bn VND | 1,000bn VND | Gross | Turnover/mo |
+|---|---|---|---|---|---|
+| cont_1 / K1 | -1.99 | -3.96 | -7.82 | -0.01 | 73% |
+| cont_1 / K3 | -0.74 | -1.44 | -3.31 | 0.17 | 27% |
+| mom_12_1 / K1 | -0.61 | -1.48 | -3.62 | 0.20 | 28% |
+| mom_12_1 / K3 | -0.60 | -0.99 | -2.13 | -0.16 | 18% |
+| mom_12_1 / K6 | -0.67 | -0.93 | -1.66 | -0.33 | 13% |
+| mom_6_1 / K1 | -0.61 | -1.59 | -4.26 | 0.27 | 37% |
+| mom_6_1 / K3 | -0.36 | -0.84 | -2.23 | 0.18 | 23% |
+| mom_6_1 / K6 | -0.47 | -0.78 | -1.66 | -0.05 | 16% |
+
+Holdout candidate by the pre-registered rule: mom_6_1 / K6 (dev DSR 0.000; dev does not support it); holdout: TBD (waits for the learner's written prediction).
+
 | Sensitivity (primary unless named) | Active Sharpe net |
 |---|---|
 | delist_-0.3 | -2.67 |
