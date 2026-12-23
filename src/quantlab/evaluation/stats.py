@@ -34,15 +34,21 @@ def sharpe_se(sr: float, t: int, skew: float = 0.0, kurt: float = 3.0) -> float:
     return math.sqrt((1 - skew * sr + (kurt - 1) / 4 * sr**2) / (t - 1))
 
 
+def psr_from_moments(
+    sr: float, t: int, skew: float = 0.0, kurt: float = 3.0, sr_star: float = 0.0
+) -> float:
+    """PSR from summary moments (per-period SR, raw kurtosis). Checked against the
+    numerical example of Bailey & Lopez de Prado (2014) in the tests."""
+    den = math.sqrt(max(1 - skew * sr + (kurt - 1) / 4 * sr**2, 1e-12))
+    return float(stats.norm.cdf((sr - sr_star) * math.sqrt(t - 1) / den))
+
+
 def psr(r: np.ndarray, sr_star: float = 0.0) -> float:
     r = np.asarray(r, dtype=float)
     r = r[np.isfinite(r)]
-    t = len(r)
-    sr = sharpe(r)
     g3 = float(stats.skew(r))
     g4 = float(stats.kurtosis(r, fisher=False))
-    den = math.sqrt(max(1 - g3 * sr + (g4 - 1) / 4 * sr**2, 1e-12))
-    return float(stats.norm.cdf((sr - sr_star) * math.sqrt(t - 1) / den))
+    return psr_from_moments(sharpe(r), len(r), g3, g4, sr_star)
 
 
 def expected_max_sharpe(n_trials: float, var_sr: float) -> float:

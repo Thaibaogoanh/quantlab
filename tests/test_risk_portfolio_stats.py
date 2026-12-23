@@ -157,6 +157,26 @@ def test_dsr_penalises_more_trials():
     assert many < few
 
 
+@pytest.mark.parametrize(
+    ("n", "skew", "kurt", "sr0", "dsr"),
+    [
+        (100, -3.0, 10.0, 0.1132, 0.9004),  # main example
+        (46, -3.0, 10.0, None, 0.9505),  # "after running only N=46 independent trials"
+        (88, 0.0, 3.0, None, 0.9505),  # normal returns, N=88
+    ],
+)
+def test_dsr_reproduces_paper_numerical_example(n, skew, kurt, sr0, dsr):
+    """Bailey & Lopez de Prado (2014), "The Deflated Sharpe Ratio", JPM, section
+    "A numerical example" (pp. 9-10 of the SSRN 2460551 PDF): annualised SR 2.5 on
+    T=1250 daily obs (250/yr), V[SR_n]=1/2 annualised. The paper reports 4 decimals."""
+    sr = 2.5 / math.sqrt(250)
+    got0 = stats.expected_max_sharpe(n, var_sr=0.5 / 250)
+    if sr0 is not None:
+        assert got0 == pytest.approx(sr0, abs=5e-5)
+    got = stats.psr_from_moments(sr, t=1250, skew=skew, kurt=kurt, sr_star=got0)
+    assert got == pytest.approx(dsr, abs=5e-5)
+
+
 def test_effective_trials_bounds():
     rng = np.random.default_rng(9)
     base = rng.normal(size=(500, 1))

@@ -105,3 +105,4 @@ Trial 5–8 trong `trials.csv` là lần chạy lại y hệt trial 1–4, với
 - 2026-12-23 — HOSE giai đoạn 2 (khám phá, đăng ký trước): không biến thể nào sống qua chi phí; ứng viên holdout `mom_6_1|K6`; stage `vn-holdout` có khóa.
 - 2026-12-23 — Review toàn repo (`docs/research/review-2026-12-23.md`): sửa 1 MAJOR (DSR mẫu chính gộp trial A0) + 1 MINOR (t IC ngoài mẫu → Newey–West); ghi 4 hạn chế MINOR.
 - 2026-12-23 — A–L: điền cột paper (Sharpe 1.44 / 0.9 trích từ PDF bản 2009), tham số khớp, ghi khác biệt hedge SPY. Thăm dò BCTC VNDIRECT → không đủ point-in-time, không làm value/size HOSE (D26).
+- 2026-12-23 — DSR: test tái tạo ví dụ số trong paper gốc (khớp 4 chữ số; checklist F); thêm `psr_from_moments`. 119 test.
