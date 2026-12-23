@@ -99,6 +99,11 @@ như đang nói với interviewer (≤ 5 câu). Mỗi câu ghi file cần đọc
 36. **Kiểm tra cổ tức.** Giải thích phép kiểm "bước điều chỉnh adClose/close khớp với mức cắt giá tham chiếu". Nếu tỷ lệ khớp chỉ 50% thì bạn nghi gì?
     > Trả lời:
 
+40. **Holdout HOSE (ghi vào `holdout-log.md`, không phải ở đây).** Dev cho ứng viên `mom_6_1|K6` Sharpe −0,78, DSR ≈ 0. Dự đoán active Sharpe net trên 2024–2026 kèm khoảng, và giải thích vì sao vẫn nên chạy holdout dù dev không ủng hộ.
+    > Trả lời:
+41. **Impact.** Ở 10 tỷ VND, impact đã ăn ~0,4%/tháng với `mom_12_1`. Tính tay: mã có ADV 2 tỷ VND, σ ngày 3%, mua 3% danh mục 10 tỷ → chi phí impact bao nhiêu % giá trị lệnh (η = 1)?
+    > Trả lời:
+
 ## I. Avellaneda–Lee (`statarb/al.py`)
 
 37. **s-score.** Vì sao X cuối cửa sổ luôn bằng 0 (gợi ý: OLS có hệ số chặn), và vì sao vậy s = −m/σ_eq? Vì sao trung tâm hóa m theo chiều cắt ngang?

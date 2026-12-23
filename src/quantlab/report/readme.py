@@ -99,6 +99,46 @@ def _a0_block() -> list[str]:
     return out
 
 
+def _vn_phase2_rows() -> list[str]:
+    d = _load("vn/phase2.json")
+    if not d:
+        return []
+    m = d["metrics"]
+    out = [
+        "",
+        "Phase 2 (exploratory: hypotheses suggested by phase 1, same dev sample, so optimistic; "
+        f"[`preregistration-vn2.md`](docs/research/preregistration-vn2.md){_flag(d)}). Active "
+        "Sharpe net by AUM, square-root impact with ADV = 63-day median traded value.",
+        "",
+        "| Variant (signal, holding months) | 10bn VND | 100bn VND | 1,000bn VND | Gross "
+        "| Turnover/mo |",
+        "|---|---|---|---|---|---|",
+    ]
+    for k, v in m["variants"].items():
+        a, b, c = (v[f"aum_{x}bn"] for x in (10, 100, 1000))
+        out.append(
+            f"| {_cell(k)} | {_fmt(a['active_net'].get('sr_ann'))} | "
+            f"{_fmt(b['active_net'].get('sr_ann'))} | {_fmt(c['active_net'].get('sr_ann'))} | "
+            f"{_fmt(b['active_gross'].get('sr_ann'))} | "
+            f"{_fmt(b['turnover_monthly'], 0, pct=True)} |"
+        )
+    h = m["holdout_candidate"]
+    hold = _load("vn/holdout/result.json")
+    res = (
+        f"holdout active Sharpe net {_fmt(hold['metrics']['active_net'].get('sr_ann'))}"
+        f"{_flag(hold)}"
+        if hold
+        else "holdout: TBD (waits for the learner's written prediction)"
+    )
+    out += [
+        "",
+        f"Holdout candidate by the pre-registered rule: {_cell(h['variant'])} (dev DSR "
+        f"{_fmt(h['dsr_dev'], 3)}; dev {'supports' if h['dev_supports'] else 'does not support'} "
+        f"it); {res}.",
+    ]
+    return out
+
+
 def _vn_block() -> list[str]:
     d = _load("vn/study.json")
     head = ["", "### Side project 1: momentum and reversal on HOSE (Vietnam), data < 2024-01", ""]
@@ -141,6 +181,7 @@ def _vn_block() -> list[str]:
             f"{_fmt(v['turnover_monthly'], 0, pct=True)} | {_fmt(v['mean_cash'], 1, pct=True)} |"
         )
     sens = m.get("sensitivity", {})
+    out += _vn_phase2_rows()
     if sens:
         out += ["", "| Sensitivity (primary unless named) | Active Sharpe net |", "|---|---|"]
         out += [f"| {_cell(k)} | {_fmt(v.get('sr_ann'))} |" for k, v in sens.items()]

@@ -36,6 +36,20 @@
 Dự đoán (prior Claude, ghi trước) vs kết quả: **0/4 trúng** — IC reversal dương (trượt: âm), IC momentum ≈ 0 (trượt: 0,047), Sharpe active reversal ∈ [−0,3; 0,6] (trượt: −2,63), trần/sàn giảm return `wrev_5` > 20% (trượt: ~10%).
 Đọc kết quả: thị trường nhỏ lẻ, biên độ giá → giá điều chỉnh chậm (price-limit delay) → tiếp diễn ở 1 tháng; reversal kiểu Mỹ thua nặng. Momentum có IC thật nhưng **không sống sót qua chi phí + biên độ** ở dạng long-only. Lần chạy 1 và 2 cho số active giống hệt (sửa cửa sổ chỉ ảnh hưởng chuỗi tuyệt đối); trial 13–24 = lần chạy 2.
 
+### HOSE giai đoạn 2 — khám phá (`results/vn/phase2.json` @ `8ddacc8`)
+| Biến thể (active Sharpe net) | 10 tỷ | 100 tỷ | 1.000 tỷ VND | gross | turnover |
+|---|---|---|---|---|---|
+| `mom_6_1` K6 (ứng viên holdout) | −0,47 | −0,78 | −1,66 | −0,05 | 16% |
+| `mom_12_1` K6 | −0,67 | −0,93 | −1,66 | −0,33 | 13% |
+| `mom_6_1` K1 | −0,61 | −1,59 | −4,26 | 0,27 | 37% |
+| `cont_1` K1 | −1,99 | −3,96 | −7,82 | −0,01 | 73% |
+- **Không biến thể nào dương sau chi phí, kể cả ở 10 tỷ VND (~400 nghìn USD).** DSR ứng viên ≈ 0 → dev không ủng hộ.
+- Tiếp diễn 1 tháng: quintile lý thuyết +0,39%/tháng so với universe, nhưng long-only có xử lý trần/sàn ≈ 0 gross → **phần "tiếp diễn" nằm ở mã chạm trần, không mua được**.
+- Giữ lâu (K=6) giảm turnover 28% → 13% nhưng làm mất phần gross: momentum VN là hiện tượng ngắn.
+- IC momentum dương 2014–2019, âm 2020 và 2022–2023 (thời kỳ nhà đầu tư cá nhân bùng nổ).
+- Dự đoán Claude giai đoạn 2: 1/5 trúng (chỉ "mọi biến thể âm ở 1.000 tỷ").
+- Holdout HOSE: stage `vn-holdout` có khóa; **chờ người học ghi dự đoán** vào `holdout-log.md` (mục HOSE).
+
 ## A0: dự đoán (prior của Claude, ghi trước) vs kết quả
 | Dự đoán | Kết quả | |
 |---|---|---|
@@ -58,8 +72,9 @@ Trial 5–8 trong `trials.csv` là lần chạy lại y hệt trial 1–4, với
 - Robustness (checklist E/F): drawdown + thời gian hồi phục, kết quả theo năm, khủng hoảng 2008 / 2011 / 2020 / 2022, sensitivity η × {0,5; 2} và delisting −30% / −100% ở AUM $100M, giữ nguyên dự báo (5 + 1).
 - HOSE: client VNDIRECT (5), panel PIT + nhãn + hủy niêm yết + leakage (6), long-only có trần/sàn + chi phí VN (6).
 - Avellaneda–Lee: OU, eigenportfolio, s-score, máy trạng thái, PnL ngày t+1, ma trận thành viên (7).
-- Pipeline CLI 15 stage; stage nghiên cứu bắt buộc `--prediction` và ghi `trials.csv`; stage holdout có 4 lớp khóa; `report` sinh README.
-- **Tổng: 110 test pass, ruff sạch.**
+- HOSE giai đoạn 2: danh mục chồng lấp K tháng, impact căn bậc hai theo AUM, bảng theo năm/khủng hoảng, khóa holdout HOSE (5).
+- Pipeline CLI 17 stage; stage nghiên cứu bắt buộc `--prediction` và ghi `trials.csv`; stage holdout có 4 lớp khóa; `report` sinh README.
+- **Tổng: 115 test pass, ruff sạch.**
 
 ## Bug test đã bắt được (ghi lại vì là bằng chứng quy trình)
 1. Panel: lọc "có giao dịch tuần cuối" trước khi tính nhãn làm mất return tháng hủy niêm yết (+4,5% bị thay bằng −30%). Sửa: nhãn trước, lọc sau.
@@ -74,7 +89,7 @@ Trial 5–8 trong `trials.csv` là lần chạy lại y hệt trial 1–4, với
 3. ~~`osap`~~ xong (24/24). Sau `ic`: bảng tái tạo ours vs OSAP LS (corr, mean) vào README.
 4. Người học ghi dự đoán → `ic` → `cv` → `backtest` → review bằng `senior-quant-reviewer`.
 5. Freeze + dự đoán → `holdout` (1 lần) → `report`.
-6. ~~HOSE~~ xong (số thật). Avellaneda–Lee: code xong, chờ giá Tiingo → `statarb`.
+6. ~~HOSE~~ giai đoạn 1 + 2 xong (số thật); holdout HOSE chờ dự đoán của bạn. Avellaneda–Lee: code xong, chờ giá Tiingo → `statarb`.
 7. Người học: trả lời câu 28–32 (A0).
 
 ## Changelog
@@ -85,3 +100,4 @@ Trial 5–8 trong `trials.csv` là lần chạy lại y hệt trial 1–4, với
 - 2026-12-22 — Nghiên cứu A0 trên OSAP thật (đăng ký trước → chạy → sensitivity mẫu paper); README tự sinh bảng A0; 5 câu hỏi mới.
 - 2026-12-22 — Robustness E/F cho stage backtest/holdout (η, delisting, theo năm, khủng hoảng, hồi phục drawdown).
 - 2026-12-22 — HOSE: dữ liệu VNDIRECT (vnstock bị PyPI cách ly), đăng ký trước, kết quả thật (tiếp diễn thay vì đảo chiều); Avellaneda–Lee code + test, chờ giá.
+- 2026-12-23 — HOSE giai đoạn 2 (khám phá, đăng ký trước): không biến thể nào sống qua chi phí; ứng viên holdout `mom_6_1|K6`; stage `vn-holdout` có khóa.
